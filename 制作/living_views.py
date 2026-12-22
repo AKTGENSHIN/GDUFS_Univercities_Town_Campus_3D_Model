@@ -42,10 +42,25 @@ views=[
     ('南苑七八栋',(205,2634.5,68),(358,2634.5,2),40),
     ('楼间羽毛球场',(396,2623,3.8),(344,2636,1),32)]
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+if 'turnstiles' in args:
+    # 同一街侧机位复拍两版。与门岗本体解耦，确保移动一号门后相机不跟着移动。
+    import math
+    def street(n,x,y,z):
+        u,v,ang={1:(746.789,2009.729,-127.997),3:(313.999,2927.529,25.216),
+                 4:(373.415,2434.528,131.362)}[n]
+        a=math.radians(ang)
+        return (u+(x*math.cos(a)-y*math.sin(a))/.552253,
+                v+(x*math.sin(a)+y*math.cos(a))/.54912,z)
+    views=[
+        ('一号门退距',street(1,.5,30,21),street(1,0,-4,1.4),37),
+        ('三号门双侧闸机',street(3,-2.9,19,3.65),street(3,.55,0,1.36),32),
+        ('四号门双侧闸机',street(4,2.2,18,3.2),street(4,0,0,1.35),32),
+        ('风采园右侧通道',street(3,3.57,3.72,1.86),street(3,5.14,0,.94),41),
+        ('贝岗门左侧通道',street(4,-3.17,4.93,1.83),street(4,-5.53,-.33,1.14),37)]
 if 'draft' in args:
     scene.cycles.samples=5
     scene.render.resolution_percentage=50
-    output=Path(__file__).resolve().parent/'检查'/'生活区'
+    output=Path(__file__).resolve().parent/'检查'/('闸机' if 'turnstiles' in args else '生活区')
     output.mkdir(parents=True,exist_ok=True)
 for i,(name,eye,target,lens) in enumerate(views,1):
     if any(a.isdigit() for a in args) and str(i) not in args:continue

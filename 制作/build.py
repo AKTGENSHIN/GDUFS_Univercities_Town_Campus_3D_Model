@@ -126,6 +126,6 @@ def readmodule(s):
     exec(compile(fn.read_text(encoding='utf-8-sig'),str(fn),'exec'),globals())
     flush()
     log('done',s,len(bpy.data.objects),sum(len(m.polygons) for m in bpy.data.meshes))
-for m in ('land','landmarks','entrance_details','academics','living','sport','gates','road_network','street','plants','detail','trees','finish'):readmodule(m)
+for m in ('land','landmarks','entrance_details','academics','living','sport','pedestrian_gates','gates','road_network','street','plants','detail','trees','finish'):readmodule(m)
 
 
