@@ -2,9 +2,9 @@
 
 校园外景的 Blender 工程，覆盖教学区、行政区、体育区、宿舍生活区以及连接各区域的道路与水系。按米制搭建，1 个 Blender 单位对应 1 米。建筑高度、背立面、岸坡和部分改造细节由照片估算，精度适合场景展示和取景。
 
-[当前 Blender 工程 · V1.0.6](./成果/广外大学城校区-场景-V1.0.6.blend) · [16 张渲染图](./成果/渲染图/) · [正北俯视总图](./成果/渲染图/08%20·%20正北俯视总图.png) · [场景说明](./场景说明.md) · [工程自检](./成果/工程自检.json) · [道路自检](./成果/道路自检.json) · [植被自检](./成果/植被自检.json) · [桥梁自检](./成果/桥梁自检.json)
+[当前 Blender 工程 · V1.0.7](./成果/广外大学城校区-场景-V1.0.7.blend) · [16 张渲染图](./成果/渲染图/) · [正北俯视总图](./成果/渲染图/08%20·%20正北俯视总图.png) · [场景说明](./场景说明.md) · [工程自检](./成果/工程自检.json) · [道路自检](./成果/道路自检.json) · [植被自检](./成果/植被自检.json) · [桥梁自检](./成果/桥梁自检.json)
 
-[双洞及楼梯](./成果/通道自检.json) · [博学楼与湖岸](./成果/湖岸自检.json) · [校园围栏](./成果/围栏自检.json)
+[生活区校门](./成果/门岗自检.json) · [南苑四片球场](./成果/球场自检.json) · [双洞及楼梯](./成果/通道自检.json) · [博学楼与湖岸](./成果/湖岸自检.json) · [校园围栏](./成果/围栏自检.json)
 
 ![全校鸟瞰](./成果/渲染图/01%20·%20全校鸟瞰.png)
 
@@ -45,16 +45,24 @@
 blender --background --factory-startup --python-exit-code 1 --python 制作/build.py
 ```
 
-已有同名主工程时，重建脚本会给新文件添加时间戳。用以下命令可检查已保存的 V1.0.6 工程，包括机位、场地尺寸、字体和网格结构，结果写入 `成果/工程自检.json`。
+已有同名主工程时，重建脚本会给新文件添加时间戳。用以下命令可检查已保存的 V1.0.7 工程，包括机位、场地尺寸、字体和网格结构，结果写入 `成果/工程自检.json`。
 
 ```powershell
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify.py
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_roads.py -- 成果/道路自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_plants.py -- 成果/植被自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_bridges.py -- 成果/桥梁自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_passage.py -- 成果/通道自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_shore.py -- 成果/湖岸自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_fence.py -- 成果/围栏自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.7.blend --python-exit-code 1 --python 制作/verify.py
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.7.blend --python-exit-code 1 --python 制作/verify_roads.py -- 成果/道路自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.7.blend --python-exit-code 1 --python 制作/verify_plants.py -- 成果/植被自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.7.blend --python-exit-code 1 --python 制作/verify_bridges.py -- 成果/桥梁自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.7.blend --python-exit-code 1 --python 制作/verify_passage.py -- 成果/通道自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.7.blend --python-exit-code 1 --python 制作/verify_shore.py -- 成果/湖岸自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.7.blend --python-exit-code 1 --python 制作/verify_fence.py -- 成果/围栏自检.json
+```
+
+检查四个门岗和四片场地，或从已保存的工程单独输出八个固定角度的对照图。对照图不占用时间轴机位。
+
+```powershell
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.7.blend --python-exit-code 1 --python 制作/verify_gates.py -- 成果/门岗自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.7.blend --python-exit-code 1 --python 制作/verify_courts.py -- 成果/球场自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.7.blend --python-exit-code 1 --python 制作/living_views.py
 ```
 
 ## 资料范围
@@ -62,6 +70,21 @@ blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.
 参考了 2025 年卫星影像、校方平面图、校园实景、改造资料及校园全景。卫星影像来源为 Esri、Vantor、Earthstar Geographics 及 GIS User Community。公开仓库保留资料出处和索引。第三方参考原图、选图拼图和付费全景图块未随仓库分发。只有在本地按索引补齐相应图片时，审阅图册与对照页才会显示这些参考原图。
 
 ## 版本记录
+
+**V1.0.7** 打开时从广外东路望向生活区二号门。二号门前移并接入单幅主路，三号门在风采园旁，四号贝岗门面向广外西路，一号门靠近中环东路。南苑 7、8 栋之间的屋檐净距约 24.9 米，楼间增加四片羽毛球场。详见[照片、位置和估算说明](./参考资料/生活区入口与球场.md)及[实景图册 K 组](./参考资料/审阅图册.html#K)。
+
+![生活区二号门](./成果/视口对照/二号门与主路-V1.0.7.png)
+
+| 位置 | V1.0.6 | V1.0.7 |
+| --- | --- | --- |
+| 二号门与主路 | [修改前](./成果/视口对照/二号门与主路-V1.0.6.png) | [修改后](./成果/视口对照/二号门与主路-V1.0.7.png) |
+| 二号门内校道 | [修改前](./成果/视口对照/二号门内校道-V1.0.6.png) | [修改后](./成果/视口对照/二号门内校道-V1.0.7.png) |
+| 三号门与风采园 | [修改前](./成果/视口对照/三号门与风采园-V1.0.6.png) | [修改后](./成果/视口对照/三号门与风采园-V1.0.7.png) |
+| 四号门贝岗门 | [修改前](./成果/视口对照/四号门贝岗门-V1.0.6.png) | [修改后](./成果/视口对照/四号门贝岗门-V1.0.7.png) |
+| 一号门临街侧 | [修改前](./成果/视口对照/一号门临街侧-V1.0.6.png) | [修改后](./成果/视口对照/一号门临街侧-V1.0.7.png) |
+| 一号门与中环东路 | [修改前](./成果/视口对照/一号门与中环东路-V1.0.6.png) | [修改后](./成果/视口对照/一号门与中环东路-V1.0.7.png) |
+| 南苑七八栋 | [修改前](./成果/视口对照/南苑七八栋-V1.0.6.png) | [修改后](./成果/视口对照/南苑七八栋-V1.0.7.png) |
+| 楼间羽毛球场 | [修改前](./成果/视口对照/楼间羽毛球场-V1.0.6.png) | [修改后](./成果/视口对照/楼间羽毛球场-V1.0.7.png) |
 
 **V1.0.6** 打开时从中环东路上方俯看下沉广场。新增北侧宽梯，保留东侧梯道，按卫星图校正生活区的坡道方向。两条隧道均贯通至生活区，中隔墙开窗。博学楼 G 座南翼改在岸上转接斜廊。临街围栏采用分段铁栅，区分生活区和教学区。详见[三处修订的照片和判断依据](./参考资料/下沉广场与校界.md)。
 

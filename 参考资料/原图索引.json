@@ -9,7 +9,8 @@
     "G": "生活区与校道",
     "H": "校方改造对照",
     "I": "近年校园更新",
-    "J": "下沉广场与校界"
+    "J": "下沉广场与校界",
+    "K": "生活区出入口"
   },
   "listing": [
     {
@@ -1074,6 +1075,174 @@
       "size": [
         681,
         511
+      ]
+    },
+    {
+      "id": "K01",
+      "key": "livinggate1",
+      "name": "生活区四门方位图",
+      "note": "按图中生活区的四个红圈辨认门号。2 号门临广外东路，3 号门临内环路，4 号门朝贝岗。箭头是迎新车流安排。",
+      "by": "广外考研论坛 / 2024-08-31",
+      "src": "https://www.sohu.com/a/805210572_99913468",
+      "url": "https://q8.itc.cn/images01/20240831/81f5feb7b2494b33954300eba0a08083.jpeg",
+      "f": "原图/K 生活区出入口/K01 生活区四门方位图.jpg",
+      "size": [
+        481,
+        908
+      ]
+    },
+    {
+      "id": "K02",
+      "key": "livinggate2",
+      "name": "中环东路两侧入口卫星局部",
+      "note": "右下方是生活区 1 号门，白色岗亭屋顶旁有横道线。对照 J01 和 K03 核对路口与下沉广场的位置。",
+      "by": "Esri World Imagery · Vantor / A01 同地段",
+      "src": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=12622593.4817,2639701.7400,12622845.4535,2639914.7162&bboxSR=3857&imageSR=3857&size=840,710&format=jpg&f=image",
+      "f": "原图/K 生活区出入口/K02 中环东路两侧入口卫星局部.jpg",
+      "size": [
+        840,
+        710
+      ]
+    },
+    {
+      "id": "K03",
+      "key": "livinggate3",
+      "name": "1 号门从校内看向中环东路",
+      "note": "从校内向外，左侧为平檐门廊，右侧为加高挑檐。可见红砖方柱、白色柱脚及路缘铺砖。",
+      "by": "广外新闻网 / 2024-09-04",
+      "src": "https://news.gdufs.edu.cn/info/1002/97353.htm",
+      "url": "https://news.gdufs.edu.cn/virtual_attach_file.vsb?afc=aM7CPsMzf2nmGZMYN-ZnzLboR94oR-44M7r7nRGDnlWVnRG0gihFp2hmCIa0USyaUShVLYy8M77DL8CsLN-inmTVLN-sM4-ZLNLYolM7MmnFnmT2L8CDnmrFoz6kLzvJv2bjo4OeosAs6YhXptQ0g47aLR-0ozv4MzLJqd8nx&oid=1563869757&tid=1002&nid=97353&e=.png",
+      "f": "原图/K 生活区出入口/K03 1 号门从校内看向中环东路.png",
+      "size": [
+        822,
+        471
+      ]
+    },
+    {
+      "id": "K04",
+      "key": "livinggate4",
+      "name": "1 号门校名与花池",
+      "note": "外墙的横向砖缝、金属校名与英文副行，前方为白色矮栅花池和红粉色方砖。",
+      "by": "广外新闻网 / 2024-09-04",
+      "src": "https://news.gdufs.edu.cn/info/1002/97353.htm",
+      "url": "https://news.gdufs.edu.cn/virtual_attach_file.vsb?afc=aL87PaM8nfnRCYUYmG8LlLsnR-4nRr4fn7U4nRnVLm-aU4U0gihFp2hmCIa0LSy8oSyDnSybL77bMzlaMzAkM4GinNLYUlUZLl-aUN7bnzMFUmLsnll4LzTFnmffL4LJv2bjo4OeosAs6YhXptQ0g47aLR-0ozv4MzLJqd8nx&oid=1563869757&tid=1002&nid=97353&e=.png",
+      "f": "原图/K 生活区出入口/K04 1 号门校名与花池.png",
+      "size": [
+        819,
+        614
+      ]
+    },
+    {
+      "id": "K05",
+      "key": "livinggate5",
+      "name": "南苑主路和楼间场地卫星局部",
+      "note": "左上为贝岗路口，中部宽路向右通往 2 号门。左下可见 7、8 栋之间的青绿色地面，树影下看不清场线，四片数量据项目反馈。",
+      "by": "Esri World Imagery · Vantor / A01 同地段",
+      "src": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=12622464.4961,2639347.7796,12622848.4532,2639614.7497&bboxSR=3857&imageSR=3857&size=1280,890&format=jpg&f=image",
+      "f": "原图/K 生活区出入口/K05 南苑主路和楼间场地卫星局部.jpg",
+      "size": [
+        1280,
+        890
+      ]
+    },
+    {
+      "id": "K06",
+      "key": "livinggate6",
+      "name": "2 号门改造前的入校视角",
+      "note": "旧岗亭、铁门仅作位置对照。2025 年改造后外观参照 H02 右下图。",
+      "by": "广外学生服务大厅 / 2019-08-24",
+      "src": "https://www.sohu.com/a/336113871_688938",
+      "url": "https://5b0988e595225.cdn.sohucs.com/images/20190824/6e22bd4c5bc949438623ade632c83f43.jpeg",
+      "f": "原图/K 生活区出入口/K06 2 号门改造前的入校视角.jpg",
+      "size": [
+        1080,
+        810
+      ]
+    },
+    {
+      "id": "K07",
+      "key": "livinggate7",
+      "name": "2 号门内的单幅路面",
+      "note": "从入口直行可见一条连续车行道，黄色中线及白色边线。红色箭头为迎新图示。",
+      "by": "广外学生服务大厅 / 2019-08-24",
+      "src": "https://www.sohu.com/a/336113871_688938",
+      "url": "https://5b0988e595225.cdn.sohucs.com/images/20190824/567e76d93767445bbd93d5f147987906.jpeg",
+      "f": "原图/K 生活区出入口/K07 2 号门内的单幅路面.jpg",
+      "size": [
+        1080,
+        810
+      ]
+    },
+    {
+      "id": "K08",
+      "key": "livinggate8",
+      "name": "2 号门内的宿舍区交叉口",
+      "note": "主路在交叉口旁设过街横道。原图标注左转往南苑，右转往北苑、师苑与友苑。",
+      "by": "广外学生服务大厅 / 2019-08-24",
+      "src": "https://www.sohu.com/a/336113871_688938",
+      "url": "https://5b0988e595225.cdn.sohucs.com/images/20190824/cd4990b350164ef2a7dd45fe803d6ad1.jpeg",
+      "f": "原图/K 生活区出入口/K08 2 号门内的宿舍区交叉口.jpg",
+      "size": [
+        1080,
+        810
+      ]
+    },
+    {
+      "id": "K09",
+      "key": "livinggate9",
+      "name": "风采园与内环路口卫星局部",
+      "note": "第三食堂斜向外墙旁的支路接入内环路，对照 K01 和 J08 定位现 3 号门。树冠遮挡处无法判读门岗立面。",
+      "by": "Esri World Imagery · Vantor / A01 同地段",
+      "src": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=12622419.5012,2639200.7960,12622659.4743,2639422.7712&bboxSR=3857&imageSR=3857&size=800,740&format=jpg&f=image",
+      "f": "原图/K 生活区出入口/K09 风采园与内环路口卫星局部.jpg",
+      "size": [
+        800,
+        740
+      ]
+    },
+    {
+      "id": "K10",
+      "key": "livinggate10",
+      "name": "贝岗门旧门牌与岗亭",
+      "note": "当时中行旁的门标为 3 号门。对照 J09、K11 和 K12，可见左侧人行口、蓝色岗亭与斑马线。现编号为 4 号门。",
+      "by": "广外学生服务大厅 / 2019-08-24",
+      "src": "https://www.sohu.com/a/336113871_688938",
+      "url": "https://5b0988e595225.cdn.sohucs.com/images/20190824/86d345db11bc48578d6d6850f067744f.jpeg",
+      "f": "原图/K 生活区出入口/K10 贝岗门旧门牌与岗亭.jpg",
+      "size": [
+        1080,
+        810
+      ]
+    },
+    {
+      "id": "K11",
+      "key": "livinggate11",
+      "name": "贝岗门从广外西路看入",
+      "note": "参考深色分段栅门、靠左的人行口及红白隔离桩。远处可见学生活动中心连桥。",
+      "by": "广外学生服务大厅 / 2020-08-11",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p9.itc.cn/q_70/images03/20200811/b3699b96309640898dac162c9d81525a.jpeg",
+      "f": "原图/K 生活区出入口/K11 贝岗门从广外西路看入.jpg",
+      "size": [
+        852,
+        575
+      ]
+    },
+    {
+      "id": "K12",
+      "key": "livinggate12",
+      "name": "4 号门从校内看向贝岗",
+      "note": "2023 年开放时的现场照片。校内视角右侧为蓝底银框岗亭，近处可见分节铁门与人行口，远处是贝岗街铺。",
+      "by": "高考直通车 / 2023-02-16",
+      "src": "https://app.gaokaozhitongche.com/newsguide/h/0g6dzqJN",
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/BHVblkic2IbPcic9KtVcBx2sXfDp6GuJsa0u0Jrdk4Hk5dYLRFx20lyb262P2qRaK1u7IjhuaQfmuJ1yPibR3DCJg/640?wx_fmt=jpeg",
+      "f": "原图/K 生活区出入口/K12 4 号门从校内看向贝岗.jpg",
+      "size": [
+        1080,
+        1440
       ]
     }
   ]

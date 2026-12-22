@@ -74,6 +74,7 @@ scene['植被校核']=json.dumps(runpy.run_path(str(SRC/'plant_clearance.py'))['
 runpy.run_path(str(SRC/'plaza_lighting.py'))['place_plaza_lights'](scene)
 bpy.data.texts.new('近景校核与来源').write((ROOT/'参考资料'/'近景校核.md').read_text(encoding='utf8'))
 bpy.data.texts.new('下沉广场与校界').write((ROOT/'参考资料'/'下沉广场与校界.md').read_text(encoding='utf8'))
+bpy.data.texts.new('生活区入口与球场').write((ROOT/'参考资料'/'生活区入口与球场.md').read_text(encoding='utf8'))
 bpy.data.texts.new('植物来源与署名').write((ROOT/'参考资料'/'植被来源.md').read_text(encoding='utf8'))
 scene['比例与朝向']='1 单位 = 1 m。+Y 北，+X 东。A01 图上 (800,1600) 为局部原点。'
 scene['范围']='外环东路 178 号 · 广外大学城校区外部场景，2025年卫星底图，校验至2026年可见资料'
@@ -92,7 +93,7 @@ for col in scene.collection.children:
     else:col.color_tag='COLOR_02'
 if 'nosave' not in arguments:
     bpy.context.preferences.filepaths.save_version=0
-    savepath=OUT/('试排.blend' if preview else '广外大学城校区-场景-V1.0.6.blend')
+    savepath=OUT/('试排.blend' if preview else '广外大学城校区-场景-V1.0.7.blend')
     if savepath.exists():
         from datetime import datetime
         savepath=OUT/(savepath.stem+'-'+datetime.now().strftime('%Y%m%d-%H%M%S')+'.blend')

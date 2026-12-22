@@ -37,6 +37,14 @@ def bvh(tris):
                                 all_triangles=True)
 
 
+def reserved(x, y):
+    # 不把临近的行道树移回宿舍球场、球场入口或校门通行口。
+    u,v=x/.552253+800,1600-y/.54912
+    return (303<u<385 and 2613<v<2656 or 385<=u<449 and 2631<v<2638
+            or any(abs(u-a)<w and abs(v-b)<h for a,b,w,h in (
+                (747,2010,22,22),(822,2626,15,29),(314,2928,25,16),(373,2435,20,21))))
+
+
 class Site:
     def __init__(self, scene):
         walls, soil, grass, hills, roads, walks, bridges = [], [], [], [], [], [], []
@@ -194,7 +202,7 @@ def infill(scene, site, refs, meshes, models):
     def near(group, x, y, limit):
         return any(abs(x-u) < limit and (x-u)**2+(y-v)**2 < limit**2 for u, v in group)
 
-    for road in ('spine', 'gate2', 'lake'):
+    for road in ('spine', 'gate4', 'gate2', 'lake'):
         path, width, _, _ = refs[road]
         line = sp.LineString(path)
         tree = road != 'lake'
@@ -219,6 +227,7 @@ def infill(scene, site, refs, meshes, models):
                     offset = side*(width/2+gap)
                     x = (q.x-offset*(t.y-q.y)-800)*.552253
                     y = (1600-q.y-offset*(t.x-q.x))*.54912
+                    if reserved(x,y):continue
                     if near(poles, x, y, 2.35 if tree else 1.35) or near(trunks, x, y, 5.55 if tree else 1.18):
                         continue
                     if near(shrubs, x, y, 1.32 if tree else 1.05):
@@ -241,7 +250,7 @@ def infill(scene, site, refs, meshes, models):
                         continue
                     added[road] += 1
                     title, col = ('常绿乔木', '绿化 | 树冠与行道树') if tree else ('灌木', '绿化 | 灌木和簕杜鹃')
-                    label = {'spine':'生活区主路', 'gate2':'二号门', 'lake':'语心湖'}[road]
+                    label = {'spine':'生活区主路', 'gate4':'贝岗门', 'gate2':'二号门', 'lake':'语心湖'}[road]
                     obj = bpy.data.objects.new(f'{title} {label} {added[road]:03}', mesh)
                     bpy.data.collections[col].objects.link(obj)
                     mat = np.eye(4)
@@ -304,7 +313,7 @@ def run(scene, refs, meshes):
         base = site.footing(x, y, z, False)
 
         def fit(u, v, level, trials):
-            if level is None:
+            if level is None or reserved(u,v):
                 return None
             # I ♥ GDUFS 圆台只保留专设花坛。散植优先移到附近绿地。
             if not fixed and math.hypot(u-18.56, v-168.98) < 13.95:

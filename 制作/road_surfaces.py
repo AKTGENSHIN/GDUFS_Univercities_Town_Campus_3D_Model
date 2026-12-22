@@ -23,7 +23,8 @@ def fix_road_surfaces():
     groups = ('生活区','行政办公区','博学楼','崇实楼','体育运动区','人行设施',
               '入口与广场','校区门户','语心广场')
     for o in scene.objects:
-        if o.type != 'MESH' or o.data.users != 1 or o.data.shape_keys or o.data.uv_layers:
+        # 门翼按斜距分跨，有些栏片仅使用一次。它们的柱脚必须保留完整土层。
+        if o.type != 'MESH' or '净跨内竖杆' in o.data or o.data.users != 1 or o.data.shape_keys or o.data.uv_layers:
             continue
         if not any(c.name.startswith(groups) for c in o.users_collection):
             continue

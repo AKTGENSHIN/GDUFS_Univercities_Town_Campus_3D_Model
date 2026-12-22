@@ -1,4 +1,4 @@
-"""广外外景 V1.0.6。从原始建模脚本生成，不修改 Blender 全局偏好。"""
+"""广外外景 V1.0.7。从原始建模脚本生成，不修改 Blender 全局偏好。"""
 from pathlib import Path
 import importlib.util
 import bpy
@@ -18,7 +18,7 @@ def stabilize(scene, pool_plan):
             module = _local(name)
             print(name,getattr(module,'fix_'+name)(),flush=True)
         _local('pool_view').set_pool_view(scene, pool_plan)
-        scene['广外表面修复'] = 'V1.0.6'
+        scene['广外表面修复'] = 'V1.0.7'
     # 只调整当前文件，保留显卡设置和应用首选项。
     scene.display.viewport_aa = '8'
     scene.display.shading.show_cavity = False
@@ -34,11 +34,11 @@ def stabilize(scene, pool_plan):
             v.shading.show_object_outline=False
             v.lock_camera=False
             if screen.name == 'Layout':
-                # 中环东路上方向博学楼看，打开即见双梯与分岔平台。
+                # 广外东路上方向西看，打开即见二号门、沿街围栏与进校主路。
                 r=v.region_3d
                 r.view_perspective='PERSP'
-                eye=Vector(((784-800)*.552253,(1600-2078)*.54912,66))
-                target=Vector(((852-800)*.552253,(1600-1922)*.54912,-1.86))
+                eye=Vector(((896-800)*.552253,(1600-2635)*.54912,19))
+                target=Vector(((799-800)*.552253,(1600-2624)*.54912,1.2))
                 r.view_location=target
                 r.view_distance=(eye-target).length
                 r.view_rotation=(target-eye).to_track_quat('-Z','Y')

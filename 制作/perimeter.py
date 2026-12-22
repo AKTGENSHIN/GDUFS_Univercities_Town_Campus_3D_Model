@@ -98,11 +98,15 @@ def build_perimeter():
 
     # 短翼在门亭外缘结束。教学区西门紧贴中环东路，沿街段直接衔接翼端。
     west=[]
+    wings={}
     for idx,a,b in gate_wings:
         if idx==0:west.append(b)
-        panel(a,b,idx in (0,3),False,idx!=0,'门岗侧翼')
+        if idx in (1,2,4,5):wings.setdefault(idx,[]).append(b)
+        panel(a,b,idx in (0,3),False,idx==3,'门岗侧翼')
     series=[('outer',1,'外环东路'),('middle',-1,'中环教学区'),('middle',1,'中环生活区'),
-            ('west_s',-1,'广外西路南段'),('west_n',-1,'广外西路北段'),('east',-1,'广外东路')]
+            ('west_s',-1,'广外西路南段'),('west_n',-1,'广外西路北段'),('east',-1,'广外东路'),
+            ('inner',-1,'内环生活区')]
+    entrances={('middle',1):1,('east',-1):2,('inner',-1):4,('west_s',-1):5}
     mask=sp.Polygon(boundary).buffer(-.48)
     for key,side,title in series:
         path,w,kind,outer=road_refs[key]
@@ -120,11 +124,34 @@ def build_perimeter():
         def usable(a,b):
             if math.dist(a,b)>9.5 or not mask.contains(sp.LineString([a,b])):return False
             return all(fence_clear(*v,u) for u,v in ([a,b],shift([a,b],.29),shift([a,b],-.29)))
+        gate=entrances.get((key,side))
+        if gate is not None:
+            # 斜交处不能沿道路直接截断。两端分别从门翼折回最近的可用街边立柱，
+            # 跨长按真实斜距重新均分，门前整段不设栏。连接段自带起柱，末柱由街边供给。
+            project=lambda p:track.project(sp.Point(p))
+            left,right=sorted(wings[gate],key=project)
+            lo,hi=project(left),project(right)
+            retained=[]
+            for sign,b,d in [(-1,left,lo),(1,right,hi)]:
+                candidates=[q for q in nodes if sign*(project(q)-d)>3.6]
+                if sign<0:candidates.reverse()
+                for j,q in enumerate(candidates[:-1]):
+                    if math.dist(q,b)>36:raise RuntimeError(f'{title} 门岗过远 {b}')
+                    if not usable(q,candidates[j+1]):continue
+                    length=math.dist(q,b)
+                    n=max(1,round(length/5.32))
+                    pts=[(b[0]+(q[0]-b[0])*k/n,b[1]+(q[1]-b[1])*k/n) for k in range(n+1)]
+                    if not all(usable(a,c) for a,c in zip(pts,pts[1:])):continue
+                    for a,c in zip(pts,pts[1:]):panel(a,c,False,False,False,'门岗侧翼')
+                    retained.extend(candidates[j:])
+                    break
+                else:raise RuntimeError(f'{title} 无法连接到门岗 {b}')
+            nodes=sorted(retained,key=project)
         segments=list(zip(nodes,nodes[1:]))
         flags=[usable(a,b) for a,b in segments]+[False]
         for j,(a,b) in enumerate(segments):
             if not flags[j]:continue
-            study=(side<0 if key=='middle' else a[1]<2350 if key=='east' else key!='west_s')
+            study=(side<0 if key=='middle' else a[1]<2350 if key=='east' else key not in ('west_s','inner'))
             light=study and j%6==2 and flags[j+1] and (j>0 and flags[j-1])
             panel(a,b,study,light,not flags[j+1],title)
 

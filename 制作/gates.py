@@ -1,8 +1,10 @@
-# Secondary gatehouses and southeast inscription boulder. A01 map anchors, B02, B04, A02 and H02 elevations.
+# A01 道路对位。1号门据 2024-09 广外新闻网 97353 号报道，2号门据 H02 右下。
+# 风采园和贝岗门保留 J08、J09 及 2023 贝岗实景中的深色分节铁门。
 def build_gates():
-    global gate_wings
+    global gate_wings,gate_paint
     gate_wings=[]
-    from math import cos, sin, pi, radians
+    gate_paint=[]
+    from math import cos, sin, pi, radians,hypot,atan2
     from random import Random
     rng=Random(721)
     groupname='校区门户 · 次入口'
@@ -15,6 +17,10 @@ def build_gates():
     steel=mat('次门 · 不锈钢','#bbc3c5',.27,.69,.04)
     iron=mat('次门 · 深灰铁艺','#394045',.42,.45,.06)
     pane=mat('门房 · 反光窗','#4e6b6d',.24,.36,.08)
+    warm=mat('门房 · 粉红防滑砖','#c98978',.83,0,.18)
+    amber=mat('门房 · 金黄导向砖','#e6bc7e',.83,0,.12)
+    blue=mat('门牌 · 靛蓝铝板','#235688',.39,.23)
+    mortar=mat('门房 · 深红砖缝','#753d32',.87)
     light='#fdfbf0'
     def frame(u,v,angle):
         a=radians(angle)
@@ -25,16 +31,83 @@ def build_gates():
         def O(x,y,z,r,h,c,n=12):cyl(*p(x,y,z),r/.55,h,c,n)
         def F(points,c):face([p(*pp) for pp in points],c)
         def P(points,z,h,c):poly([p(*pp)[:2] for pp in points],z,h,c)
-        def T(s,x,y,z,size,c,da=0,font='simhei',scale=1):label(s,p(x,y,z),size,c,a+da,font=font,scale=scale)
+        def T(s,x,y,z,size,c,da=0,font='simhei',scale=1):
+            ob=label(s,p(x,y,z),size,c,a+da,font=font,scale=scale)
+            if home and size<.28:
+                ob.data.extrude=.006
+                ob.data.bevel_depth=.001
         return p,B,R,O,F,P,T
 
-    # Local x runs left to right from the public side. The central lane is kept at the width of the site plan.
+    # 从市政道路朝校园看，+X 向右、+Y 指向校外。位置与 road_layout 的
+    # 接入段相切，门翼按同一框架生成，沿街铁栏由 perimeter 接到翼端。
+    homes={
+        1:(746.789,2009.729,-127.997,13),
+        2:(822,2626,-86,19),
+        3:(313.999,2927.529,25.216,13.6),
+        4:(373.415,2434.528,131.362,13),
+    }
+    def end_gate(obj,number):
+        u,v,ang,pxwidth=homes[number]
+        obj['生活区门号']=number
+        obj['路口中心 A01']=[float(u),float(v)]
+        obj['横向角度']=float(ang)
+        obj['接入路宽像素']=float(pxwidth)
+
+    def resident_edge(pxwidth):
+        return .5523*pxwidth/2+.24
+
+    def marking(points,tone='白'):
+        gate_paint.append(([p(*q)[:2] for q in points],tone))
+
+    def stripe(x,y,w,d,tone='白'):
+        marking([(x+u*w*.5,y+v*d*.5) for u,v in [(-1,-1),(1,-1),(1,1),(-1,1)]],tone)
+
+    def tuft(x,y,z,wx,wy,h,colors,n=8):
+        r0=[(x,y,z-.5*h)]*n
+        for frac,rad in ((-.31,.79),(.037,1),(.324,.81),(.5,0)):
+            shift=rng.uniform(-.15,.15)
+            r1=[(x+wx*rad*cos(2*pi*j/n+shift)*rng.uniform(.89,1.1),y+wy*rad*sin(2*pi*j/n+shift)*rng.uniform(.89,1.1),z+h*frac) for j in range(n)]
+            for j in range(n):
+                q=[r0[j-1],r0[j],r1[j],r1[j-1]]
+                if rad==0:q.pop()
+                if frac==-.31:q.pop(0)
+                F(q[::-1],rng.choice(colors))
+            r0=r1
+
+    def gate_garden(x):
+        # 一号门外墙下的半圆花池。白色栅片、紫红外圈、黄绿内圈和簕杜鹃。
+        border=[]
+        for j in range(37):
+            a=pi*j/36
+            xx,yy=x+1.16*cos(a),2.063+1.13*sin(a)
+            border.append((xx,yy))
+            B(xx,yy,.049,.069,.025,.15,trim,a+pi/2)
+            O(xx,yy,.196,.024,.014,trim,6)
+            if j:
+                for z in (.079,.154):R((*border[j-1],z),(xx,yy,z),.011,trim)
+        P(border,.045,.108,'#665138')
+        for r,n,colors,height in ((.96,24,['#713545','#893d4b','#5f2d37'],.26),
+                                  (.68,17,['#9da745','#8ba040','#abb354'],.35)):
+            for j in range(n):
+                a=pi*(j+.5)/n
+                tuft(x+r*cos(a),2.128+r*sin(a),.15+.5*height,.147,.139,height,colors,6)
+        green=['#416631','#345728','#657c42']
+        for dx in [-.18,0,.18]:
+            tuft(x+dx,2.42,.626,.27,.265,.95-abs(dx),green)
+        for j in range(15):
+            a=2*pi*j/15
+            z=rng.uniform(.68,1.13)
+            dx,dy=.34*cos(a),.248*sin(a)
+            tuft(x+dx,2.42+dy,z,.146,.114,.29,green,6)
+            tuft(x+1.26*dx,2.42+1.27*dy,z+.073,.077,.081,.136,['#ed6792','#cd3566','#b33d74'],5)
+
     for idx,(name,u,v,ang,pxwidth,side) in enumerate([
-            ('教学区西门',740,1894,51,16,-1),('生活区1号门',717,2033,-128,14,1),
-            ('生活区2号门',791,2616,-109,14,1),('教学区东南门',1383,2026,-40,18,1)]):
+            ('教学区西门',740,1894,51,16,-1),('生活区1号门',*homes[1],1),
+            ('生活区2号门',*homes[2],1),('教学区东南门',1383,2026,-40,18,1)]):
         begin(groupname,name+' · 双岗亭与通廊')
         p,B,R,O,F,P,T=frame(u,v,ang)
-        edge=.55*pxwidth/2
+        home=idx in (1,2)
+        edge=resident_edge(pxwidth) if home else .55*pxwidth/2
         east=idx==3
         finish=rose if east else brick
         sign='教学区东门' if east else name
@@ -56,23 +129,37 @@ def build_gates():
             x=s*(edge+extra+w/2)
             roofx=x-s*extra/2
             roofw=w+extra
-            B(roofx,0,-.058,roofw+.56,5.15,.18,stone)
+            B(roofx,0,-.058,roofw+.4 if home else roofw+.56,5.15,.18,stone)
             B(x,0,.115,w+.09,4.04,.76,plaster)
             B(x,0,.83,w+.15,4.12,.085,trim)
             B(x,0,.915,w,3.98,2.345,finish)
             # Front masonry and the two return walls.
             for i in range(1,5 if east else 24):
                 zz=.92+i*(.45 if east else .095)
-                B(x,1.993,zz,w,.012,.013 if east else .007,'#914338')
-                B(x-s*w/2,0,zz,.014,3.965,.011 if east else .007,'#914338')
+                joint=mortar if home else '#914338'
+                B(x,1.993,zz,w,.012,.013 if east else .007,joint)
+                B(x-s*w/2,0,zz,.014,3.965,.011 if east else .007,joint)
+                if home:
+                    # 清水砖交错竖缝。省略窗框和玻璃背后的细线。
+                    B(x,-1.993,zz,w,.012,.007,joint)
+                    for k in range(15):
+                        dx=(k-7+.5*(i%2))*.251
+                        if abs(dx)>w/2-.018:continue
+                        for front in (-1,1):
+                            if 1.03<zz<2.4 and abs(dx)<1.06 and (main or front<0 or idx==2):continue
+                            B(x+dx,1.991*front,zz-.088,.007,.011,.086,joint)
             if east:
                 for i in range(1,5):B(x-w/2+w*i/5,1.995,.94,.012,.011,2.23,'#964637')
             if main:
                 window(x,1.99,2.2,0,1,3)
                 T(sign,x,2.037,2.67,.29,gold)
+            elif idx==2:
+                window(x,1.99,2.29,0,1,3)
+                T('广东外语外贸大学',x,2.043,2.68,.31,gold,font='simkai')
             else:
-                T('广东外语外贸大学',x,2.048,2.19,.39,gold,font='simkai',scale=.98)
-                T('GUANGDONG UNIVERSITY OF FOREIGN STUDIES',x,2.049,1.78,.145,gold,scale=1.01)
+                signmetal=steel if idx==1 else gold
+                T('广东外语外贸大学',x,2.038 if home else 2.048,2.19,.39,signmetal,font='simkai',scale=.98)
+                T('GUANGDONG UNIVERSITY OF FOREIGN STUDIES',x,2.017 if idx==1 else 2.049,1.78,.145,signmetal,scale=1.01)
             window(x,-1.99,2.05,0,-1,3)
             window(x-s*w/2,.82,1.45,1,-s,2)
             B(x-s*(w/2+.06),-.92,.13,.126,1.03,2.29,trim)
@@ -85,20 +172,25 @@ def build_gates():
             B(roofx,0,3.408,roofw+.84,4.78,.129,trim)
             B(roofx,0,3.537,roofw+.78,4.72,.062,plaster)
             B(roofx,0,3.6,roofw+.61,4.55,.038,'#bab2a7')
-            if not east:
+            if not east and not (main and idx==2):
                 B(x,0,3.625,w-.16,3.79,.338,'#8f3d34')
                 B(x,0,3.962,w+.32,4.24,.11,trim)
                 B(x,0,4.072,w+.46,4.38,.077,trim)
                 B(x,0,4.15,w+.31,4.23,.03,'#aea69c')
             else:B(roofx,0,3.637,roofw+.8,4.7,.07,trim)
             if main:
-                B(s*(edge+extra/2),0,.124,extra-.19,5.1,.015,'#c2735e' if idx in (1,2) else '#c6beb5')
+                B(s*(edge+extra/2),0,.124,extra-.19,5.1,.015,warm if home else '#c6beb5')
                 for yy in (-1.73,1.73):
                     post=s*(edge+.31)
                     B(post,yy,.12,.663,.651,.838,plaster)
                     B(post,yy,.941,.689,.68,.09,trim)
                     B(post,yy,1.032,.545,.553,2.132,finish)
-                    B(post,yy,1.032,.143,.575,2.1,trim)
+                    if idx==2:
+                        for j in range(-1,2):
+                            B(post+j*.17,yy,1.032,.132,.595,2.1,trim)
+                    elif idx==1:
+                        for j in range(1,21):B(post,yy,1.032+.095*j,.549,.559,.009,mortar)
+                    else:B(post,yy,1.032,.143,.575,2.1,trim)
                     B(post,yy,3.112,.625,.65,.119,trim)
                     B(post,yy+.33,2.83,.267,.19,.242,iron)
                     B(post,yy+.435,2.87,.212,.022,.16,light)
@@ -108,6 +200,7 @@ def build_gates():
                     for j in range(6):O(s*(edge+.14+(extra-.25)*j/5),yy,rz,.017,.31,steel,6)
                 # Access control pedestals, card readers and retractable fins.
                 spaces=4 if idx==0 else 3
+                if home:spaces=2
                 step=(extra-.92)/spaces
                 for j in range(spaces+1):
                     xx=s*(edge+.71+j*step)
@@ -117,20 +210,35 @@ def build_gates():
                     B(xx,.662,.57,.157,.024,.402,'#356995')
                     B(xx,.679,.763,.07,.01,.042,'#8bff96')
                     if j<spaces:
-                        B(xx+s*.254,0,.28,.305,.054,.679,'#70a4b1')
+                        if home:
+                            # 玻璃翼片处于收拢状态，两通道均保留完整人行口。
+                            B(xx+s*.115,-.053,.28,.026,.728,.679,'#70a4b1')
+                        else:B(xx+s*.254,0,.28,.305,.054,.679,'#70a4b1')
                         R((xx,.25,1.12),(xx,.25,1.402),.022,steel)
                         B(xx,.25,1.4,.18,.07,.22,iron)
                         B(xx,.29,1.43,.145,.019,.169,pane)
             # 外侧短翼与沿街栅栏在 perimeter.py 共用立杆和花饰，保留门廊通行宽度。
             xx=s*(edge+extra+w)
-            gate_wings.append((idx,p(xx+s*.167,0)[:2],p(xx+s*3.4,0)[:2]))
+            gate_wings.append((idx,p(xx+s*.167,0)[:2],p(xx+s*(1.5 if home else 3.4),0)[:2]))
 
+        if home:end_gate(flush(),idx)
         begin(groupname,name+' · 车闸及人行道')
         # Flush flared threshold and paving for the reader queues.
         for s in (-1,1):
             out=edge+(passage+3.55 if s==side else 3.95)
-            P([(s*edge,-4.6),(s*(out-.55),-4.6),(s*(out+.19),-2.41),
-               (s*(out+.19),3.09),(s*(out-.18),4.65),(s*edge,4.65)],-.056,.089,stone)
+            if home:
+                front=3.0 if idx==2 and s<0 else 4.0
+                P([(s*(edge-.25),-4),(s*(out-.34),-4),(s*(out+.2),-2.64),
+                   (s*(out+.2),2.66),(s*(out-.18),front),(s*(edge-.25),front)],-.056,.106,warm)
+                # 收边和出入口触感砖带。满足 road_surfaces 顶面镶嵌规则。
+                B(s*(edge-.165),(front-4)/2,.022,.17,front+4,.04,plaster)
+                if s==side:
+                    for sign_y in (-1,1):
+                        B(s*(edge+1.37),sign_y*3.28,.043,.36,1.44,.016,amber)
+                        B(s*(edge+1.37),sign_y*2.885,.05,1.1,.28,.01,amber)
+            else:
+                P([(s*edge,-4.6),(s*(out-.55),-4.6),(s*(out+.19),-2.41),
+                   (s*(out+.19),3.09),(s*(out-.18),4.65),(s*edge,4.65)],-.056,.089,stone)
         if idx==0:
             P([(-edge,-2.6),(edge,-2.6),(edge,1.96),(7.19,4.84),(7.19,8.42),
                (-7.19,8.42),(-7.19,4.84),(-edge,1.96)],-.041,.08,'#656365')
@@ -150,25 +258,77 @@ def build_gates():
                     B(xp,.02,1.08,.49*length/12,.1,.104,'#d5362e' if not east else '#eaba40')
                 O(s*(edge-.109),.02,.014,.061,1.118,iron)
         else:
-            # Paired half-open, wheeled stainless concertina panels.
+            # 双向伸缩闸，机头和叉架退到路边，保留直通路面。
+            clear=2.6 if idx==1 else 3.7
             for s in (-1,1):
-                length=edge*(.56 if idx==1 else .45)
-                xx=s*(edge-length/2)
-                for z in (.23,1.72,2.173):B(xx,0,z,length,.057,.05,steel)
-                for j in range(10):
-                    xp=s*(edge-length*j/9)
-                    B(xp,0,.173,.053,.092,2.081,steel)
-                    if j%3==0:
-                        R((xp,-.066,.124),(xp,.066,.124),.11,iron,10)
-                        B(xp,0,.23,.087,.105,2.135,steel)
-                    if j<9:
-                        for z1,z2 in ((.26,1.71),(1.71,.26)):R((xp,.064,z1),(xp-s*length/9,.064,z2),.018,steel)
+                length=edge-clear-.35
+                high=1.44 if idx==1 else 1.82
+                lead=s*(clear+.148)
+                B(lead,0,.138,.293,.432,high-.1,steel)
+                B(lead,.221,.501,.234,.03,high-.592,iron)
+                B(lead,.243,high-.195,.196,.021,.027,'#ce4e36')
+                B(lead,0,high+.038,.287,.421,.053,iron)
+                for k in (-1,1):
+                    R((lead,k*.095,.072),(lead,k*.207,.072),.086,iron,12)
+                count=7 if idx==1 else 9
+                for j in range(count+1):
+                    xp=s*(edge-length*j/count)
+                    for k in (-1,1):
+                        O(xp,k*.185,.077,.022,high-.13,steel,8)
+                        if j%2==0:R((xp,k*.122,.061),(xp,k*.195,.061),.075,iron,10)
+                    R((xp,-.19,high-.067),(xp,.19,high-.067),.026,steel)
+                    if j<count:
+                        for h in (0.,.47):
+                            for f in (-1,1):
+                                R((xp,.202*f,.47+h+.283*f),
+                                  (xp-s*length/count,.202*f,.47+h-.283*f),.015,steel)
+                # 门内道闸竖起，向两侧分开，避免在通道中央设置装饰构件。
+                x=s*(edge-.465)
+                B(x,-1.169,-.035,.314,.422,1.093,steel)
+                B(x,-1.169,1.058,.316,.426,.064,iron)
+                B(x,-.954,.72,.227,.019,.187,iron)
+                B(x,-.941,.811,.184,.012,.026,'#82d799')
+                for j in range(8):
+                    B(x,-.877,.906+.335*j,.087,.071,.335,'#bf352d' if j%2 else trim)
+            if idx==1:
+                # K02：门和中环东路之间有一条横过入口车道的人行横道。
+                for j in range(-5,6):stripe(j*.632,3.502,.316,2.197)
+                gate_garden(-edge-1.975)
+                # K03 从校内向外看的右侧为升高的独立薄檐和高柱。
+                B(-edge-1.975,-.734,4.179,4.94,6.47,.106,trim)
+                B(-edge-1.975,-.734,4.284,4.78,6.34,.061,'#c6c5bc')
+                for xx in (-edge-.343,-edge-3.38):
+                    B(xx,-3.273,.045,.554,.551,.628,plaster)
+                    B(xx,-3.273,.673,.574,.564,.058,trim)
+                    B(xx,-3.273,.731,.49,.476,2.699,brick)
+                    B(xx,-3.273,3.43,.527,.503,.062,trim)
+                    B(xx,-3.273,3.492,.453,.44,.687,trim)
+                    for j in range(1,29):
+                        B(xx,-3.513,.731+j*.095,.49,.011,.007,mortar)
+                B(-edge-1.975,-3.273,4.127,1.611,.089,.052,light)
+            else:
+                # H02 门前人行岛旁黄网格，与路面一并镶嵌。
+                lo,hi=1.45,4.22
+                width=edge-.58
+                for row in (lo,hi):
+                    stripe(0,row,2*width,.102,'黄')
+                for side_mark in (-1,1):
+                    stripe(width*side_mark,(lo+hi)/2,.098,hi-lo,'黄')
+                    for k in range(-5,6):
+                        x0=k*1.62
+                        y1=max(0,-width-x0)
+                        y2=min(hi-lo,width-x0)
+                        if y2-y1<.06:continue
+                        marking([(side_mark*(x0+j+d),lo+j) for j,d in
+                            [(y1,-.054),(y1,.054),(y2,.054),(y2,-.054)]],'黄')
         for s in (-1,1):
-            for r in (2.93,4.31):
+            for r in ((2.85,3.516) if home else (2.93,4.31)):
                 x=s*(edge+.32)
-                O(x,r,-.02,.089,.858,iron)
+                O(x,r,-.071 if home else -.02,.089,.909 if home else .858,iron)
                 O(x,r,.658,.091,.076,'#f4cd66')
                 O(x,r,.839,.091,.031,steel)
+        if home:
+            end_gate(flush(),idx)
         if idx==0:
             for k in range(-8,9):
                 x=k*.81
@@ -181,7 +341,148 @@ def build_gates():
                 B(x,4.65,.234,.33,.51,.068,iron)
                 B(x,4.65,.297,.319,.499,.078,'#f6cf50')
 
+    # 风采园门和贝岗门采用 J08、J09 中的尖顶灰铁扇。2023 年实拍中贝岗门
+    # 靠左一扇向内折起，补入门侧的蓝色值班亭和沿街红白分隔桩。
+    charcoal=mat('门扇 · 枪灰色烤漆','#454b52',.45,.46,.04)
+    yellowblack=mat('限车墩 · 警示黄','#dfad42',.67)
+    signal=mat('门前护桩 · 反光红','#c43e33',.48,.14)
+
+    def pillar(x):
+        B(x,0,-.046,.258,.29,.183,stone)
+        B(x,0,.137,.139,.155,2.276,charcoal)
+        B(x,0,2.413,.157,.176,.048,iron)
+        for z in (.33,1.883):
+            B(x,0,z,.165,.177,.083,iron)
+
+    def leaf_panel(start,finish,hinged=False):
+        # 横梃、交错装饰短档、两端管、合页和底部脚轮一并沿门扇旋转。
+        ax,ay=start
+        bx,by=finish
+        a=atan2(by-ay,bx-ax)
+        length=hypot(bx-ax,by-ay)
+        def pt(d,off=0):
+            return ax+d*cos(a)-off*sin(a),ay+d*sin(a)+off*cos(a)
+        for z in (.144,2.196):
+            B(*pt(length/2),z,length,.068,.078,charcoal,a)
+        for d in (.03,length-.03):
+            B(*pt(d),.175,.056,.068,2.075,charcoal,a)
+        n=max(3,round((length-.06)/.161))
+        gap=(length-.06)/n
+        for k in range(1,n):
+            d=.03+k*gap
+            x,y=pt(d)
+            B(x,y,.211,.033,.042,2.088,charcoal,a)
+            B(x,y,2.29,.049,.05,.032,iron,a)
+            corners=[xyz(*p(*pt(d+u*.035,v*.027),2.321)) for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))]
+            emit(corners+[xyz(*p(x,y,2.435))],[(0,1,2,3),(1,0,4),(2,1,4),(3,2,4),(0,3,4)],iron)
+            if k<n-1:
+                B(*pt(d+gap/2),1.696 if k%2 else 1.93,gap-.02,.033,.03,charcoal,a)
+        if hinged:
+            for z in (.336,1.896):O(*pt(0),z,.032,.111,steel,8)
+            d=length-.2
+            R((*pt(d,-.043),.065),(*pt(d,.043),.065),.08,iron,10)
+            B(*pt(d),.101,.112,.11,.055,steel,a)
+            R((*pt(length-.12,.072),.87),(*pt(length-.12,.072),1.16),.016,steel)
+            for z in (.87,1.16):
+                R((*pt(length-.12,0),z),(*pt(length-.12,.072),z),.015,steel)
+
+    def watch_box(x,y):
+        cobalt=mat('门亭 · 蓝色喷涂夹芯板','#285b96',.45,.22)
+        B(x,y,.041,2.176,2.17,.164,stone)
+        B(x,y,.205,2.05,2.04,2.465,cobalt)
+        for s in (-1,1):
+            for t in (-1,1):O(x+s*1.013,y+t*1.01,.204,.061,2.491,steel)
+            for axis in (0,1):
+                def slot(d,r,z,w,b,h,col):
+                    if axis==1:B(x+s*r,y+d,z,b,w,h,col)
+                    else:B(x+d,y+s*r,z,w,b,h,col)
+                slot(0,1.049,1.048,1.923,.063,1.211,steel)
+                for i in (-1,1):
+                    slot(.461*i,1.087,1.123,.87,.022,1.064,pane)
+                    slot(.071*i,1.11,1.523,.021,.025,.133,iron)
+                slot(0,1.089,1.062,1.914,.11,.036,trim)
+        B(x,y,2.671,2.248,2.234,.105,steel)
+        B(x,y,2.776,2.17,2.159,.034,plaster)
+        O(x-.58,y+.809,2.811,.089,.038,iron)
+        O(x-.58,y+.809,2.848,.065,.12,signal)
+
+    def motor_block(x,y):
+        # 旧照中入口外侧的梯形黑黄墩，上下段共用相同的收分。
+        for z,h,c in ((-.015,.172,iron),(.157,.135,yellowblack),(.292,.094,iron)):
+            pts=[xyz(*p(x+u*(.235-.165*sz),y+v*(.236-.172*sz),sz))
+                 for sz in (z,z+h) for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))]
+            emit(pts,cube,c)
+
+    def pedestrian_sign(x,y):
+        # K11 靠近蓝亭的过街标识，以三角形、行人和过街线做立体图案。
+        O(x,y,.04,.041,2.77,steel)
+        B(x,y+.062,2.284,.657,.064,.67,blue)
+        F([(x-.293,y+.096,2.36),(x+.293,y+.096,2.36),(x,y+.096,2.873)],light)
+        for j in range(-3,4):
+            B(x+.069*j,y+.104,2.371,.048,.012,.029,iron,-.11)
+        R((x+.033,y+.103,2.702),(x+.033,y+.119,2.702),.039,iron,12)
+        for path in [[(.03,.656),(-.024,.545),(.093,.419)],
+                     [(-.01,.553),(-.084,.485),(-.18,.468)],
+                     [(.108,.543),(.072,.611),(.007,.636),(-.074,.575),(-.136,.575)]]:
+            for (a,b),(c,d) in zip(path,path[1:]):
+                R((x+a,y+.112,b+2),(x+c,y+.112,d+2),.017,iron)
+
+    home=True
+    for no in (3,4):
+        u,v,ang,w=homes[no]
+        p,B,R,O,F,P,T=frame(u,v,ang)
+        edge=resident_edge(w)
+        name='生活区3号门 · 风采园' if no==3 else '生活区4号门 · 贝岗门'
+        begin(groupname,name+' · 临街门柱和铁栏')
+        for s in (-1,1):
+            out=edge+(7.1 if s==1 else 3.95)
+            a=s*(out+.167)
+            gate_wings.append((no+1,p(a,0)[:2],p(s*(out+1.5),0)[:2]))
+            width=2.92 if no==4 and s<0 else 2.16
+            P([(s*(edge-.23),-3.67),(s*(edge+width),-3.67),
+               (s*(edge+width),3.9),(s*(edge-.23),3.9)],-.05,.094,stone)
+            B(s*(edge-.147),0,.044,.145,6.81,.026,plaster)
+            # 侧栏间距随两侧街界变化，首末柱避开与 perimeter 共用的短翼。
+            n=3 if s==1 else 2
+            corners=[s*(edge+(out-edge-.1)*j/n) for j in range(n+1)]
+            for x in corners:pillar(x)
+            for a,b in zip(corners,corners[1:]):leaf_panel((a+s*.069,0),(b-s*.069,0))
+        if no==4:
+            watch_box(-edge-1.324,-1.501)
+            pedestrian_sign(-edge-.309,-2.691)
+        marker_x=-edge-.938
+        B(marker_x,.086,1.394,1.381,.063,.53,trim)
+        B(marker_x,.122,1.415,1.335,.02,.487,blue)
+        T('生活区'+str(no)+'号门',marker_x,.148,1.727,.216,trim)
+        T('风采园' if no==3 else '贝岗门',marker_x,.148,1.514,.157,trim)
+        end_gate(flush(),no)
+        begin(groupname,name+' · 车闸及人行道')
+        if no==3:
+            # 门扇关闭见 J08，按通车状态将两侧各两折向内收起。
+            for s in (-1,1):
+                q=[(s*(edge-.083),0),(s*(edge-.875),-1.791),(s*(edge-1.645),0)]
+                for a,b in zip(q,q[1:]):leaf_panel(a,b,True)
+                for j in range(3):motor_block(s*(2.875+j*1.232),2.768)
+            stripe(0,-2.5,6.904,.171)
+            for j in range(-4,5):stripe(j*.771,2.883,.395,2.382)
+        else:
+            q=[(edge-.083,0),(1.82,0),(-.132,0),(-1.92,-.82)]
+            for a,b in zip(q,q[1:]):leaf_panel(a,b,True)
+            # 门前沿街小桩分段收口，勿挡住左侧行人开口。
+            for first,n in ((-5.64,3),(-1.598,7)):
+                for j in range(n):
+                    x=first+.928*j
+                    O(x,3.922,-.073,.069,.975,signal)
+                    for z in (.166,.58):O(x,3.922,z,.071,.178,light)
+                    O(x,3.922,.901,.071,.026,iron)
+                R((first,3.921,.357),(x,3.921,.357),.033,steel)
+            stripe(0,-1.363,6.95,.158)
+            for j in range(-4,5):stripe(j*.741,2.033,.372,2.973)
+        end_gate(flush(),no)
+
     # B04. Inscription sits on the flat portion of an irregular weathered stone, surrounded by hand-placed bedding.
+    rng=Random(721)
+    home=False
     begin(groupname,'教学区东南门 · 题名石与花坛')
     p,B,R,O,F,P,T=frame(1295,1998,-67)
     granite=[mat('校名石 · '+k,c,.91,0,.4) for k,c in [('黄锈石','#c69364'),('晒面','#d3a578'),('背阴','#ad7450'),('斑驳','#bb875b')]]
@@ -211,17 +512,6 @@ def build_gates():
             F([a,b,c],granite[rng.choice(cols)])
             F([a,c,d],granite[rng.choice(cols)])
     T('广东外语外贸大学',0,.668,2.065,.567,'#c82721',font='simkai',scale=.87)
-    def tuft(x,y,z,wx,wy,h,colors,n=8):
-        r0=[(x,y,z-.5*h)]*n
-        for frac,rad in ((-.31,.79),(.037,1),(.324,.81),(.5,0)):
-            shift=rng.uniform(-.15,.15)
-            r1=[(x+wx*rad*cos(2*pi*j/n+shift)*rng.uniform(.89,1.1),y+wy*rad*sin(2*pi*j/n+shift)*rng.uniform(.89,1.1),z+h*frac) for j in range(n)]
-            for j in range(n):
-                q=[r0[j-1],r0[j],r1[j],r1[j-1]]
-                if rad==0:q.pop()
-                if frac==-.31:q.pop(0)
-                F(q[::-1],rng.choice(colors))
-            r0=r1
     for s in (-1,1):
         for x,y in ((3.8,.47),(5.67,.33),(4.89,-1.51)):
             x*=s

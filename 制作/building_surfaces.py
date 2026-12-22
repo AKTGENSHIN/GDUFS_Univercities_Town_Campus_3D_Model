@@ -117,7 +117,7 @@ def fix_building_surfaces():
         if ob.type!='MESH' or not any(c.name.startswith(groups) for c in ob.users_collection):
             continue
         m = ob.data
-        if m.users!=1 or m.shape_keys or m.uv_layers or m.get('接缝已修整'):
+        if '净跨内竖杆' in m or m.users!=1 or m.shape_keys or m.uv_layers or m.get('接缝已修整'):
             continue
         cuts = _cuts(m)
         if not cuts:

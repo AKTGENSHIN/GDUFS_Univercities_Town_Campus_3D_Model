@@ -106,6 +106,8 @@ def construct_roads():
         for sign in (-1,1):
             bars.append(segment(x,y,a+pi/2,.4*sign,(w/2-.8)*sign,sign*6.7,.55))
     crossings=sp.union_all(reserved)
+    gate_spans=[sp.LineString([b for idx,_,b in gate_wings if idx==i]) for i in (1,2,4,5)]
+    gate_zone=sp.union_all(gate_spans).buffer(11)
     keep=full.difference(junction.union(crossings))
     white=[];gold=[];islands=[]
     for k,(p,w,kind,outer) in refs.items():
@@ -119,8 +121,16 @@ def construct_roads():
                         white.append(segment(x,y,a,-3,3,0,.27))
         elif outer:
             for s in (-1,1):gold.append(band(lines[k].offset_curve(.47*s),.28))
+        elif k=='gate2':
+            # K07 显示校道两侧白实线和中间黄虚线。门前的网格区不再叠线。
+            clear=keep.difference(gate_zone.buffer(3))
+            for sign in (-1,1):
+                white.append(band(lines[k].offset_curve(sign*(w/2-.85)),.245).intersection(clear))
+            for x,y,a in intervals(p,12,6):
+                dash=segment(x,y,a,-2.7,2.7,0,.265)
+                if clear.contains(dash):gold.append(dash)
         else:
-            gold.append(band(lines[k],.26))
+            gold.append(band(lines[k],.26).difference(gate_zone))
     begin('道路系统','市政道路 | 分隔带与车道线')
     paint(sp.union_all(islands).intersection(keep),-.012,mat('道路 · 分隔带标线','#a7a389',.81))
     paint(sp.union_all(white).intersection(keep),-.008,chalk)
@@ -128,6 +138,10 @@ def construct_roads():
     paint(band(full.buffer(-.78).boundary,.245).intersection(street.buffer(1)),.001,chalk)
     begin('道路系统','路口 | 人行横道与停止线')
     paint(sp.union_all(bars).intersection(full.buffer(-.5)),.003,white_c)
+    begin('道路系统','生活区 | 门前网格线与过街斑马线')
+    for tone,col in [('黄',yellow),('白',chalk)]:
+        strokes=sp.union_all([sp.Polygon(pts) for pts,t in gate_paint if t==tone])
+        paint(strokes.intersection(full),.005,col)
     begin('道路系统','正门南广场 | 双黄线与虚线')
     for s in (-1,1):
         paint(stripe(origin.p(102,.55*s),origin.p(251,.55*s),.31),-.009,yellow)
@@ -152,17 +166,18 @@ def construct_roads():
                 for x,y,a in intervals(side,3.6):box(x,y,.17,.34,.34,1.06,edge,a)
     # 所有配景在实例化前再按完整路网检查，含后续脚本布置的树、车与灯。
     fence_paths=[sp.LineString(shift(refs[k][0],s*(refs[k][1]/2+6.5))) for k,s in
-                 [('outer',1),('middle',-1),('middle',1),('west_s',-1),('west_n',-1),('east',-1)]]
+                 [('outer',1),('middle',-1),('middle',1),('west_s',-1),('west_n',-1),('east',-1),('inner',-1)]]
     walk_mask=foot.union(extra).buffer(.72)
-    green_exclusion=walk_mask.union(sp.union_all(fence_paths).buffer(.94))
+    green_exclusion=walk_mask.union(sp.union_all(fence_paths).buffer(.94)).union(gate_zone)
     drive=full.buffer(1.1)
-    no_park=junction.union(crossings).buffer(5)
+    no_park=junction.union(crossings).buffer(5).union(gate_zone.buffer(5))
     rail_mask=walk_mask.union(junction).union(voids)
     for g in (green_exclusion,drive,no_park,rail_mask,full):sp.prepare(g)
     def fence_clear(x,y,prev):
         q=sp.LineString([prev,(x,y)]) if prev else sp.Point(x,y)
         return not rail_mask.intersects(q)
     def road_clear(k,x,y,z,s,a):
+        if k=='lamp' and sp.contains_xy(gate_zone,x,y):return False
         if k=='car':
             if z>.045:return not sp.contains_xy(drive,x,y)
             if sp.contains_xy(no_park,x,y):return False
