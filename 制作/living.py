@@ -128,7 +128,31 @@ def build_living():
     floor0=3.62
     storey=3.21
     top=floor0+6*storey
-    def apt_facade(F,w,clay,exterior=True,shade=0):
+    # G01、G02 的晒台两侧有实墙，栏杆止于墙边。用独立随机数避免改动院落绿化。
+    life=Random(260831)
+    diode=paint('门禁指示灯','#54c793',.28,.14)
+    reader=paint('刷卡面板','#152a32',.28,.19)
+    laundry=[paint('晾晒 · '+name,col) for name,col in (
+        ('雾蓝','#729bb1'),('靛青','#334a60'),('亚麻','#d8cfb5'),
+        ('豆绿','#839b83'),('浅灰','#d7e1e0'),('砖红','#b26759'))]
+    def balcony(F,x,z,width,exterior):
+        # 水平尺寸为 A01 像素。扶手插入左右墙端，立杆在扶手内侧。
+        for h in (.70,1.03,1.39):
+            F.B(x,.047,z+h,width+.09,.094,.043 if h<1.2 else .062,silver)
+        for t in (-.24,.24):
+            F.B(x+width*t,-.015,z+.373,.076,.092,1.044,satin)
+        if exterior and life.random()<.27:
+            F.B(x,-.66,z+2.56,width+.06,.073,.042,satin)
+            for dx in life.sample((-.28,0,.28),life.choice((1,2,2,3))):
+                u=x+dx*width
+                hue=life.choice(laundry)
+                drop=life.uniform(.54,.98)
+                # 带折痕的两段布面搭上晾杆，末端高于花槽。
+                for t in (-1,1):
+                    face([(*F.p(u,-.576),z+2.58),(*F.p(u+.42*t,-.654),z+2.58),
+                          (*F.p(u+.44*t,-.705),z+2.58-drop),(*F.p(u,-.603),z+2.54-drop)],hue)
+
+    def apt_facade(F,w,clay,exterior=True,shade=0,split=False):
         # Paired recessed drying balconies with a projecting utility wall.
         count=round((w-5)/13.15)
         bay=(w-5)/count
@@ -136,7 +160,9 @@ def build_living():
         for i in range(count+1):
             x=(i-count/2)*bay
             if not i%3 and exterior:
-                F.B(x,.015,floor0,.22,.28,top-floor0,drain)
+                F.C(x,.222,floor0,.104,top-floor0,drain,8)
+                for k in range(6):
+                    F.C(x,.222,floor0+k*storey+.49,.143,.075,satin,8)
             F.B(x,-.94,floor0,.47,2.05,top-floor0,cream if i%3 else clay)
             F.B(x,-.56,.09,.88,1.03,floor0-.09,parapet)
         for i in range(count):
@@ -146,16 +172,28 @@ def build_living():
             F.B(x,-.79,floor0+.025,cw,1.85,top-floor0-.05,core_color)
             for k in range(6):
                 z=floor0+k*storey
-                F.panel(x,.144,z+1.37,cw*.77,.68,glass)
-                F.panel(x,.148,z+1.39,.14,.64,parapet)
-                F.panel(x,.15,z+1.4,cw*.77,.06,white)
-                F.panel(x,.157,z+2.39,1.22,.23,cream)
+                # 成对小气窗与中间浅色瓷砖，避免原先一整块无开口白板。
+                for s in (-1,1):
+                    u=x+s*cw*.273
+                    F.panel(u,.144,z+1.37,cw*.26,.68,glass)
+                    F.B(u,.233,z+1.338,cw*.287,.202,.075,white)
+                    F.B(u,.175,z+2.19,.69,.132,.36,cream)
+                    F.panel(u,.302,z+2.24,.51,.26,vent)
+                    F.panel(u,.365,z+2.34,.51,.041,satin)
+                F.B(x,.20,z+1.39,.98,.184,.64,cream)
                 for s in (-1,1):
                     xm=x+s*bay*.342
+                    lo=cw/2
+                    hi=bay*.5-.235
+                    balcony(F,x+s*(lo+hi)/2,z,hi-lo,exterior)
                     F.panel(xm,-1.81,z+.19,bay*.24,2.34,rng.choice(tiles))
                     F.panel(xm,-1.79,z+.19,.098,2.32,grey)
                     F.panel(xm,-1.775,z+2.,bay*.24,.06,silver)
-                if exterior and (i+k)%3==0:ac_unit(F,x,.425,z+.44)
+                # 2026 暑期六栋整体改造并配分体空调。外机数量与托架位置属估算。
+                if exterior and (split or (i+k)%3==0):
+                    ac_unit(F,x,.445,z+.49)
+                    for off in (-.59,.59):
+                        F.B(x+off,.43,z+.423,.104,.69,.072,frame)
                 if exterior and rng.random()<.19:
                     F.B(x+bay*.35,-.67,z+.36,1.3,1.05,.35,timber)
                     F.B(x+bay*.35,-.67,z+.7,1.44,1.13,.32,green)
@@ -163,13 +201,6 @@ def build_living():
             z=floor0+k*storey
             F.B(0,-1.05,z,w+1,2.83,.32,cream)
             F.B(0,-.92,z+.32,w+1,2.64,.067,white)
-            # Fully continuous top rail with lower two aluminium runs.
-            for h in (.72,1.04,1.36):
-                F.B(0,.075,z+h,w-.53,.102,.042 if h<1.2 else .061,silver)
-            for j in range(count*3):
-                x=(j+.5)*bay/3-(w-5)/2
-                if j%3!=1:
-                    F.panel(x,.14,z+.36,.088,1.01,silver)
         for s in (-1,1):
             F.B(s*(w/2-1),-.94,floor0,2.32,2.15,top-floor0,clay)
             for k in range(6):
@@ -190,7 +221,7 @@ def build_living():
         F.B(0,0,floor0,w,12.44,top-floor0,stone)
         for s in (1,-1):
             B=F.side(0,s*8,0 if s==1 else pi)
-            apt_facade(B,w,clay,s==front,number%3)
+            apt_facade(B,w,clay,s==front,number%3,number==6)
             B.B(0,-2.8,.373,podium,.19,2.66,frame)
             panes=round(podium/5.)
             for j in range(panes):
@@ -277,11 +308,34 @@ def build_living():
         s=1 if number in (1,2,3,4,7,8) else -1
         ent=Local(cross[1 if s>0 else 0]+8*s,cy,-s*pi/2)
         ent.B(0,-.42,.12,12,1.36,3.2,stone)
-        curtain(ent.side(0,.47),9,2.7,.14,2,1.9)
+        # 2025 校方宿舍道闸维保公告确认两校区刷卡门禁，双通道及读卡器为外观估算。
+        # 保留原有背景随机序列，入口中心改为退进暗廊，两边保留玻璃值班窗。
+        ent.B(0,.31,.12,9.68,.16,2.72,reader)
+        for side in (-1,1):
+            u=3.63*side
+            ent.B(u,.49,.15,2.28,.29,.73,parapet)
+            for dx in (-.56,.56):
+                ent.panel(u+dx,.46,.88,1.03,1.61,rng.choice((blue,blue,blue,blue,pane,tint)))
+            for x in (2.51,3.62,4.76):
+                ent.B(side*x,.535,.87,.095,.16,1.69,satin)
+            ent.B(u,.54,2.52,2.32,.19,.104,satin)
+            ent.B(u,.61,.82,2.39,.31,.083,white)
+            ent.B(side*2.41,.55,.11,.16,.34,2.58,frame)
+            ent.B(side*1.19,1.94,2.845,1.38,.43,.09,whiteText)
+        ent.B(0,.53,2.65,9.6,.3,.23,frame)
+        # 柜体长约 1.2 米，净通行宽约 1 米。两条通道的翼板按收回状态处理。
+        for x in (-2.34,0,2.34):
+            ent.B(x,2.03,.10,.45,2.12,.115,frame)
+            ent.B(x,2.03,.21,.41,2.05,.84,satin)
+            ent.B(x,2.03,1.045,.45,2.09,.077,frame)
+            ent.B(x,2.62,1.113,.35,.62,.044,reader)
+            ent.B(x,2.73,1.151,.21,.085,.035,diode)
+            ent.panel(x,3.125,.74,.285,.20,reader)
+            ent.panel(x,3.182,.816,.194,.051,diode)
         ent.B(0,1.23,2.92,13,4.91,.33,navy)
         ent.B(0,1.25,3.25,13.23,4.96,.09,white)
         ent.B(0,3.7,2.82,9,.18,.7,navy)
-        ent.text(zone+' '+str(number)+' 栋',0,3.82,3.16,.46,whiteText)
+        ent.text(zone+' '+str(number)+' 栋',0,3.924,3.16,.46,whiteText)
         for i in (-1,1):
             ent.B(i*6,2.9,.06,.56,.74,2.89,stone)
         ent.B(0,10,.024,13,23,.086,path)

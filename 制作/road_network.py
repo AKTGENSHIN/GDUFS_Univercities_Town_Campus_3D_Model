@@ -91,7 +91,8 @@ def construct_roads():
                   ('outer',1090,956),('outer',1123,1056),('east',1384,2091),
                   ('east',840,2653),('west_s',363,2389),('west_n',272,694),
                   ('spine',573,2212),('spine',558,2444),('gate2',548,2573),
-                  ('west',449,1191),('lake',1035,1435),('west',697,1796)]:
+                  ('west',449,1191),('lake',948,1323),('lake',1049,1452),
+                  ('lake',1142,1579),('west',697,1796)]:
         l=lines[k];w=refs[k][1]
         d=l.project(sp.Point(x,y))
         pt=l.interpolate(d);x,y=pt.coords[0]

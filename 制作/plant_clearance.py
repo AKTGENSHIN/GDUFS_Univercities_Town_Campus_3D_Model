@@ -291,13 +291,16 @@ def run(scene, refs, meshes):
         x, y, z = mat[:3, 3]
         a = mat[:3, :3]
         # 三座拱桥两侧为挂在石栏上的花篮，支点就在栏杆上。
-        if z > 1 and sp.contains_xy(site.bridges, x, y):
+        if (z > 1 or ob.get('桥侧花槽')) and sp.contains_xy(site.bridges, x, y):
             report['桥栏花篮'] += 1
             continue
         base = site.footing(x, y, z, False)
 
         def fit(u, v, level, trials):
             if level is None:
+                return None
+            # I ♥ GDUFS 圆台只保留专设花坛。散植优先移到附近绿地。
+            if not fixed and math.hypot(u-18.56, v-168.98) < 13.95:
                 return None
             dist = site.distances(u, v)
             pt = np.array([u, v, level])

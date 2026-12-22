@@ -10,14 +10,14 @@ edge=mat('花岗岩压顶','#dddbcd',.72,noise=.16)
 brick=mat('广场 · 赤陶铺地','#b56e59',.86,noise=.23)
 lime=mat('灰白面砖','#e4ddd0',.71,noise=.19)
 charcoal=mat('黑色铁件','#262e36',.46,.6)
-water=mat('语心湖 · 水面','#33756c',.18,.17,noise=.18)
+water=mat('语心湖 · 水面','#294836',.072,.31,noise=.12)
 steel=mat('铝合金压边','#929d9e',.36,.65)
 # 水纹使用局部坐标，水下河床与岸边实际低于道路
 def ripple():
     t=mats[water].node_tree
     n=next(i for i in t.nodes if i.type=='TEX_NOISE');n.inputs['Scale'].default_value=1.7;n.inputs['Detail'].default_value=3
-    b=next(i for i in t.nodes if i.type=='BUMP');b.inputs['Strength'].default_value=.17;b.inputs['Distance'].default_value=.12
-    b=next(i for i in t.nodes if i.type=='BSDF_PRINCIPLED');b.inputs['Coat Weight'].default_value=.32;b.inputs['Coat Roughness'].default_value=.088
+    b=next(i for i in t.nodes if i.type=='BUMP');b.inputs['Strength'].default_value=.046;b.inputs['Distance'].default_value=.058
+    b=next(i for i in t.nodes if i.type=='BSDF_PRINCIPLED');b.inputs['Coat Weight'].default_value=.7;b.inputs['Coat Roughness'].default_value=.033
 ripple()
 def smooth(p,n=2,loop=False):
     for _ in range(n):
@@ -94,10 +94,18 @@ def layout():
         begin('地貌与水系',['语心湖 | 草坡与水面','北涌 | 体育馆与德馨楼之间','外围河道 | 环境参照'][k])
         if area(p)<0:p.reverse()
         q=shift(p,5 if not k else 8,True)
-        joinr(p,q,-.06,-2.48,green,True)
-        joinr(q,q,-2.48,-3.9,'#605849',True)
+        if not k:
+            # 石质驳岸沿水线收口，替代浮在湖面上的窄色片。
+            lip=shift(p,4.35,True)
+            joinr(p,lip,-.06,-2.079,green,True)
+            joinr(lip,q,-2.079,-2.079,mat('语心湖 · 驳岸盖石','#887d68',.81,noise=.3),True)
+            joinr(q,q,-2.079,-2.32,'#635f4e',True)
+            joinr(q,q,-2.32,-3.9,'#434936',True)
+        else:
+            joinr(p,q,-.06,-2.48,green,True)
+            joinr(q,q,-2.48,-3.9,'#605849',True)
+            strip(q,.82,-2.35,'#7f8a70',loop=True)
         poly(q,-2.42,0,water)
-        strip(q,.82,-2.35,'#7f8a70',loop=True)
     # 凤凰山局部起伏
     begin('地貌与水系','凤凰山 | 林地起伏估计')
     for cx,cy,rx,ry,h,a in [(951,1991,89,39,8,-.82),(988,2085,60,64,5.8,0),]:

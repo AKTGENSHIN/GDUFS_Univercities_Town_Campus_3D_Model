@@ -182,6 +182,21 @@ def nucleus():
     for i in range(-9,10):t.b(-55,-16+i*8.5,.017,197,.095,.003,'#724e44')
     for s in [-1,1]:t.b(-20,-20,.021,268,6.2,.005,pave2,s*pi/4)
     for x,y,r in [(-10,-100,28),(83,13,24),(3,118,25)]:
+        if y>90:
+            # 旧版湖畔圆台仅有数厘米厚的盖板。延伸至水下，并补靠湖侧护栏。
+            t.c(x,y,-2.85,r-.21,2.863,mat('语心湖 · 平台挡墙','#988e7a',.8,noise=.29),64)
+            t.c(x,y,-.175,r,.194,walk,64)
+            t.c(x,y,-2.66,r-.14,.48,'#4b503d',64)
+            # 校正局部轴与世界轴之间的夹角。护栏从西南岸绕到东南岸，北侧供行人进入。
+            arc=[(x+(r-.68)*cos(a),y+(r-.68)*sin(a)) for a in np.linspace(.788,3.615,37)]
+            for j,(u,v) in enumerate(arc):
+                t.b(u,v,.05,.157,.157,1.04 if j%3==0 else .9,charcoal)
+                if j%3==0:t.b(u,v,1.086,.22,.22,.064,edge)
+                if not j:continue
+                p=arc[j-1]
+                for h in (.22,.92,1.07):beam(t.p3(*p,h),t.p3(u,v,h),.049,charcoal)
+                for f in (.25,.5,.75):
+                    t.b(p[0]+(u-p[0])*f,p[1]+(v-p[1])*f,.22,.045,.045,.7,charcoal)
         t.c(x,y,.017,r,.038,walk,64);t.c(x,y,.054,r-4,.01,brick,64)
         t.c(x,y,.065,r-7,.01,pave,64);t.c(x,y,.074,r-9,.01,walk if y>90 else brick,64)
         if y>90:
@@ -248,49 +263,6 @@ def nucleus():
         u.b(35*s,4.1,1.11,5.4,.19,1.61,glazing[2])
         for k in range(7):u.c((25+1.06*k)*s,2,.02,.18,.87,steel)
         plant('palm',*u.p(s*41,-6),1.06)
-def bridges():
-    # Each vault is open and has individual voussoirs. Dimensions follow the shore crossings.
-    for i,(p,q) in enumerate([((822,1414),(928,1337)),((918,1550),(1022,1472)),((1024,1682),(1129,1603))]):
-        begin('地貌与水系','语心湖 | 第%d座石拱桥'%(i+1))
-        t=Base(p,atan2(q[1]-p[1],q[0]-p[0]));L=math.dist(p,q);w=10.6
-        roads.append(([p,q],w,-2,False))  # 桥面为独立拱形网格
-        def top(x):return .08+2.08*sin(pi*x/L)
-        cut=.146*L
-        for a,b in [(0,cut),(L-cut,L)]:
-            t.f([(a,-w/2,top(a)),(a,w/2,top(a)),(b,w/2,top(b)),(b,-w/2,top(b))],chalkstone)
-            for s in [-1,1]:
-                y=s*w*.5
-                t.f([(a,y,-3.15),(b,y,-3.15),(b,y,top(b)),(a,y,top(a))],chalkstone)
-                for z,r in [(.04,.19),(.54,.112),(1.06,.156)]:beam(t.p3(a,y,top(a)+z),t.p3(b,y,top(b)+z),r,edge,6)
-                for j in range(17):
-                    x=a+(b-a)*j/16
-                    t.b(x,y,top(x)-.13,.27,.28,.76,edge)
-                    if j%4==0:
-                        t.b(x,y,top(x)-.13,.52,.52,1.38,edge);t.c(x,y,top(x)+1.25,.17,.28,charcoal,6)
-        for j in range(5):
-            span=(L-cut*2)/5
-            for k in range(16):
-                x1=cut+(j+k/16)*span;x2=x1+span/16
-                def vault(u):return -2.84+(top(cut+(j+.5)*span)+1.66)*sqrt(max(0,1-((u-.5)/.437)**2))
-                z1=vault(k/16);z2=vault((k+1)/16)
-                e,f=top(x1),top(x2)
-                t.f([(x1,-w/2,e),(x1,w/2,e),(x2,w/2,f),(x2,-w/2,f)],chalkstone)
-                t.f([(x1,w/2,z1),(x1,-w/2,z1),(x2,-w/2,z2),(x2,w/2,z2)],walk)
-                for s in [-1,1]:
-                    y=s*w*.5
-                    t.f([(x1,y,z1),(x2,y,z2),(x2,y,f),(x1,y,e)],chalkstone)
-                    y+=s*.13
-                    t.f([(x1,y,z1-.03),(x2-.02,y,z2-.03),(x2-.02,y,z2+.33),(x1,y,z1+.33)],edge if k%2 else walk)
-                    for z,r in [(.04,.19),(.54,.112),(1.06,.156)]:beam(t.p3(x1,y,e+z),t.p3(x2,y,f+z),r,edge,6)
-                    t.b(x1,y,e,.27,.26,.54,edge)
-                    if k%4==0:
-                        t.b(x1,y,e,.52,.52,1.22,edge)
-                        t.b(x1,y,e+1.22,.59,.59,.11,chalkstone)
-                        t.c(x1,y,e+1.33,.16,.28,charcoal,6)
-                    if k==7 and j in [1,3]:plant('pink',*t.p(x1,y),.42,z=e+.32)
-        for pt in [p,q]:cyl(*pt,-.09,7,.17,walk,20)
-        walkway([(p[0]-14,p[1]+6),p],9)
-        walkway([q,t.p(L+38,0)],10.6)
 def officesquare():
     begin('入口与广场','行政区 | 湖端阶梯广场与树池')
     u=origin.sub(0,0,0)
@@ -317,5 +289,5 @@ def officesquare():
         r.f([rock(a,1,.78),rock(b,1,.78),rock(b,.88,2.13),rock(a,.88,2.13)],'#959284')
         r.f([rock(a,.88,2.13),rock(b,.88,2.13),r.p3(.2,8,2.46)],'#aea997')
     r.sign('广 东 外 语 外 贸 大 学',0,10.08,.52,.29,bronze)
-library();auditorium();nucleus();bridges();officesquare()
+library();auditorium();nucleus();readmodule("bridges");officesquare()
 

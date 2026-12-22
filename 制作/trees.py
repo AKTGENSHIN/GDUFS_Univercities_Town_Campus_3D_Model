@@ -112,3 +112,31 @@ def landscape():
     log(obs)
 landscape()
 
+
+def bridge_flowers():
+    # 长槽沿拱度分段，用同一套簕杜鹃网格，不给每个植株复制网格。
+    rng=random.Random(53002)
+    for n,(p,a) in enumerate(lake_boxes,1):
+        obj=bpy.data.objects.new('簕杜鹃 桥侧 %03d'%n,rng.choice(flora['pink']))
+        obj.location=xyz(*p)
+        obj.rotation_euler.z=-a+rng.uniform(-.17,.17)
+        obj.scale=(rng.uniform(.35,.48),rng.uniform(.26,.39),rng.uniform(.29,.76))
+        obj['桥侧花槽']=True
+        linkobj(obj,'绿化 | 灌木和簕杜鹃')
+
+
+bridge_flowers()
+
+
+def lakeside_lamps():
+    # 滨水步道靠陆侧，路口留空。按实景灯型估排，点位为模型坐标。
+    for n,(x,y) in enumerate([(808,1389),(940,1574),(962,1595),(983,1630),
+                              (981,1762),(946,1791),(912,1817)],1):
+        if not road_clear('tree',x,y,0,1,0) or inside(x,y,lakes[0]):continue
+        obj=bpy.data.objects.new('湖畔矮灯 %02d'%n,furniture['lakeside'][0])
+        obj.location=xyz(x,y,-.066)
+        linkobj(obj,'场景配套 | 灯具和座椅')
+
+
+lakeside_lamps()
+

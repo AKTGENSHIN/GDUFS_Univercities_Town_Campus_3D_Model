@@ -7,7 +7,8 @@
     "E": "语心湖与实验楼",
     "F": "办公区与运动区",
     "G": "生活区与校道",
-    "H": "校方改造对照"
+    "H": "校方改造对照",
+    "I": "近年校园更新"
   },
   "listing": [
     {
@@ -904,6 +905,48 @@
       "size": [
         1200,
         400
+      ]
+    },
+    {
+      "id": "I01",
+      "key": "plans3",
+      "name": "图书馆中跨门头",
+      "note": "2026-08-30 开学检查。看银灰圆柱的环缝、深色横窗、金色 LIBRARY 字和浅灰石阶。配合 C01、C02 核对英文门牌与中文馆名的高差。",
+      "by": "广外新闻网 / 2026-08-31 发布",
+      "src": "https://news.gdufs.edu.cn/info/1002/935383.htm",
+      "url": "https://news.gdufs.edu.cn/virtual_attach_file.vsb?afc=Qn77q4Mzf7U8LYLpRUbozUYnRQ7o7LvZLNL4nml8U474U490gihFp2hmCIa0nkh7nSyankhVUz-iMmNDn7nRUlnknzQRU4LDMz7sUNLbo7QFL4Ubo7n2LR6FMz98nN7Jqjfjo4OeosAs6YhXptQ0g47aLR-0ozLiL494gtA8pU6cc&oid=1563869757&tid=1002&nid=935383&e=.jpg",
+      "f": "原图/I 近年校园更新/I01 图书馆中跨门头.jpg",
+      "size": [
+        2048,
+        1365
+      ]
+    },
+    {
+      "id": "I02",
+      "key": "plans4",
+      "name": "横向百叶与入口铺装",
+      "note": "2026-08-30 开学检查。可见玻璃入口上方的横向百叶、两侧红色墙面、石阶及棕色错缝砖。图注未标楼名，仅作构造和铺装参考。",
+      "by": "广外新闻网 / 2026-08-31 发布",
+      "src": "https://news.gdufs.edu.cn/info/1002/935383.htm",
+      "url": "https://news.gdufs.edu.cn/virtual_attach_file.vsb?afc=QLlVqVnR-8UlUsMp4fVMRG4LN74nmnvknmA2LmliUl-ZoRU0gihFp2hmCIa0okhVLkybLSybo7-aoR-anzr2U8QRoRAVU47ZU4lZo7UDL4rFLz6VU8n2LzQFozUiLmvJqjfjo4OeosAs6YhXptQ0g47aLR-0ozLiL494gtA8pU6cc&oid=1563869757&tid=1002&nid=935383&e=.jpg",
+      "f": "原图/I 近年校园更新/I02 横向百叶与入口铺装.jpg",
+      "size": [
+        2048,
+        1365
+      ]
+    },
+    {
+      "id": "I03",
+      "key": "green23",
+      "name": "植树活动背景中的草坡与庭院灯",
+      "note": "2025-03-12 语心湖畔植树活动。合影背景可见坡地、蓝色灯杆、上宽下窄的灯罩和涂白的树干。只参考景观细节，具体拍摄点未核实。",
+      "by": "广外校园新闻 / 2025-03-13 发布",
+      "src": "https://www.gdufs.edu.cn/info/1106/63995.htm",
+      "url": "https://www.gdufs.edu.cn/virtual_attach_file.vsb?afc=KMzCO4Mz6kL49YMx47iozvDMzCiol7JiM4f2UNnkMRCiUN-0gihFp2hmCIa0MYybUYy8n1yaU4MRL7r7LNLZMzNPUmlao7MfUNLDn7CaM8rFnRVkM7U8UzTFL8WkMNUJqjfTQ4Oeo4xjQdrtvDbsgDTJQty0Lz7aM1yDL4NbMSbw6208c&oid=1892682409&tid=1106&nid=63995&e=.jpeg",
+      "f": "原图/I 近年校园更新/I03 植树活动背景中的草坡与庭院灯.jpg",
+      "size": [
+        1440,
+        1080
       ]
     }
   ]

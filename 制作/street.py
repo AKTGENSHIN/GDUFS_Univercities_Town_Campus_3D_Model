@@ -3,7 +3,7 @@ def make_street_furniture():
     import math as m
     from mathutils import Matrix, Vector
     pi=m.pi
-    catalog={k:[] for k in ('car','lamp','high','cycle','bench','garden')}
+    catalog={k:[] for k in ('car','lamp','high','cycle','bench','garden','lakeside')}
     def material(n,h,r=.55,metal=.15):
         return mat('街景 · '+n,h,r,metal)
     tire=material('橡胶','#222629',.87,0)
@@ -161,6 +161,20 @@ def make_street_furniture():
         u,v=m.cos(i*pi/2),m.sin(i*pi/2)
         rod((u*.172,v*.172,3.057),(u*.229,v*.229,3.45),.012,alloy,6)
     keep('garden')
+
+    # I03 湖边草坡可见的蓝杆庭院灯，玻璃罩向上放宽，横向压条单独建模。
+    start('湖岸灯 · 蓝色锥杆')
+    blue=material('湖岸灯杆','#35758a',.39,.32)
+    lathe(0,0,[(0,.131),(.11,.131),(.18,.089),(2.52,.068),(2.65,.10)],blue)
+    lathe(0,0,[(2.65,.093),(3.44,.237)],ivory)
+    for i in range(6):
+        a=i*pi/3
+        rod((.098*m.cos(a),.098*m.sin(a),2.64),(.24*m.cos(a),.24*m.sin(a),3.44),.012,blue,6)
+    for i in range(4):
+        z=2.69+.21*i;r=.115+.038*i
+        lathe(0,0,[(z,r),(z+.036,r)],blue)
+    lathe(0,0,[(3.433,.261),(3.475,.26),(3.54,.059)],blue)
+    keep('lakeside')
 
     start('校道休息椅 · 实木板条')
     for j in range(5):

@@ -109,12 +109,12 @@ with TemporaryDirectory(prefix='gdufs-pool-') as tmp:
                 hidden = samples[:,:,0] > samples[:,:,1]
                 print('POOL layers', version, distance, 'occluded points',
                       hidden.any(axis=0).sum(), 'of',len(points),flush=True)
-                if version in ('V1.0.2','V1.0.3','V1.0.4'):
+                if version in ('V1.0.2','V1.0.3','V1.0.4','V1.0.5'):
                     assert not hidden.any(), '检测到水下叠层透出'
             else:
                 delta = np.ptp(samples,axis=0).max(axis=1)
                 rms = np.sqrt(np.mean(np.var(samples,axis=0)))
                 print('POOL motion', version, distance, 'RGB temporal RMS',round(float(rms),5),
                       'p95 range',round(float(np.percentile(delta,95)),5),flush=True)
-                if version in ('V1.0.2','V1.0.3','V1.0.4'):
+                if version in ('V1.0.2','V1.0.3','V1.0.4','V1.0.5'):
                     assert rms < .035 and np.percentile(delta,95)<.18

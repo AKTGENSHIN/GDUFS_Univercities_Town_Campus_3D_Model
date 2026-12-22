@@ -68,3 +68,44 @@ def adapt_tree(obj,x,y,z,s):
 
 plant_meshes,flora=campus_flora_models()
 
+
+
+def limewash_avenue(mesh):
+    # G01 和 I03 可见树干下段涂白。只切开生活区行道树原型，保留原贴图纹理。
+    import bmesh
+    cut=.94
+    bm=bmesh.new()
+    bm.from_mesh(mesh)
+    try:
+        selections=[v for v in bm.verts if v.co.z<cut]
+        slots={f.material_index for v in selections for f in v.link_faces}
+        if len(slots)!=1:raise ValueError('行道树根基不再是单独的树皮材质')
+        src=slots.pop()
+        bark=mesh.materials[src].copy()
+        bark.name='行道树 · 树干涂白'
+        bark.diffuse_color=(.68,.66,.6,1)
+        nt=bark.node_tree
+        bs=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED')
+        col=bs.inputs['Base Color']
+        mix=nt.nodes.new('ShaderNodeMixRGB')
+        mix.location=(-176,490)
+        mix.inputs[0].default_value=.78
+        mix.inputs[2].default_value=(.75,.74,.68,1)
+        nt.links.new(col.links[0].from_socket,mix.inputs[1])
+        nt.links.new(mix.outputs[0],col)
+        for n in nt.nodes:n.select=False
+        nt.nodes.active=bs
+        mesh.materials.append(bark)
+        bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+                              plane_co=(0,0,cut),plane_no=(0,0,1),dist=1e-6)
+        for f in bm.faces:
+            if f.material_index==src and f.calc_center_median().z<cut:
+                f.material_index=len(mesh.materials)-1
+        bm.to_mesh(mesh)
+        mesh.update()
+    finally:
+        bm.free()
+
+
+limewash_avenue(plant_meshes['avenue'])
+

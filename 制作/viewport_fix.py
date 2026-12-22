@@ -1,4 +1,4 @@
-"""广外外景 V1.0.4。从原始建模脚本生成，不修改 Blender 全局偏好。"""
+"""广外外景 V1.0.5。从原始建模脚本生成，不修改 Blender 全局偏好。"""
 from pathlib import Path
 import importlib.util
 import bpy
@@ -18,7 +18,7 @@ def stabilize(scene, pool_plan):
             module = _local(name)
             print(name,getattr(module,'fix_'+name)(),flush=True)
         _local('pool_view').set_pool_view(scene, pool_plan)
-        scene['广外表面修复'] = 'V1.0.4'
+        scene['广外表面修复'] = 'V1.0.5'
     # 只调整当前文件，保留显卡设置和应用首选项。
     scene.display.viewport_aa = '8'
     scene.display.shading.show_cavity = False
@@ -34,15 +34,15 @@ def stabilize(scene, pool_plan):
             v.shading.show_object_outline=False
             v.lock_camera=False
             if screen.name == 'Layout':
-                # 初始视口沿生活区主路北望，保留 16 台相机。
+                # 沿语心湖望向三座拱桥，以最近一座为旋转中心。
                 r=v.region_3d
                 r.view_perspective='PERSP'
-                eye=Vector(((580-800)*.552253,(1600-2360)*.54912,5.35))
-                target=Vector(((574-800)*.552253,(1600-2312)*.54912,4.65))
+                eye=Vector(((1105.1-800)*.552253,(1600-1682.4)*.54912,.45))
+                target=eye.lerp(Vector(((878.6-800)*.552253,(1600-1370.7)*.54912,3.7)),.17)
                 r.view_location=target
                 r.view_distance=(eye-target).length
                 r.view_rotation=(target-eye).to_track_quat('-Z','Y')
-                v.lens=51
+                v.lens=48
     for marker in scene.timeline_markers:
         cam=marker.camera
         if not cam:
