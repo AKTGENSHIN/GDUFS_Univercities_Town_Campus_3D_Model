@@ -74,6 +74,6 @@ data=np.stack(results)[:,ok]
 print('TEMPORAL',label,data.shape,'class flips',int(np.sum((data[1:]!=data[:-1]).any(axis=0))),'grass pixels',int(data.sum()),'of',data.size,'per frame',data.sum(axis=1).tolist(),'clip',cam.data.clip_start,cam.data.clip_end)
 tmp.cleanup()
 assert data.shape[1] > 5000
-if label=='V1.0.1':
+if label in ('V1.0.1','V1.0.2'):
     # 在不同显卡和驱动下，允许少量边缘像素偏差。
     assert data.mean()<.001, '路面出现过多草地像素'

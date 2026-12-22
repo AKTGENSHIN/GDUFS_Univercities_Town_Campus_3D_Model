@@ -1,4 +1,4 @@
-"""广外外景 V1.0.1。修复脚本生成的初版几何，不修改 Blender 全局偏好。"""
+"""广外外景 V1.0.2。从原始建模脚本生成，不修改 Blender 全局偏好。"""
 from pathlib import Path
 import importlib.util
 import bpy
@@ -12,12 +12,13 @@ def _local(name):
     return mod
 
 
-def stabilize(scene):
-    if scene.get("广外表面修复") != "V1.0.1":
+def stabilize(scene, pool_plan):
+    if not scene.get("广外表面修复"):
         for name in ('dorm_surfaces','road_surfaces','building_surfaces'):
             module = _local(name)
             print(name,getattr(module,'fix_'+name)(),flush=True)
-        scene['广外表面修复'] = 'V1.0.1'
+        _local('pool_view').set_pool_view(scene, pool_plan)
+        scene['广外表面修复'] = 'V1.0.2'
     # 只调整当前文件，保留显卡设置和应用首选项。
     scene.display.viewport_aa = '8'
     scene.display.shading.show_cavity = False
@@ -33,12 +34,14 @@ def stabilize(scene):
             v.shading.show_object_outline=False
             v.lock_camera=False
             if screen.name == 'Layout':
-                # 初始自由视角对准本次复查的教学楼、中环东路和生活区。
+                # 按反馈截图设置自由视角，保留原来 16 个摄影机及其关键帧。
                 r=v.region_3d
                 r.view_perspective='PERSP'
-                r.view_location=Vector((-49.77,-27.0,48.52))
-                r.view_distance=340
-                r.view_rotation=Quaternion((-.1982898,-.0798446,-.3888779,-.8961472)).normalized()
+                rot=Quaternion((0,0,1),.837) @ Quaternion((1,0,0),.478)
+                pool=scene.objects['游泳场 | 双池、分道与出发台']
+                r.view_location=pool.location+rot @ Vector((-25,17.25,0))
+                r.view_distance=287.55
+                r.view_rotation=rot
                 v.lens=38
     for marker in scene.timeline_markers:
         cam=marker.camera

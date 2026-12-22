@@ -34,7 +34,15 @@ def fix_road_surfaces():
     # 使用原始物体的 Z 坐标区分层次。漆线镶在路面上，台阶留在原高度。
     vertices, coords, edges = [], {}, set()
     levels = {0: -.060, 1: -.030, 2: -.014}
+    pool = scene.objects.get('游泳场 | 双池、分道与出发台')
+
     def surface_height(ob, z):
+        if ob == pool:
+            # inputs 仍用原标高裁出可见轮廓。漆线和砖缝与其所在表面齐平。
+            if abs(z-.253)<.0001:
+                z = .238
+            elif .1449 <= z <= .1461:
+                z = .135
         if ob == ground:
             return 0
         if ob in street_set and z < .015:
@@ -89,7 +97,10 @@ def fix_road_surfaces():
         normals = read(m.polygons,'normal','f',3)
         flat = (high-low<.00003)
         upright = np.abs(normals[:,2]) < 1.e-5
-        excluded = (low < -.091) | (high > .217) | ~(flat|upright)
+        # 游泳场还要纳入白边、蓝衬、水面和 T 线。浮绳、扶梯与跳台
+        # 因有斜面或高于此范围，仍作为完整的三维构件保留。
+        ceiling = .254 if ob == pool else .217
+        excluded = (low < -.091) | (high > ceiling) | ~(flat|upright)
         face_id = np.repeat(np.arange(len(starts)),np.diff(np.r_[starts,len(links)]))
         while True:
             reject = np.zeros(len(co),bool)

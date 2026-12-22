@@ -610,26 +610,33 @@ def build_gdufs_sports():
 
     patch('游泳场 | 双池、分道与出发台')
     _,B,R,O,F,P,T,L,A=frame(397.5,939.9)
-    B(0,0,-.05,84.5,61,.185,tile)
+    # 俯视贴图和实际网格共用这份坐标与绘制顺序。贴图的 +Y 指北。
+    plan = []
+    def surface(x,y,z,w,d,h,c):
+        B(x,y,z,w,d,h,c)
+        plan.append((x,-y,w,d,c))
+    surface(0,0,-.05,84.5,61,.185,tile)
     for i in range(-10,11):
-        B(i*4,0,.135,.034,60,.01,concrete)
-    for i in range(-7,8):B(0,i*4,.135,84,.034,.011,concrete)
+        surface(i*4,0,.135,.034,60,.01,concrete)
+    for i in range(-7,8):surface(0,i*4,.135,84,.034,.011,concrete)
     for j,xx in enumerate((-17.42,18.43)):
-        B(xx,0,.146,26.62,51.66,.075,white)
-        B(xx,0,.209,25.64,50.65,.023,sky)
-        B(xx,0,.222,25,50,.016,pool if j else pool3)
+        surface(xx,0,.146,26.62,51.66,.075,white)
+        surface(xx,0,.209,25.64,50.65,.023,sky)
+        surface(xx,0,.222,25,50,.016,pool if j else pool3)
         for i in range(10):
             x=xx-11.25+i*2.5
-            B(x,0,.238,.174,46.2,.015,pool2 if j else dark)
+            surface(x,0,.238,.174,46.2,.015,pool2 if j else dark)
             for s in (-1,1):
-                B(x,s*23.09,.239,1.16,.23,.014,pool2 if j else dark)
+                surface(x,s*23.09,.239,1.16,.23,.014,pool2 if j else dark)
                 B(x,s*25.44,.222,.26,.34,.43,steel)
                 B(x,s*25.38,.651,.68,.63,.126,white)
                 B(x,s*25.38,.775,.6,.57,.033,hoop)
             if i>0:
                 for k in range(10):
                     y=-22.5+k*5
-                    R((x-1.25,y-2.5,.27),(x-1.25,y+2.5,.27),.046,logo if k in (0,9) else (gold if i==5 else (white if k%2 else hoop)))
+                    rope=logo if k in (0,9) else (gold if i==5 else (white if k%2 else hoop))
+                    R((x-1.25,y-2.5,.27),(x-1.25,y+2.5,.27),.046,rope)
+                    plan.append((x-1.25,-y,.092,5,rope))
         for s in (-1,1):
             for y in (-19,0,19):
                 for k in (-1,1):
@@ -669,5 +676,6 @@ def build_gdufs_sports():
     nets(frame(397.5,939.9),0,0,84.57,61.17,2.14)
     for x in (-38.,33.):
         for y in (-28.,28.):mast(frame(397.5,939.9),x,y,9,3,1 if x<0 else -1)
-build_gdufs_sports()
+    return plan
+pool_plan=build_gdufs_sports()
 

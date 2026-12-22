@@ -68,7 +68,7 @@ for screen in bpy.data.screens:
             v.lens=38
 # 独立命名空间，避免重建脚本的全局变量覆盖修复模块。
 import runpy
-runpy.run_path(str(SRC/'viewport_fix.py'))['stabilize'](scene)
+runpy.run_path(str(SRC/'viewport_fix.py'))['stabilize'](scene, pool_plan)
 scene['比例与朝向']='1 单位 = 1 m。+Y 北，+X 东。A01 图上 (800,1600) 为局部原点。'
 scene['范围']='外环东路 178 号 · 广外大学城校区外部场景，2025年卫星底图，校验至2026年可见资料'
 scene['说明']='摄影参考重建。位置和高度含估算，不供测量。楼内及邻校未制作。'
@@ -86,7 +86,7 @@ for col in scene.collection.children:
     else:col.color_tag='COLOR_02'
 if 'nosave' not in arguments:
     bpy.context.preferences.filepaths.save_version=0
-    savepath=OUT/('试排.blend' if preview else '广外大学城校区-场景-V1.0.1.blend')
+    savepath=OUT/('试排.blend' if preview else '广外大学城校区-场景-V1.0.2.blend')
     if savepath.exists():
         from datetime import datetime
         savepath=OUT/(savepath.stem+'-'+datetime.now().strftime('%Y%m%d-%H%M%S')+'.blend')
