@@ -2,7 +2,7 @@
 
 校园外景的 Blender 工程，覆盖教学区、行政区、体育区、宿舍生活区以及连接各区域的道路与水系。按米制搭建，1 个 Blender 单位对应 1 米。建筑高度、背立面、岸坡和部分改造细节由照片估算，精度适合场景展示和取景。
 
-[当前 Blender 工程 · V1.0.8](./成果/广外大学城校区-场景-V1.0.8.blend) · [16 张渲染图](./成果/渲染图/) · [正北俯视总图](./成果/渲染图/08%20·%20正北俯视总图.png) · [场景说明](./场景说明.md) · [工程自检](./成果/工程自检.json) · [道路自检](./成果/道路自检.json) · [植被自检](./成果/植被自检.json) · [桥梁自检](./成果/桥梁自检.json)
+[当前 Blender 工程 · V1.0.9](./成果/广外大学城校区-场景-V1.0.9.blend) · [16 张渲染图](./成果/渲染图/) · [正北俯视总图](./成果/渲染图/08%20·%20正北俯视总图.png) · [场景说明](./场景说明.md) · [工程自检](./成果/工程自检.json) · [道路自检](./成果/道路自检.json) · [植被自检](./成果/植被自检.json) · [桥梁自检](./成果/桥梁自检.json)
 
 [生活区校门](./成果/门岗自检.json) · [南苑四片球场](./成果/球场自检.json) · [双洞及楼梯](./成果/通道自检.json) · [博学楼与湖岸](./成果/湖岸自检.json) · [校园围栏](./成果/围栏自检.json)
 
@@ -45,24 +45,25 @@
 blender --background --factory-startup --python-exit-code 1 --python 制作/build.py
 ```
 
-已有同名主工程时，重建脚本会给新文件添加时间戳。用以下命令可检查已保存的 V1.0.8 工程，包括机位、场地尺寸、字体和网格结构，结果写入 `成果/工程自检.json`。
+已有同名主工程时，重建脚本会给新文件添加时间戳。用以下命令可检查已保存的 V1.0.9 工程，包括机位、场地尺寸、字体和网格结构，结果写入 `成果/工程自检.json`。
 
 ```powershell
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.8.blend --python-exit-code 1 --python 制作/verify.py
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.8.blend --python-exit-code 1 --python 制作/verify_roads.py -- 成果/道路自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.8.blend --python-exit-code 1 --python 制作/verify_plants.py -- 成果/植被自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.8.blend --python-exit-code 1 --python 制作/verify_bridges.py -- 成果/桥梁自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.8.blend --python-exit-code 1 --python 制作/verify_passage.py -- 成果/通道自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.8.blend --python-exit-code 1 --python 制作/verify_shore.py -- 成果/湖岸自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.8.blend --python-exit-code 1 --python 制作/verify_fence.py -- 成果/围栏自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify.py
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_roads.py -- 成果/道路自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_plants.py -- 成果/植被自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_bridges.py -- 成果/桥梁自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_passage.py -- 成果/通道自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_shore.py -- 成果/湖岸自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_fence.py -- 成果/围栏自检.json
 ```
 
 检查四个门岗和四片场地，或从已保存的工程单独输出固定视角的对照图。对照图不占用时间轴机位。
 
 ```powershell
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.8.blend --python-exit-code 1 --python 制作/verify_gates.py -- 成果/门岗自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.8.blend --python-exit-code 1 --python 制作/verify_courts.py -- 成果/球场自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.8.blend --python-exit-code 1 --python 制作/living_views.py -- turnstiles
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_gates.py -- 成果/门岗自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_courts.py -- 成果/球场自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/living_views.py -- turnstiles 2 6 7
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/living_views.py -- turnstiles spin
 ```
 
 ## 资料范围
@@ -70,6 +71,14 @@ blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.
 参考了 2025 年卫星影像、校方平面图、校园实景、改造资料及校园全景。卫星影像来源为 Esri、Vantor、Earthstar Geographics 及 GIS User Community。公开仓库保留资料出处和索引。第三方参考原图、选图拼图和付费全景图块未随仓库分发。只有在本地按索引补齐相应图片时，审阅图册与对照页才会显示这些参考原图。
 
 ## 版本记录
+
+**V1.0.9** 生活区三号门左右各设一套黑色全高转闸，保留中间车道。四号贝岗门仍用银色摆闸。闸机颜色与类型依据现场反馈，尺寸、杆数及外框参考[同类设备图册](./参考资料/生活区入口与球场.md)。在 Blender 大纲视图搜索 `转子`，选中任一侧，鼠标移回三维视图，依次按 `R`、`Z`、`120`、回车可手动转一格。
+
+[上版三号门](./成果/视口对照/三号门双侧闸机-V1.0.8.png) · [本版三号门](./成果/视口对照/三号门双侧闸机-V1.0.9.png) · [左侧转闸](./成果/视口对照/三号门左侧转闸-V1.0.9.png) · [右侧转闸](./成果/视口对照/三号门右侧转闸-V1.0.9.png)
+
+[左侧转子转动一格的演示视频](./成果/视口对照/三号门转动演示-V1.0.9.mp4)由后台临时添加关键帧生成。可编辑工程保留原有的 16 个机位，转子没有预设动画。
+
+![风采园三号门左侧转闸](./成果/视口对照/三号门左侧转闸-V1.0.9.png)
 
 **V1.0.8** 一号门沿校道向内退 8 米，街边斑马线保留原位。三号门和四号门各增设左右两条独立人行闸道，摆翼收拢，重新连接栏杆和人行铺装。打开工程可直接查看一号门，搜索 `人行闸机` 可分别选中四套设备。门线退距、设备外形与尺寸为估算，详见[现场反馈与照片依据](./参考资料/生活区入口与球场.md)。
 

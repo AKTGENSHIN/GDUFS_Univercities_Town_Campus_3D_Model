@@ -56,18 +56,42 @@ if 'turnstiles' in args:
         ('三号门双侧闸机',street(3,-2.9,19,3.65),street(3,.55,0,1.36),32),
         ('四号门双侧闸机',street(4,2.2,18,3.2),street(4,0,0,1.35),32),
         ('风采园右侧通道',street(3,3.57,3.72,1.86),street(3,5.14,0,.94),41),
-        ('贝岗门左侧通道',street(4,-3.17,4.93,1.83),street(4,-5.53,-.33,1.14),37)]
+        ('贝岗门左侧通道',street(4,-3.17,4.93,1.83),street(4,-5.53,-.33,1.14),37),
+        ('三号门左侧转闸',street(3,-3.01,5.69,1.81),street(3,-5.46,0,1.14),40),
+        ('三号门右侧转闸',street(3,6.98,5.51,1.62),street(3,5.1,0,1.14),39)]
 if 'draft' in args:
     scene.cycles.samples=5
     scene.render.resolution_percentage=50
-    output=Path(__file__).resolve().parent/'检查'/('闸机' if 'turnstiles' in args else '生活区')
+    output=Path(__file__).resolve().parent/'检查'/('转闸' if 'turnstiles' in args else '生活区')
     output.mkdir(parents=True,exist_ok=True)
 for i,(name,eye,target,lens) in enumerate(views,1):
+    if 'spin' in args and ('turnstiles' not in args or i!=6):continue
     if any(a.isdigit() for a in args) and str(i) not in args:continue
     camera.location=pos(*eye)
     camera.rotation_euler=(pos(*target)-camera.location).to_track_quat('-Z','Y').to_euler()
     camera.data.lens=lens
     camera.data.clip_start=.6
     camera.data.clip_end=3500
+    if 'spin' in args:
+        # 在后台内存副本中转一格。成品的帧范围、镜头和转子不写回。
+        rotor, = [o for o in scene.objects if o.get('独立转子') and '左侧转子' in o.name]
+        scene.frame_start,scene.frame_end=1,60
+        for frame in range(1,61):
+            fraction=max(0,min(1,(frame-5)/50))
+            rotor.rotation_euler.z=-math.radians(120)*fraction**2*(3-2*fraction)
+            rotor.keyframe_insert(data_path='rotation_euler',index=2,frame=frame)
+        scene.render.resolution_x,scene.render.resolution_y=1184,720
+        scene.cycles.samples=10
+        scene.render.use_persistent_data=True
+        scene.render.fps=24
+        scene.render.fps_base=1
+        scene.render.image_settings.media_type='VIDEO'
+        scene.render.ffmpeg.format='MPEG4'
+        scene.render.ffmpeg.codec='H264'
+        scene.render.ffmpeg.constant_rate_factor='HIGH'
+        scene.render.use_file_extension=False
+        scene.render.filepath=str(output/('三号门转动演示-'+version+'.mp4'))
+        bpy.ops.render.render(animation=True)
+        break
     scene.render.filepath=str(output/(name+'-'+version+'.png'))
     bpy.ops.render.render(write_still=True)

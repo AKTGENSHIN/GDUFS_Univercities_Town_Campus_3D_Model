@@ -9,8 +9,9 @@ import sys
 import bpy
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verify_roads import planar_network, world_coords, sp, cut_walls
+from verify_roads import planar_network, world_coords, sp, cut_walls, read
 
 
 def xy(u, v):
@@ -48,7 +49,7 @@ def check_setback(scene, objects, pos):
     assert len(bars)==11, ('一号门斑马线', len(bars))
     for j,p in enumerate(sorted(bars,key=lambda p:p.centroid.x),-5):
         assert math.dist(p.centroid.coords[0],(j*.632,11.502))<.035 and .65<p.area<.73, p.bounds
-    return {'相对上版向内退距米':round(math.dist(old,pos(0,0)),3), '斑马线条数':len(bars),
+    return {'相对V1.0.7向内退距米':round(math.dist(old,pos(0,0)),3), '斑马线条数':len(bars),
             '斑马线中心距门线米':round(stripes.centroid.y,3)}
 
 
@@ -69,6 +70,67 @@ def check_cabinets(obj, pos, x, width):
     assert min(edges)>width/2, (obj.name,edges)
     return {'机箱数':len(edges),'机箱间最小横向投影净距米':round(sum(edges),3),
             '设备最高点米':round(float(mesh[:,2].max()),3)}
+
+
+def check_rotor(gate, rotor, pos, x):
+    # 以保存的物体原点为轴，坐标平移到轴心附近再旋转，避免大坐标浮点误差。
+    for obj in (gate,rotor):
+        assert not obj.hide_render and not obj.hide_viewport and obj.visible_get(), obj.name
+    pivot = np.array(rotor.matrix_world.translation)
+    assert math.dist(pivot,(*pos(x,0),0)) < .002, (rotor.name,pivot)
+    fixed = world_coords(gate)-pivot
+    moving = world_coords(rotor)-pivot
+    assert fixed[:,2].min()<.1 and fixed[:,2].max()>2.1, gate.name
+    radius = np.linalg.norm(moving[:,:2],axis=1)
+    assert .60 < radius.max() < .74 and radius.min()<.09, rotor.name
+
+    # 按上下沿之间的空隙分离各横杆，复测中心高。固定梳齿应在两根转臂正中。
+    def levels(z,expected):
+        z = np.sort(z)
+        assert len(z), rotor.name
+        bands = np.split(z,np.flatnonzero(np.diff(z)>.07)+1)
+        heights = [(a[0]+a[-1])/2 for a in bands]
+        assert len(heights)==len(expected) and np.allclose(heights,expected,atol=.01), (rotor.name,heights)
+        return len(bands)
+
+    # 取跨过半径 0.4 米的横向边，避开外围竖管、顶箱和底座。
+    edges = read(gate.data.edges,'vertices',2)
+    cross = np.diff(np.linalg.norm(fixed[:,:2],axis=1)[edges]>.4,axis=1).ravel()
+    z = fixed[edges[cross],2].mean(axis=1)
+    teeth = levels(z[(z>.2)&(z<2.0)],.311+.16*np.arange(11))
+
+    # 从远离转轴的杆端实测三排转臂的方向和覆盖高度，不能用单根横杆代替整排。
+    tips = moving[radius>.56]
+    angles = np.arctan2(tips[:,1],tips[:,0])
+    phase = np.angle(np.mean(np.exp(3j*angles)))/3
+    sectors = np.rint((angles-phase)/(2*math.pi/3)).astype(int)%3
+    centres = []
+    counts = []
+    for j in range(3):
+        a = angles[sectors==j]
+        counts.append(levels(tips[sectors==j,2],.231+.16*np.arange(12)))
+        centre = np.angle(np.mean(np.exp(1j*a)))
+        assert abs(np.angle(np.exp(1j*(a-centre)))).max()<.12, (rotor.name,j)
+        centres.append(centre)
+    spacing = np.degrees(np.diff(np.sort(centres),append=min(centres)+2*math.pi))
+    assert np.allclose(spacing,120,atol=1), (rotor.name,spacing)
+
+    # 转臂与固定梳齿会在平面投影上交叉，使用三维三角面检查实际穿插。
+    def triangles(obj):
+        return read(obj.data.loop_triangles,'vertices',3).tolist()
+    frame_tree = BVHTree.FromPolygons(fixed.tolist(),triangles(gate),all_triangles=True)
+    faces = triangles(rotor)
+    samples = range(0,121,2)
+    for degree in samples:
+        c,s = math.cos(math.radians(degree)), math.sin(math.radians(degree))
+        coords = moving @ np.array(((c,s,0),(-s,c,0),(0,0,1)))
+        tree = BVHTree.FromPolygons(coords.tolist(),faces,all_triangles=True)
+        hits = tree.overlap(frame_tree)
+        assert not hits, (rotor.name,degree,'转子与固定结构相交',hits[:3])
+    return {'转子':rotor.name,'转臂排数':len(centres),'各排横杆数':counts,'固定梳齿数':teeth,
+            '相邻排夹角度':np.round(spacing,1).tolist(),
+            '转动半径米':round(float(radius.max()),3),'设备最高点米':round(float(fixed[:,2].max()),3),
+            '转角抽样数':len(samples),'抽样时与固定框架相交次数':0}
 
 
 def check_aprons(objects, roads, expected):
@@ -134,16 +196,16 @@ def verify(scene):
     roads,_ = planar_network(scene)
     links = fence_links(scene)
     report = {'工程':Path(bpy.data.filepath).name,
-              '口径':'以模型实物水平截面核对通行净空。车道抽检门线前后各 3 米，一、二号门人行口各 2 米，三、四号门左右闸道从校内 3.5 米至校外 3.85 米。高度为 0.35、0.93、1.5、1.9 米。宽度是通过检查的矩形宽度。二号门校道只取两排楼之间，标线计入沥青。'}
-    def pedestrian_lanes(width):
+              '口径':'以模型实物水平截面核对通行净空。车道抽检门线前后各 3 米，一、二号门人行口各 2 米，三、四号门左右闸道从校内 3.5 米至校外 3.85 米。高度为 0.35、0.93、1.5、1.9 米。宽度是通过检查的矩形宽度。三号门仅量固定通道，通行需推动转子。另从 0 到 120 度每 2 度抽查转子和固定闸体的三角面相交。二号门校道只取两排楼之间，标线计入沥青。'}
+    def pedestrian_lanes(width,clear):
         offset = .5523*width/2+.24+1.16
-        return [('左侧人行闸机',-offset,.95),('右侧人行闸机',offset,.95)]
+        return [('左侧人行闸机',-offset,clear),('右侧人行闸机',offset,clear)]
 
     plans = {
         1: ((735,2019), [('车道',0,5),('行人一',5.197,.88),('行人二',6.512,.88)]),
         2: ((822,2626), [('车道',0,7),('行人一',6.854,.88),('行人二',8.169,.88)]),
-        3: ((314,2928), [('车道',0,4.4)]+pedestrian_lanes(13.6)),
-        4: ((373,2435), pedestrian_lanes(13))}
+        3: ((314,2928), [('车道',0,4.4)]+pedestrian_lanes(13.6,.56)),
+        4: ((373,2435), pedestrian_lanes(13,.95))}
     for n,(anchor,corridors) in plans.items():
         objects = [o for o in scene.objects if o.type=='MESH' and o.get('生活区门号')==n]
         assert objects and sum(len(o.data.polygons) for o in objects)>100, n
@@ -166,19 +228,29 @@ def verify(scene):
             details.update(check_aprons(objects,roads,2 if n==1 else 4))
         if n in (3,4):
             assert sum('人行闸机' in o.name for o in objects)==2, n
+        if n==3:
+            assert sum('转子' in o.name for o in objects)==2, n
         cuts = [(o.name,z,cut_walls(o,z)) for o in nearby for z in (.35,.93,1.5,1.9)]
         lanes={}
         for label,x,w in corridors:
+            moving = None
             if label.endswith('闸机'):
                 gate, = [o for o in objects if label in o.name]
-                details[label]=check_cabinets(gate,pos,x,w)
+                if n==3:
+                    rotor, = [o for o in objects if label[:2]+'转子' in o.name]
+                    details[label]=check_rotor(gate,rotor,pos,x)
+                    # 仅本侧人行口不计转臂。中央车道、另一侧入口仍检查完整物体。
+                    moving = rotor.name
+                    x -= math.copysign(.39,x)
+                else:
+                    details[label]=check_cabinets(gate,pos,x,w)
                 lo,hi=-3.5,3.85
             else:
                 hi=3 if label=='车道' else 2
                 lo=-hi
             rect=sp.Polygon([pos(x+a*w/2,b) for a,b in [(-1,lo),(1,lo),(1,hi),(-1,hi)]])
             for name,z,lines in cuts:
-                if lines is not None:
+                if name != moving and lines is not None:
                     assert not sp.intersects(rect,lines).any(),(n,label,name,z)
             if label=='车道':
                 assert roads.buffer(.02).contains(rect), (n,label,rect.difference(roads).area)

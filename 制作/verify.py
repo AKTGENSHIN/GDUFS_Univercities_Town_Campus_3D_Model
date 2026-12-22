@@ -41,7 +41,7 @@ assert not invalid
 assert not checks,checks
 # 修复版需确保实际保存的屏幕也带有视口设置。
 view_report = {}
-if s.get('广外表面修复') in ('V1.0.1','V1.0.2','V1.0.3','V1.0.4','V1.0.5','V1.0.6','V1.0.7','V1.0.8'):
+if s.get('广外表面修复') in ('V1.0.1','V1.0.2','V1.0.3','V1.0.4','V1.0.5','V1.0.6','V1.0.7','V1.0.8','V1.0.9'):
     views3d = [a.spaces.active for screen in data.screens for a in screen.areas if a.type=='VIEW_3D']
     assert views3d and all(v.clip_start >= 1 and v.clip_end == 4500 for v in views3d)
     assert all(not v.shading.show_cavity and not v.shading.show_object_outline for v in views3d)
@@ -50,7 +50,7 @@ if s.get('广外表面修复') in ('V1.0.1','V1.0.2','V1.0.3','V1.0.4','V1.0.5',
     view_report = {'校验视区个数':len(views3d), '自由视角裁剪范围（米）':[1,4500],
                    '已处理宿舍及公寓':sum(bool(m.get('gdufs_dorm_relief_v1')) for m in data.meshes),
                    '已处理楼体拼缝':sum(bool(m.get('接缝已修整')) for m in data.meshes)}
-if s.get('广外表面修复') in ('V1.0.2','V1.0.3','V1.0.4','V1.0.5','V1.0.6','V1.0.7','V1.0.8'):
+if s.get('广外表面修复') in ('V1.0.2','V1.0.3','V1.0.4','V1.0.5','V1.0.6','V1.0.7','V1.0.8','V1.0.9'):
     pool=s.objects['游泳场 | 双池、分道与出发台']
     m=pool.data
     layout=next(a.spaces.active for a in data.screens['Layout'].areas if a.type=='VIEW_3D')
@@ -79,7 +79,7 @@ z={'文件名':Path(data.filepath).name,'Blender 版本':bpy.app.version_string,
    '材质数':len(data.materials),'失效网格':checks,'外部链接库数量':len(data.libraries),
    '说明':'单个网格的结构校验及相机切换、材质引用、字体、场地标尺抽查。物理尺寸和现实位置仍需实测。'}
 if view_report: z['视口修复']=view_report
-if s.get('广外表面修复') in ('V1.0.5','V1.0.6','V1.0.7','V1.0.8'):
+if s.get('广外表面修复') in ('V1.0.5','V1.0.6','V1.0.7','V1.0.8','V1.0.9'):
     lights={prefix:sum(o.name.startswith(prefix+' ') for o in s.objects)
             for prefix in ('广场高杆灯','庭院灯','湖畔矮灯')}
     assert lights['广场高杆灯']==18 and lights['庭院灯']==38, lights

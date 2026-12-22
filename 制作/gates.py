@@ -491,7 +491,7 @@ def build_gates():
                 R((x+a,y+.112,b+2),(x+c,y+.112,d+2),.017,iron)
 
     def entry_lane(side,edge,reach):
-        # 两根承门柱之间留 2.32 米，含双机箱与靠柱的防撞栏。机箱另成独立对象。
+        # 两根承门柱之间留 2.32 米。风采园布置全高转闸，贝岗门保留双机箱摆闸。
         lane=side*(edge+1.16)
         kerb=mat('闸口 · 烧面芝麻灰','#909392',.86,0,.17)
         joint=mat('闸口 · 分隔缝','#797a76',.84)
@@ -511,6 +511,18 @@ def build_gates():
         B(side*(edge-.147),0,.044,.145,6.81,.026,plaster)
         for f in (-1,1):
             B(lane+f*.962,.115,.044,.135,7.57,.004,kerb)
+            if no==3:
+                # 三号门从转轴靠车道的一侧通过，等候线顺着固定开口的中心。
+                pathx=lane-side*.39
+                B(pathx,f*1.477,.044,.643,.3,.006,amber)
+                for k in range(-4,5):
+                    for j in range(-2,3):
+                        O(pathx+k*.064,f*1.477+j*.06,.05,.013,.004,amber,8)
+                B(pathx,f*1.156,.044,.665,.058,.005,light)
+                for y in (1.93,2.52,3.11,3.64):
+                    B(lane,y*f,.044,1.786,.011,.003,joint)
+                B(lane,f*2.764,.044,.009,1.738,.003,joint)
+                continue
             # 机身两端有独立的矮扶栏，弯管脚与圆形底座。
             for t in (-1,1):
                 rx=lane+f*.936
@@ -584,9 +596,26 @@ def build_gates():
         T('风采园' if no==3 else '贝岗门',marker_x,.148,1.514,.157,trim)
         end_gate(flush(),no)
         for s,hand in ((-1,'左'),(1,'右')):
-            begin(groupname,name+' · '+hand+'侧人行闸机')
-            pedestrian_gate(s*(edge+1.16),s,B,R,O,F,P)
-            end_gate(flush(),no)
+            cx=s*(edge+1.16)
+            device=name+' · '+hand+'侧人行闸机'
+            if no==3:
+                begin(groupname,device+' · 黑色全高转闸')
+                def begin_rotor():
+                    end_gate(flush(),no)
+                    begin(groupname,name+' · '+hand+'侧转子')
+                full_height_turnstile(cx,s,B,R,O,F,P,begin_rotor)
+                rotor=flush()
+                pivot=Vector(xyz(*p(cx,0)))
+                rotor.data.transform(Matrix.Translation(rotor.location-pivot))
+                rotor.location=pivot
+                rotor.lock_rotation=(True,True,False)
+                rotor['独立转子']=True
+                rotor['转动说明']='绕自身 Z 轴旋转，每 120° 一格'
+                end_gate(rotor,no)
+            else:
+                begin(groupname,device)
+                pedestrian_gate(cx,s,B,R,O,F,P)
+                end_gate(flush(),no)
         begin(groupname,name+' · 车闸及人行道')
         if no==3:
             # 门扇关闭见 J08，按通车状态将两侧各两折向内收起。

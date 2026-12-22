@@ -253,7 +253,7 @@ def run(scene):
 
 if __name__ == '__main__':
     result = run(bpy.context.scene)
-    if bpy.context.scene.get('广外表面修复') in ('V1.0.5','V1.0.6','V1.0.7','V1.0.8'):
+    if bpy.context.scene.get('广外表面修复') in ('V1.0.5','V1.0.6','V1.0.7','V1.0.8','V1.0.9'):
         assert len(result['桥梁']) == 3
         for name, row in result['桥梁'].items():
             assert row['实际拱孔数'] == 5, name
