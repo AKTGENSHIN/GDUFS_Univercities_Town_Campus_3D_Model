@@ -2,7 +2,7 @@
 
 校园外景的 Blender 工程，覆盖教学区、行政区、体育区、宿舍生活区以及连接各区域的道路与水系。按米制搭建，1 个 Blender 单位对应 1 米。建筑高度、背立面、岸坡和部分改造细节由照片估算，精度适合场景展示和取景。
 
-[Blender 工程](./成果/广外大学城校区-场景.blend) · [16 张渲染图](./成果/渲染图/) · [正北俯视总图](./成果/渲染图/08%20·%20正北俯视总图.png) · [场景说明](./场景说明.md) · [工程自检](./成果/工程自检.json)
+[当前 Blender 工程 · V1.0.1](./成果/广外大学城校区-场景-V1.0.1.blend) · [16 张渲染图](./成果/渲染图/) · [正北俯视总图](./成果/渲染图/08%20·%20正北俯视总图.png) · [场景说明](./场景说明.md) · [工程自检](./成果/工程自检.json)
 
 ![全校鸟瞰](./成果/渲染图/01%20·%20全校鸟瞰.png)
 
@@ -35,10 +35,10 @@
 blender --background --factory-startup --python-exit-code 1 --python 制作/build.py
 ```
 
-已有同名主工程时，重建脚本会给新文件添加时间戳。用以下命令可检查已保存的首版工程，包括机位、场地尺寸、字体和网格结构，结果写入 `成果/工程自检.json`。
+已有同名主工程时，重建脚本会给新文件添加时间戳。用以下命令可检查已保存的 V1.0.1 工程，包括机位、场地尺寸、字体和网格结构，结果写入 `成果/工程自检.json`。
 
 ```powershell
-blender --background --factory-startup 成果/广外大学城校区-场景.blend --python-exit-code 1 --python 制作/verify.py
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.1.blend --python-exit-code 1 --python 制作/verify.py
 ```
 
 ## 资料范围
@@ -46,5 +46,13 @@ blender --background --factory-startup 成果/广外大学城校区-场景.blend
 参考了 2025 年卫星影像、校方平面图、校园实景、改造资料及校园全景。卫星影像来源为 Esri、Vantor、Earthstar Geographics 及 GIS User Community。公开仓库保留资料出处和索引。第三方参考原图、选图拼图和付费全景图块未随仓库分发。只有在本地按索引补齐相应图片时，审阅图册与对照页才会显示这些参考原图。
 
 ## 版本记录
+
+**V1.0.1** 修复移动视角时道路、草坪、球场标线、屋顶和立面重叠造成的闪烁。新工程以自由透视视图打开。原始 `广外大学城校区-场景.blend` 作为首版保留。可查看同机位 [修复前](./成果/视口对照/修复前.png) 和 [修复后](./成果/视口对照/修复后.png) 的工作台预览。
+
+在 Blender 后台进程中运行以下回归测试，可测量中环东路被草地颜色间歇遮盖的情况。测试只显示底面和中环东路，关闭抗锯齿，用九个连续机位追踪同一批路面采样点。该测试不保存场景。
+
+```powershell
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.1.blend --python-exit-code 1 --python 制作/verify_motion.py
+```
 
 首个 Git 版本为 [V1.0.0](https://github.com/AKTGENSHIN/GDUFS_Univercities_Town_Campus_3D_Model/tree/V1.0.0)。后续已完成的场景、脚本和文档修改均通过本仓库跟踪。
