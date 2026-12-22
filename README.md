@@ -2,7 +2,9 @@
 
 校园外景的 Blender 工程，覆盖教学区、行政区、体育区、宿舍生活区以及连接各区域的道路与水系。按米制搭建，1 个 Blender 单位对应 1 米。建筑高度、背立面、岸坡和部分改造细节由照片估算，精度适合场景展示和取景。
 
-[当前 Blender 工程 · V1.0.5](./成果/广外大学城校区-场景-V1.0.5.blend) · [16 张渲染图](./成果/渲染图/) · [正北俯视总图](./成果/渲染图/08%20·%20正北俯视总图.png) · [场景说明](./场景说明.md) · [工程自检](./成果/工程自检.json) · [道路自检](./成果/道路自检.json) · [植被自检](./成果/植被自检.json) · [桥梁自检](./成果/桥梁自检.json)
+[当前 Blender 工程 · V1.0.6](./成果/广外大学城校区-场景-V1.0.6.blend) · [16 张渲染图](./成果/渲染图/) · [正北俯视总图](./成果/渲染图/08%20·%20正北俯视总图.png) · [场景说明](./场景说明.md) · [工程自检](./成果/工程自检.json) · [道路自检](./成果/道路自检.json) · [植被自检](./成果/植被自检.json) · [桥梁自检](./成果/桥梁自检.json)
+
+[双洞及楼梯](./成果/通道自检.json) · [博学楼与湖岸](./成果/湖岸自检.json) · [校园围栏](./成果/围栏自检.json)
 
 ![全校鸟瞰](./成果/渲染图/01%20·%20全校鸟瞰.png)
 
@@ -43,13 +45,16 @@
 blender --background --factory-startup --python-exit-code 1 --python 制作/build.py
 ```
 
-已有同名主工程时，重建脚本会给新文件添加时间戳。用以下命令可检查已保存的 V1.0.5 工程，包括机位、场地尺寸、字体和网格结构，结果写入 `成果/工程自检.json`。
+已有同名主工程时，重建脚本会给新文件添加时间戳。用以下命令可检查已保存的 V1.0.6 工程，包括机位、场地尺寸、字体和网格结构，结果写入 `成果/工程自检.json`。
 
 ```powershell
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.5.blend --python-exit-code 1 --python 制作/verify.py
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.5.blend --python-exit-code 1 --python 制作/verify_roads.py -- 成果/道路自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.5.blend --python-exit-code 1 --python 制作/verify_plants.py -- 成果/植被自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.5.blend --python-exit-code 1 --python 制作/verify_bridges.py -- 成果/桥梁自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify.py
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_roads.py -- 成果/道路自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_plants.py -- 成果/植被自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_bridges.py -- 成果/桥梁自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_passage.py -- 成果/通道自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_shore.py -- 成果/湖岸自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.6.blend --python-exit-code 1 --python 制作/verify_fence.py -- 成果/围栏自检.json
 ```
 
 ## 资料范围
@@ -57,6 +62,24 @@ blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.
 参考了 2025 年卫星影像、校方平面图、校园实景、改造资料及校园全景。卫星影像来源为 Esri、Vantor、Earthstar Geographics 及 GIS User Community。公开仓库保留资料出处和索引。第三方参考原图、选图拼图和付费全景图块未随仓库分发。只有在本地按索引补齐相应图片时，审阅图册与对照页才会显示这些参考原图。
 
 ## 版本记录
+
+**V1.0.6** 打开时从中环东路上方俯看下沉广场。新增北侧宽梯，保留东侧梯道，按卫星图校正生活区的坡道方向。两条隧道均贯通至生活区，中隔墙开窗。博学楼 G 座南翼改在岸上转接斜廊。临街围栏采用分段铁栅，区分生活区和教学区。详见[三处修订的照片和判断依据](./参考资料/下沉广场与校界.md)。
+
+![教学区下沉广场](./成果/视口对照/下沉广场双梯-V1.0.6.png)
+
+| 位置 | V1.0.5 | V1.0.6 |
+| --- | --- | --- |
+| 下沉广场双梯 | [修改前](./成果/视口对照/下沉广场双梯-V1.0.5.png) | [修改后](./成果/视口对照/下沉广场双梯-V1.0.6.png) |
+| 双隧道口 | [修改前](./成果/视口对照/双隧道口-V1.0.5.png) | [修改后](./成果/视口对照/双隧道口-V1.0.6.png) |
+| 东侧骑行坡 | [修改前](./成果/视口对照/东侧骑行坡-V1.0.5.png) | [修改后](./成果/视口对照/东侧骑行坡-V1.0.6.png) |
+| 洞内通窗 | [修改前](./成果/视口对照/洞内通窗-V1.0.5.png) | [修改后](./成果/视口对照/洞内通窗-V1.0.6.png) |
+| 生活区骑行坡 | [修改前](./成果/视口对照/生活区骑行坡-V1.0.5.png) | [修改后](./成果/视口对照/生活区骑行坡-V1.0.6.png) |
+| 博学楼岸线 | [修改前](./成果/视口对照/博学楼岸线-V1.0.5.png) | [修改后](./成果/视口对照/博学楼岸线-V1.0.6.png) |
+| 博学楼转角 | [修改前](./成果/视口对照/博学楼转角-V1.0.5.png) | [修改后](./成果/视口对照/博学楼转角-V1.0.6.png) |
+| 校园铁栏 | [修改前](./成果/视口对照/校园铁栏-V1.0.5.png) | [修改后](./成果/视口对照/校园铁栏-V1.0.6.png) |
+| 沿街围栏 | [修改前](./成果/视口对照/沿街围栏-V1.0.5.png) | [修改后](./成果/视口对照/沿街围栏-V1.0.6.png) |
+
+这组对照由 `制作/passage_views.py` 在 Blender 后台载入各版工程后渲染。J 组的坡道效果图用于推估设计细节，照片、卫星资料与实测的区别见资料说明。
 
 **V1.0.5** 从语心湖看三座拱桥。重建不等跨桥孔、桥面、券石、望柱和花槽，接通两岸步道，修正圆台下方悬空及岸边护栏错位。参照学校公布的照片和工程记录，调整图书馆门头、校名石、正门广场照明和宿舍外立面。详见[近景校核与依据](./参考资料/近景校核.md)。
 

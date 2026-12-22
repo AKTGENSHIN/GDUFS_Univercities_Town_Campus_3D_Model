@@ -95,7 +95,7 @@ def landscape():
         u0,v0=origin.co*a0+origin.si*b0,origin.co*b0-origin.si*a0
         if 277<u0<366 and abs(v0)<37 and k in ('lamp','car','tree'):continue
         if k in ('tree','bush','pine','palm','cycle','car','lamp') and any(inside(x,y,r) for r in lakes) and z<.09:continue
-        if k in ('lamp','car','tree','pine','cycle') and any(inside(x,y,r) for r in portals):continue
+        if any(inside(x,y,r) for r in portals) and z>=-.03:continue
         if k in ('lamp','garden') and math.dist((x,y),(834,1290))<39:continue
         if k in ('tree','pine') and math.dist((x,y),(842,1301))<23:continue
         if k=='tree' and abs((x-875)*.59+(y-1375)*.81)<17 and math.dist((x,y),(875,1375))<72:continue

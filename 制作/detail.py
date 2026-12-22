@@ -61,32 +61,7 @@ def minor():
             t.c(x*34,10+.48*i,.04,.15,.85,steel)
         t.b(x*32,22,.036,33,.77,.01,alum)
         for i in range(67):t.b(x*(16+i*.49),22,.047,.125,.72,.005,steel)
-    # 下穿通道可见段的压顶、防护栏和墙面照明
-    begin('人行设施','下穿通道 | 扶手、分缝与照明')
-    p,q,r,s=portals[1]
-    for x,y in [(p,q),(s,r)]:
-        for u,v,a in intervals([x,y],3.38):
-            cyl(u,v,.27,.091,.98,steel,7)
-            cyl(u,v,-4.32,.133,4.54,edge,7)
-        for h in [.69,1.24]:beam((*x,h),(*y,h),.124,steel)
-    for u,v,a in intervals([(739,2084),(837.6,2021.1)],9,3):
-        box(u,v,-1.37,2.9,.74,.16,lime,a)
-    # 民用围栏以分段立柱和两道水平杆简化。入口与横路留出缺口。
-    begin('道路系统','外围绿带 | 分段护栏')
-    for key,side in [('outer',1),('middle',-1),('middle',1),('west_s',-1),('west_n',-1),('east',-1)]:
-        path,w,kind,ext=road_refs[key]
-        p=shift(path,(w*.5+6.5)*side)
-        prev=None
-        for x,y,a in intervals(p,5.85,21):
-            if not fence_clear(x,y,prev):
-                prev=None;continue
-            if not inside(x,y,boundary):prev=None;continue
-            box(x,y,-.092,.3,.31,1.41,charcoal,a)
-            if prev:
-                wall(prev,(x,y),-.085,.66,.33,walk)
-                for h in [.58,1.24]:wall(prev,(x,y),h,.138,.082,steel)
-                for t in (.25,.5,.75):box(x*t+prev[0]*(1-t),y*t+prev[1]*(1-t),.24,.081,.105,1,steel,a)
-            prev=(x,y)
+    readmodule('perimeter')
 def seat_letters():
     bpy.context.view_layer.update()
     for o in bpy.data.objects:

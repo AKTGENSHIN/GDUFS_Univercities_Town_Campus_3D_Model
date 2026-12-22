@@ -1,5 +1,7 @@
 # Secondary gatehouses and southeast inscription boulder. A01 map anchors, B02, B04, A02 and H02 elevations.
 def build_gates():
+    global gate_wings
+    gate_wings=[]
     from math import cos, sin, pi, radians
     from random import Random
     rng=Random(721)
@@ -119,12 +121,9 @@ def build_gates():
                         R((xx,.25,1.12),(xx,.25,1.402),.022,steel)
                         B(xx,.25,1.4,.18,.07,.22,iron)
                         B(xx,.29,1.43,.145,.019,.169,pane)
-            # Outer fence wings only. The longer perimeter belongs to the site model.
-            length=3.4
+            # 外侧短翼与沿街栅栏在 perimeter.py 共用立杆和花饰，保留门廊通行宽度。
             xx=s*(edge+extra+w)
-            for j in range(3): B(xx+s*j*length/2,0,-.03,.094,.094,2.38,iron)
-            for z in (.22,1.94,2.19):B(xx+s*length/2,0,z,length,.071,.052,iron)
-            for j in range(19):B(xx+s*(j+.5)*length/19,0,.18,.029,.038,2.14,iron)
+            gate_wings.append((idx,p(xx+s*.167,0)[:2],p(xx+s*3.4,0)[:2]))
 
         begin(groupname,name+' · 车闸及人行道')
         # Flush flared threshold and paving for the reader queues.

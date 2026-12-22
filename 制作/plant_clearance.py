@@ -46,6 +46,13 @@ class Site:
                 continue
             m = ob.data
             mat = np.array(ob.matrix_world, dtype='d')
+            # 用每跨四个三角面代替细铁艺。只检查栏身高度，保留上方树冠。
+            if '净跨内竖杆' in m:
+                length = (m['净跨内竖杆'] + 1) * .137
+                corners = np.array(list(product((0, length), (-.047, .047), (.12, 2.34))))
+                world = corners @ mat[:3, :3].T + mat[:3, 3]
+                walls.append(world[[[0, 4, 5], [5, 1, 0], [2, 6, 7], [7, 3, 2]]].astype('f'))
+                continue
             xyz = read(m.vertices, 'co', 3, 'f') @ mat[:3, :3].T + mat[:3, 3]
             tri = xyz[read(m.loop_triangles, 'vertices', 3)].astype('f')
             if not len(tri):

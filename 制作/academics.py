@@ -142,9 +142,9 @@ def build_academics():
                     q.b(x-.16*ww,.19,top+.9,.12,.13,1.7,metal)
                     q.b(x+.308*ww,.07,top,ww*.21,.17,2.52,glazing[4])
                     q.b(x+.308*ww,.194,top+2.06,ww*.21,.12,.08,metal)
-    def bridge(p1,p2,d=7.8,n=5,step=3.95,spans=None):
+    def bridge(p1,p2,d=7.8,n=5,step=3.95,spans=None,foot=.03):
         q,w=segment(*p1,*p2)
-        q.b(0,0,.03,w,d,.15,pave)
+        q.b(0,0,foot,w,d,.18-foot,pave)
         for j in range(1,n+1):
             z=.28+j*step
             q.b(0,0,z-.29,w,d,.297,pearl)
@@ -158,10 +158,10 @@ def build_academics():
             for s in [-1,1]:
                 q.b((w-.8)*(i/spans-.5),s*(d*.5-.53),.04,.91,.87,.24+n*step,pale)
                 if i<spans: q.b(w*((i+.5)/spans-.5),s*(d*.5-.18),step,.14,.16,(n-1)*step,bal)
-    def wing(x,y,w,d=22,a=0,n=5,m=tile,step=3.95,g=5.2,float0=False,lab=False):
+    def wing(x,y,w,d=22,a=0,n=5,m=tile,step=3.95,g=5.2,float0=False,lab=False,foot=.002):
         # +Y 为教室面，-Y 为院廊。
         q=Local(x,y,a);top=.28+n*step
-        q.b(0,0,.002,w+.66,d+.7,.27,skirting)
+        q.b(0,0,foot,w+.66,d+.7,.272-foot,skirting)
         q.b(0,0,.265,w+.68,d+.72,.04,pearl)
         facade=q.frame(0,d*.5)
         span=max(3,round(w/7.45))
@@ -313,6 +313,8 @@ def build_academics():
     walk(578,1488,578,1570)
     walk(565,1570,614,1570)
     # 湖西的 E/F/G 组团。A04 和 E05 可见中央橙色体量前凸，两侧浅色楼翼退后。
+    # 岸带草坪标高为 -0.06 米，台基、廊板和柱脚在草地内再下埋 8 厘米。
+    lake_foot=-.14
     def folded_galleries(q,L,s):
         outer=L*.5
         inner=outer-21.2
@@ -321,7 +323,7 @@ def build_academics():
         wid=far-inner
         # 端翼实体相对转角走廊内退约 2.6 米，三面连续开窗，首层留玻璃门。
         r=q.frame(s*mid,2.1)
-        r.b(0,0,.055,wid+.3,25.66,.225,skirting)
+        r.b(0,0,lake_foot,wid+.3,25.66,.28-lake_foot,skirting)
         r.b(0,0,.28,wid,25.4,19.75,pale)
         frontwall=r.frame(0,12.7)
         backwall=r.frame(0,-12.7,pi)
@@ -350,7 +352,7 @@ def build_academics():
         plate=front+[(far-.06,-10.62),(far-.06,14.73),(inner+.12,14.73),(inner+.12,.72)]
         corners=[q.xy(s*u,v) for u,v in plate]
         path=[q.xy(s*u,v) for u,v in front]
-        poly(corners,.024,.255,pave)
+        poly(corners,lake_foot,.279-lake_foot,pave)
         for j in range(1,6):
             z=.28+j*3.95
             poly(corners,z-.254,.254,pearl if j<5 else roof)
@@ -371,9 +373,9 @@ def build_academics():
                     f.b((m/cells-.5)*w,0,z+.74,.126,.146,.34,lakerail)
         for u,v in front[1:]:
             q.b(s*u,v,.06,.807,.82,20.03,pale)
-            q.b(s*u,v,.01,1.06,1.05,.42,skirting)
+            q.b(s*u,v,lake_foot,1.06,1.05,.43-lake_foot,skirting)
         # 走廊收边与屋顶楼梯间，反复出现的陶色格架见 D05。
-        q.b(s*(outer-.89),-10.05,.09,3.31,1.77,20.62,pale)
+        q.b(s*(outer-.89),-10.05,lake_foot,3.31,1.77,20.71-lake_foot,pale)
         q.b(s*14.22,12.21,.13,3.13,2.16,20.62,pale)
         q.b(s*mid,-10.46,20.01,wid,.39,.59,pearl)
         r.b(0,0,20.03,wid,25.4,.13,roof)
@@ -389,7 +391,7 @@ def build_academics():
         dx,dy,yard_edge={822:(106,-77,781),918:(104,-78,882.5),1024:(105,-79,984.5)}[bridge_x]
         q=Local(bridge_x,bridge_y,atan2(-dx,dy)).frame(0,-24.2)
         # 奇数跨保证桥头轴线上不会落柱。
-        bridge(q.xy(-L*.5+5.2,-3.08),q.xy(L*.5-5.2,-3.08),7.88,spans=5)
+        bridge(q.xy(-L*.5+5.2,-3.08),q.xy(L*.5-5.2,-3.08),7.88,spans=5,foot=lake_foot)
         for s in (-1,1):
             folded_galleries(q,L,s)
         core(*q.xy(0,10.23),25.61,27.94,q.a,apricot,16.81,4.23,False)
@@ -420,10 +422,10 @@ def build_academics():
             for i in (-1,0,1):
                 window(rear,i*8.23,1.24+j*3.95,6.79,2.23,4)
         # 门廊止于桥头，留出中央过桥净宽。入口两侧台阶不再压入桥面。
-        q.b(0,5.1,-.045,25.8,38.2,.19,pave)
+        q.b(0,5.1,lake_foot,25.8,38.2,.145-lake_foot,pave)
         q.b(0,22.7625,.022,25.8,2.875,.128,stone)
         for s in (-1,1):
-            q.b(s*9.2,25.52,-.045,7.4,2.64,.195,stone)
+            q.b(s*9.2,25.52,lake_foot,7.4,2.64,.15-lake_foot,stone)
             stairfront(q.frame(s*8.27,26.84),5.46,.04,1,.57,.11)
         # 从每座门廊末端接至实际院坪边界。斜边两侧长度不同。
         def end(u):return (q.x+u*q.c-yard_edge)/q.s
@@ -432,16 +434,16 @@ def build_academics():
         for u in (-4.6,4.6):
             q.f([(u,-14,-.06),(u,-14,.145),(u,end(u),.067),(u,end(u),-.06)],stone)
     begin(group,'博学楼 E 座 · 近图书馆')
-    wing(749,1398,72,21.2,pi)
-    wing(768,1465,98,21.5,0)
+    wing(749,1398,72,21.2,pi,foot=lake_foot)
+    wing(768,1465,98,21.5,0,foot=lake_foot)
     wing(738,1431,47,16.5,half,5,pale)
     core(724,1441,21,13,half,pale,20.3)
     lake_portal(822,1414,86)
     yard(765,1431,32,39)
     bridge((818,1470),(818,1524),9.2)
     begin(group,'博学楼 F 座 · 双翼与内院')
-    wing(803,1532,122,21.6,pi)
-    wing(862,1601,114,21.8,0)
+    wing(803,1532,122,21.6,pi,foot=lake_foot)
+    wing(862,1601,114,21.8,0,foot=lake_foot)
     wing(804,1567,49,21,half,5,pale)
     core(785,1572,31.9,21,half,terra,20.37,4.38)
     core(803,1590,22,17,half,tile,21.66)
@@ -451,8 +453,10 @@ def build_academics():
     bridge((913,1610),(913,1661),9.1)
     yard(850,1566,65,44)
     begin(group,'博学楼 G 座 · 湖南段')
-    wing(935.5,1668,81,21.6,pi)
-    wing(963.5,1735,151,21.8,0)
+    wing(935.5,1668,81,21.6,pi,foot=lake_foot)
+    # A01、A04 显示横翼在 x≈1016 处与斜翼交接，保留西端 x=888。
+    # 旧横翼延伸到了 x=1039，越过斜廊并探入湖尾。
+    wing(952,1735,128,21.8,0,foot=lake_foot)
     wing(910,1702,47,17.4,half,5,pale)
     core(897,1735,20,12,half,pale,20.36)
     lake_portal(1024,1682,86)

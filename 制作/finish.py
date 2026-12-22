@@ -44,7 +44,7 @@ camera('plan','08 · 正北俯视总图',(841,1545,1520),(841,1545,0),width=1783
 camera('tower','09 · 钟楼与博学楼',(632,1548,16),(735,1527,18.7),26)
 camera('gym','10 · 体育馆与主看台',(145,686,116),(684,543,12),37)
 camera('front','11 · 校园中轴与湖岸',(1803,1920,200),(829,1204,12),46)
-camera('hall','12 · 教学楼与知行广场',(863,2074,45),(836,1797,5),39)
+camera('hall','12 · 教学楼与知行广场',(806,2060,70),(846,1904,1.8),27)
 camera('sign','13 · 湖畔校名装置',(*origin.p(-8,93),3.53),(*origin.p(13,155),.49),33)
 camera('dorm','14 · 北苑宿舍街景',(579,2378,10.1),(507,2306,12.6),26)
 camera('field','15 · 田径场看台',(901,605,4.62),(698,648,9.98),25)
@@ -73,6 +73,7 @@ runpy.run_path(str(SRC/'viewport_fix.py'))['stabilize'](scene, pool_plan)
 scene['植被校核']=json.dumps(runpy.run_path(str(SRC/'plant_clearance.py'))['run'](scene,road_refs,plant_meshes),ensure_ascii=False)
 runpy.run_path(str(SRC/'plaza_lighting.py'))['place_plaza_lights'](scene)
 bpy.data.texts.new('近景校核与来源').write((ROOT/'参考资料'/'近景校核.md').read_text(encoding='utf8'))
+bpy.data.texts.new('下沉广场与校界').write((ROOT/'参考资料'/'下沉广场与校界.md').read_text(encoding='utf8'))
 bpy.data.texts.new('植物来源与署名').write((ROOT/'参考资料'/'植被来源.md').read_text(encoding='utf8'))
 scene['比例与朝向']='1 单位 = 1 m。+Y 北，+X 东。A01 图上 (800,1600) 为局部原点。'
 scene['范围']='外环东路 178 号 · 广外大学城校区外部场景，2025年卫星底图，校验至2026年可见资料'
@@ -91,7 +92,7 @@ for col in scene.collection.children:
     else:col.color_tag='COLOR_02'
 if 'nosave' not in arguments:
     bpy.context.preferences.filepaths.save_version=0
-    savepath=OUT/('试排.blend' if preview else '广外大学城校区-场景-V1.0.5.blend')
+    savepath=OUT/('试排.blend' if preview else '广外大学城校区-场景-V1.0.6.blend')
     if savepath.exists():
         from datetime import datetime
         savepath=OUT/(savepath.stem+'-'+datetime.now().strftime('%Y%m%d-%H%M%S')+'.blend')
