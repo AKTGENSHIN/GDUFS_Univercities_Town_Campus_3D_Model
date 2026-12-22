@@ -107,6 +107,7 @@ def landscape():
         obj=bpy.data.objects.new(names[k]+' %04d'%obs[k],rng.choice(allmodels[k]))
         obj.location=xyz(x,y,z);obj.rotation_euler.z=-(a if a!=None else rng.random()*6.283)
         obj.scale=(s,s,s*(rng.uniform(.94,1.12) if k in flora else 1))
+        if k=='tree':adapt_tree(obj,x,y,z,s)
         linkobj(obj,g)
     log(obs)
 landscape()

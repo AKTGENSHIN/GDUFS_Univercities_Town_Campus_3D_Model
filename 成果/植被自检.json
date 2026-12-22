@@ -1,0 +1,573 @@
+{
+  "工程": "广外大学城校区-场景-V1.0.4.blend",
+  "绿化总株数": 3724,
+  "分类株数": {
+    "常绿乔木": 2276,
+    "松柏": 104,
+    "棕榈": 12,
+    "灌木": 1232,
+    "簕杜鹃": 100
+  },
+  "原型数量": 13,
+  "共享原型数量": 13,
+  "不重复三角面": 364437,
+  "按株展开三角面": 86779711,
+  "内嵌贴图数量": 35,
+  "内嵌贴图总字节": 17390988,
+  "署名文本": "植物来源与署名",
+  "原型": {
+    "岭南植物 · 簕杜鹃 · 花灌木1": {
+      "株数": 56,
+      "共享网格": true,
+      "网格用户数": 56,
+      "每株三角面": 13884,
+      "株高范围米": [
+        0.765,
+        1.826
+      ],
+      "植物原型": "簕杜鹃 · 花灌木1",
+      "来源": "原场景程序建模"
+    },
+    "岭南植物 · 簕杜鹃 · 花灌木2": {
+      "株数": 44,
+      "共享网格": true,
+      "网格用户数": 44,
+      "每株三角面": 13455,
+      "株高范围米": [
+        0.701,
+        1.786
+      ],
+      "植物原型": "簕杜鹃 · 花灌木2",
+      "来源": "原场景程序建模"
+    },
+    "校园植被 · avenue": {
+      "株数": 121,
+      "共享网格": true,
+      "网格用户数": 121,
+      "每株三角面": 89395,
+      "株高范围米": [
+        8.126,
+        10.782
+      ],
+      "植物原型": "行道树 · 浓荫",
+      "来源编号": "tree_small_02",
+      "来源页面": "https://polyhaven.com/a/tree_small_02",
+      "许可": "CC0 1.0",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "tree_small_02_branch_diff_1k.jpg",
+        "tree_small_02_diff_1k.jpg",
+        "tree_small_02_leaves_alpha_1k.png",
+        "tree_small_02_leaves_diff_1k.jpg"
+      ]
+    },
+    "校园植被 · broad": {
+      "株数": 157,
+      "共享网格": true,
+      "网格用户数": 157,
+      "每株三角面": 25135,
+      "株高范围米": [
+        5.924,
+        12.356
+      ],
+      "植物原型": "滨水乔木 · 展冠",
+      "来源编号": "island_tree_02",
+      "来源页面": "https://polyhaven.com/a/island_tree_02",
+      "许可": "CC0 1.0",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "island_tree_01_branches_diff_1k.jpg",
+        "island_tree_01_leaves_alpha_1k.png",
+        "island_tree_01_leaves_diff_1k.jpg",
+        "island_tree_02_diff_1k.jpg"
+      ]
+    },
+    "校园植被 · ficus": {
+      "株数": 444,
+      "共享网格": true,
+      "网格用户数": 444,
+      "每株三角面": 39143,
+      "株高范围米": [
+        7.738,
+        17.055
+      ],
+      "植物原型": "细叶榕 · 气根",
+      "来源编号": "Chinese Banyan (Ficus Microcarpa) · Valery.Li",
+      "来源页面": "https://sketchfab.com/3d-models/chinese-banyan-ficus-microcarpa-2a0dbcdf8f5d48f5ad79987c7a8170ce",
+      "许可": "CC BY 4.0 · Valery.Li",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "ficus_0.png",
+        "ficus_11.png",
+        "ficus_14.png",
+        "ficus_2.png",
+        "ficus_4.png",
+        "ficus_6.png",
+        "ficus_8.png"
+      ]
+    },
+    "校园植被 · island": {
+      "株数": 263,
+      "共享网格": true,
+      "网格用户数": 263,
+      "每株三角面": 28511,
+      "株高范围米": [
+        7.27,
+        15.317
+      ],
+      "植物原型": "滨水乔木 · 斜干",
+      "来源编号": "island_tree_01",
+      "来源页面": "https://polyhaven.com/a/island_tree_01",
+      "许可": "CC0 1.0",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "island_tree_01_branches_diff_1k.jpg",
+        "island_tree_01_diff_1k.jpg",
+        "island_tree_01_leaves_alpha_1k.png",
+        "island_tree_01_leaves_diff_1k.jpg"
+      ]
+    },
+    "校园植被 · jacaranda": {
+      "株数": 43,
+      "共享网格": true,
+      "网格用户数": 43,
+      "每株三角面": 93998,
+      "株高范围米": [
+        9.041,
+        18.043
+      ],
+      "植物原型": "蓝花楹 · 绿叶期",
+      "来源编号": "jacaranda_tree",
+      "来源页面": "https://polyhaven.com/a/jacaranda_tree",
+      "许可": "CC0 1.0",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "jacaranda_tree_branches_diff_1k.jpg",
+        "jacaranda_tree_leaves_alpha_1k.png",
+        "jacaranda_tree_leaves_diff_1k.jpg",
+        "jacaranda_tree_trunk_diff_1k.jpg"
+      ]
+    },
+    "校园植被 · palm_medium": {
+      "株数": 4,
+      "共享网格": true,
+      "网格用户数": 4,
+      "每株三角面": 6200,
+      "株高范围米": [
+        8.109,
+        8.719
+      ],
+      "植物原型": "蒲葵形 · 华盛顿棕",
+      "来源编号": "Washingtonia robusta — Miami Fan Palm Trio",
+      "来源页面": "https://willitblender.dev/assets/01445efe-5024-4977-974b-4f04e582e1f6",
+      "许可": "CC0 1.0",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "bark_diff",
+        "bark_nor_gl",
+        "bark_rough",
+        "dry_leaf_base",
+        "fan_leaf_base_final",
+        "fan_leaf_rough_final",
+        "wind_channel_neutral_AO"
+      ]
+    },
+    "校园植被 · palm_tall": {
+      "株数": 8,
+      "共享网格": true,
+      "网格用户数": 8,
+      "每株三角面": 6200,
+      "株高范围米": [
+        9.562,
+        11.925
+      ],
+      "植物原型": "蒲葵形 · 华盛顿棕",
+      "来源编号": "Washingtonia robusta — Miami Fan Palm Trio",
+      "来源页面": "https://willitblender.dev/assets/01445efe-5024-4977-974b-4f04e582e1f6",
+      "许可": "CC0 1.0",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "bark_diff",
+        "bark_nor_gl",
+        "bark_rough",
+        "dry_leaf_base",
+        "fan_leaf_base_final",
+        "fan_leaf_rough_final",
+        "wind_channel_neutral_AO"
+      ]
+    },
+    "校园植被 · pine": {
+      "株数": 104,
+      "共享网格": true,
+      "网格用户数": 104,
+      "每株三角面": 11450,
+      "株高范围米": [
+        7.021,
+        15.149
+      ],
+      "植物原型": "松树 · 疏层冠",
+      "来源编号": "Scots Pine",
+      "来源页面": "https://tevy.dev/models/scots-pine",
+      "许可": "CC0 1.0",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "pine_bark_color_512",
+        "pine_bark_normal",
+        "pine_needles_color_1024",
+        "pine_needles_normal"
+      ]
+    },
+    "校园植被 · shrub_a": {
+      "株数": 794,
+      "共享网格": true,
+      "网格用户数": 794,
+      "每株三角面": 5600,
+      "株高范围米": [
+        0.572,
+        2.544
+      ],
+      "植物原型": "常绿灌丛 · 阔形",
+      "来源编号": "searsia_burchellii",
+      "来源页面": "https://polyhaven.com/a/searsia_burchellii",
+      "许可": "CC0 1.0",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "searsia_burchellii_alpha_1k.png",
+        "searsia_burchellii_diff_1k.jpg"
+      ]
+    },
+    "校园植被 · shrub_b": {
+      "株数": 438,
+      "共享网格": true,
+      "网格用户数": 438,
+      "每株三角面": 4017,
+      "株高范围米": [
+        0.605,
+        2.624
+      ],
+      "植物原型": "常绿灌丛 · 立形",
+      "来源编号": "searsia_lucida",
+      "来源页面": "https://polyhaven.com/a/searsia_lucida",
+      "许可": "CC0 1.0",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "searsia_lucida_alpha_1k.png",
+        "searsia_lucida_diff_1k.jpg"
+      ]
+    },
+    "校园植被 · street": {
+      "株数": 1248,
+      "共享网格": true,
+      "网格用户数": 1248,
+      "每株三角面": 27449,
+      "株高范围米": [
+        3.631,
+        16.579
+      ],
+      "植物原型": "行道树 · 细枝卵形冠",
+      "来源编号": "tree_small_02",
+      "来源页面": "https://polyhaven.com/a/tree_small_02",
+      "许可": "CC0 1.0",
+      "渲染UV": "UVMap",
+      "贴图": [
+        "tree_small_02_branch_diff_1k.jpg",
+        "tree_small_02_diff_1k.jpg",
+        "tree_small_02_leaves_alpha_1k.png",
+        "tree_small_02_leaves_diff_1k.jpg"
+      ]
+    }
+  },
+  "贴图": {
+    "tree_small_02_branch_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 449977
+    },
+    "tree_small_02_leaves_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 340003
+    },
+    "tree_small_02_leaves_alpha_1k.png": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 264711
+    },
+    "tree_small_02_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 863246
+    },
+    "island_tree_02_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 738738
+    },
+    "island_tree_01_leaves_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 191886
+    },
+    "island_tree_01_leaves_alpha_1k.png": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 57438
+    },
+    "island_tree_01_branches_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 528304
+    },
+    "ficus_0.png": {
+      "像素尺寸": [
+        512,
+        1024
+      ],
+      "内嵌字节": 177548
+    },
+    "ficus_2.png": {
+      "像素尺寸": [
+        256,
+        1024
+      ],
+      "内嵌字节": 101173
+    },
+    "ficus_4.png": {
+      "像素尺寸": [
+        512,
+        512
+      ],
+      "内嵌字节": 617371
+    },
+    "ficus_6.png": {
+      "像素尺寸": [
+        256,
+        1024
+      ],
+      "内嵌字节": 459640
+    },
+    "ficus_8.png": {
+      "像素尺寸": [
+        512,
+        512
+      ],
+      "内嵌字节": 400479
+    },
+    "ficus_11.png": {
+      "像素尺寸": [
+        512,
+        512
+      ],
+      "内嵌字节": 406481
+    },
+    "ficus_14.png": {
+      "像素尺寸": [
+        128,
+        1024
+      ],
+      "内嵌字节": 135733
+    },
+    "island_tree_01_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 791327
+    },
+    "jacaranda_tree_trunk_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 896938
+    },
+    "jacaranda_tree_branches_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 531544
+    },
+    "jacaranda_tree_leaves_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 533896
+    },
+    "jacaranda_tree_leaves_alpha_1k.png": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 506043
+    },
+    "fan_leaf_base_final": {
+      "像素尺寸": [
+        512,
+        1024
+      ],
+      "内嵌字节": 480289
+    },
+    "fan_leaf_rough_final": {
+      "像素尺寸": [
+        512,
+        1024
+      ],
+      "内嵌字节": 323734
+    },
+    "wind_channel_neutral_AO": {
+      "像素尺寸": [
+        1,
+        1
+      ],
+      "内嵌字节": 243
+    },
+    "dry_leaf_base": {
+      "像素尺寸": [
+        512,
+        1024
+      ],
+      "内嵌字节": 437212
+    },
+    "bark_diff": {
+      "像素尺寸": [
+        1024,
+        2048
+      ],
+      "内嵌字节": 905540
+    },
+    "bark_rough": {
+      "像素尺寸": [
+        1024,
+        2048
+      ],
+      "内嵌字节": 2073517
+    },
+    "bark_nor_gl": {
+      "像素尺寸": [
+        1024,
+        2048
+      ],
+      "内嵌字节": 468384
+    },
+    "pine_bark_color_512": {
+      "像素尺寸": [
+        512,
+        1024
+      ],
+      "内嵌字节": 941254
+    },
+    "pine_bark_normal": {
+      "像素尺寸": [
+        512,
+        1024
+      ],
+      "内嵌字节": 1002615
+    },
+    "pine_needles_color_1024": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 278823
+    },
+    "pine_needles_normal": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 470644
+    },
+    "searsia_burchellii_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 421041
+    },
+    "searsia_burchellii_alpha_1k.png": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 42153
+    },
+    "searsia_lucida_diff_1k.jpg": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 498655
+    },
+    "searsia_lucida_alpha_1k.png": {
+      "像素尺寸": [
+        1024,
+        1024
+      ],
+      "内嵌字节": 54408
+    }
+  },
+  "植被校核": {
+    "处理株数": 3750,
+    "保留株数": 3724,
+    "增植株数": {
+      "spine": 79,
+      "gate2": 42,
+      "lake": 117
+    },
+    "原型数量": 13,
+    "桥栏花篮": 12,
+    "贴地调整": 1515,
+    "缩冠": 210,
+    "横移": 192,
+    "转向": 87,
+    "移除株数": 26,
+    "移除实例": [
+      "灌木 0302",
+      "灌木 0898",
+      "常绿乔木 0178",
+      "常绿乔木 0179",
+      "常绿乔木 0180",
+      "常绿乔木 0181",
+      "常绿乔木 0273",
+      "常绿乔木 0274",
+      "常绿乔木 0277",
+      "常绿乔木 0397",
+      "常绿乔木 0413",
+      "常绿乔木 0430",
+      "常绿乔木 0431",
+      "常绿乔木 0433",
+      "常绿乔木 0439",
+      "常绿乔木 0444",
+      "常绿乔木 0446",
+      "常绿乔木 0857",
+      "常绿乔木 0860",
+      "常绿乔木 0864",
+      "常绿乔木 0938",
+      "常绿乔木 0939",
+      "常绿乔木 1029",
+      "常绿乔木 1844",
+      "常绿乔木 1927",
+      "常绿乔木 2068"
+    ],
+    "原位树池待核": []
+  },
+  "说明": "按绿化集合中的实际网格统计，株高取世界坐标垂直跨度。植被校核为生成时保存的记录。"
+}

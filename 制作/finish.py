@@ -20,6 +20,7 @@ scene.render.engine='CYCLES';scene.render.image_settings.file_format='PNG';scene
 scene.render.resolution_percentage=100;scene.render.film_transparent=False;scene.render.use_persistent_data=True
 scene.cycles.samples=48;scene.cycles.max_bounces=4;scene.cycles.diffuse_bounces=2;scene.cycles.glossy_bounces=2
 scene.cycles.use_denoising=True;scene.cycles.use_adaptive_sampling=True
+scene.cycles.transparent_max_bounces=64
 scene.view_settings.view_transform='AgX'
 scene.view_settings.look='AgX - Medium High Contrast'
 scene.view_settings.exposure=.24
@@ -69,6 +70,8 @@ for screen in bpy.data.screens:
 # 独立命名空间，避免重建脚本的全局变量覆盖修复模块。
 import runpy
 runpy.run_path(str(SRC/'viewport_fix.py'))['stabilize'](scene, pool_plan)
+scene['植被校核']=json.dumps(runpy.run_path(str(SRC/'plant_clearance.py'))['run'](scene,road_refs,plant_meshes),ensure_ascii=False)
+bpy.data.texts.new('植物来源与署名').write((ROOT/'参考资料'/'植被来源.md').read_text(encoding='utf8'))
 scene['比例与朝向']='1 单位 = 1 m。+Y 北，+X 东。A01 图上 (800,1600) 为局部原点。'
 scene['范围']='外环东路 178 号 · 广外大学城校区外部场景，2025年卫星底图，校验至2026年可见资料'
 scene['说明']='摄影参考重建。位置和高度含估算，不供测量。楼内及邻校未制作。'
@@ -86,7 +89,7 @@ for col in scene.collection.children:
     else:col.color_tag='COLOR_02'
 if 'nosave' not in arguments:
     bpy.context.preferences.filepaths.save_version=0
-    savepath=OUT/('试排.blend' if preview else '广外大学城校区-场景-V1.0.3.blend')
+    savepath=OUT/('试排.blend' if preview else '广外大学城校区-场景-V1.0.4.blend')
     if savepath.exists():
         from datetime import datetime
         savepath=OUT/(savepath.stem+'-'+datetime.now().strftime('%Y%m%d-%H%M%S')+'.blend')

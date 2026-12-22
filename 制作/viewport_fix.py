@@ -1,8 +1,8 @@
-"""广外外景 V1.0.3。从原始建模脚本生成，不修改 Blender 全局偏好。"""
+"""广外外景 V1.0.4。从原始建模脚本生成，不修改 Blender 全局偏好。"""
 from pathlib import Path
 import importlib.util
 import bpy
-from mathutils import Quaternion, Vector
+from mathutils import Vector
 
 
 def _local(name):
@@ -18,7 +18,7 @@ def stabilize(scene, pool_plan):
             module = _local(name)
             print(name,getattr(module,'fix_'+name)(),flush=True)
         _local('pool_view').set_pool_view(scene, pool_plan)
-        scene['广外表面修复'] = 'V1.0.3'
+        scene['广外表面修复'] = 'V1.0.4'
     # 只调整当前文件，保留显卡设置和应用首选项。
     scene.display.viewport_aa = '8'
     scene.display.shading.show_cavity = False
@@ -34,14 +34,15 @@ def stabilize(scene, pool_plan):
             v.shading.show_object_outline=False
             v.lock_camera=False
             if screen.name == 'Layout':
-                # 初始视口对准教学区西门与生活区一号门，保留 16 台相机。
+                # 初始视口沿生活区主路北望，保留 16 台相机。
                 r=v.region_3d
                 r.view_perspective='PERSP'
-                rot=Quaternion((0,0,1),-.63) @ Quaternion((1,0,0),.54)
-                r.view_location=Vector((-39,-170,0))
-                r.view_distance=210
-                r.view_rotation=rot
-                v.lens=38
+                eye=Vector(((580-800)*.552253,(1600-2360)*.54912,5.35))
+                target=Vector(((574-800)*.552253,(1600-2312)*.54912,4.65))
+                r.view_location=target
+                r.view_distance=(eye-target).length
+                r.view_rotation=(target-eye).to_track_quat('-Z','Y')
+                v.lens=51
     for marker in scene.timeline_markers:
         cam=marker.camera
         if not cam:

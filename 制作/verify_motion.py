@@ -14,7 +14,7 @@ for m in list(s.timeline_markers):
     s.timeline_markers.remove(m)
 for o in s.objects:
     o.hide_render=not (o.name.startswith('场地 | 中环东路') or o.name=='中环东路'
-                       or (label=='V1.0.3' and o.name in bpy.data.collections['道路系统'].objects))
+                       or (label in ('V1.0.3','V1.0.4') and o.name in bpy.data.collections['道路系统'].objects))
 cam=bpy.data.objects.new('检测',bpy.data.cameras.new('检测'));s.collection.objects.link(cam)
 s.camera=cam
 s.render.engine='BLENDER_WORKBENCH'
@@ -36,7 +36,7 @@ cam.data.clip_end=v.clip_end
 # 与 land.py 的中环东路控制点一致，每个截面取道路中部的 13 个点。
 # 平面坐标以米为单位，保留连续九帧均落在成像范围内的采样点。
 p=np.array([(199,1562),(246,1576),(319,1601),(539,1715),(732,1929),(880,2175),(1031,2360),(1045,2377)],dtype=float)
-if label=='V1.0.3':
+if label in ('V1.0.3','V1.0.4'):
     import runpy
     p=np.array(runpy.run_path(str(Path(__file__).with_name('road_layout.py')))['MIDDLE'],dtype=float)
 for _ in range(2):
@@ -78,6 +78,6 @@ data=np.stack(results)[:,ok]
 print('TEMPORAL',label,data.shape,'class flips',int(np.sum((data[1:]!=data[:-1]).any(axis=0))),'grass pixels',int(data.sum()),'of',data.size,'per frame',data.sum(axis=1).tolist(),'clip',cam.data.clip_start,cam.data.clip_end)
 tmp.cleanup()
 assert data.shape[1] > 5000
-if label in ('V1.0.1','V1.0.2','V1.0.3'):
+if label in ('V1.0.1','V1.0.2','V1.0.3','V1.0.4'):
     # 在不同显卡和驱动下，允许少量边缘像素偏差。
     assert data.mean()<.001, '路面出现过多草地像素'
