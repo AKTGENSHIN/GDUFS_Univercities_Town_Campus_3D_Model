@@ -209,12 +209,8 @@ def nucleus():
             plant('tree',*t.p(x,y),.48,z=.32)
     begin('入口与广场','正门南广场 | 新铺沥青、双黄线、人行道与树池')
     t.b(185,0,.012,190,75,.05,tweed)
-    t.b(188,0,.063,196,49,.03,slate)
     for s in [-1,1]:
-        t.b(188,.55*s,.093,196,.3,.012,yellow)
-        for x in range(97,278,12):
-            for y in [8,16,23.6]:t.b(x,s*y,.096,5.8,.26,.012,yellow)
-        for x in range(112,277,17):
+        for x in range(108,241,17):
             t.b(x,s*30,.062,7.5,7.5,.5,lime);t.b(x,s*30,.57,5.84,5.84,.016,green)
             plant('tree',*t.p(x,s*30),.65,z=.54)
             if x%2:plant('bench',*t.p(x,s*26),1,t.a+(pi if s>0 else 0),.08)
@@ -257,7 +253,7 @@ def bridges():
     for i,(p,q) in enumerate([((822,1414),(928,1337)),((918,1550),(1022,1472)),((1024,1682),(1129,1603))]):
         begin('地貌与水系','语心湖 | 第%d座石拱桥'%(i+1))
         t=Base(p,atan2(q[1]-p[1],q[0]-p[0]));L=math.dist(p,q);w=10.6
-        roads.append(([p,q],w,-1,False))
+        roads.append(([p,q],w,-2,False))  # 桥面为独立拱形网格
         def top(x):return .08+2.08*sin(pi*x/L)
         cut=.146*L
         for a,b in [(0,cut),(L-cut,L)]:

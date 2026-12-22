@@ -72,10 +72,11 @@ def fix_road_surfaces():
                 edges.add((min(a, b), max(a, b)))
         x, y = zip(*poly)
         bounds = min(x), max(x), min(y), max(y)
-        # 保留原本的覆盖顺序，包括原有的交叉口优先级。
+        # 车行区域优先于穿过的低铺装，实际高度由 rank 决定。
         rank = surface_height(obj,z)
         number = len(inputs)
-        inputs.append((z, rank, obj, material, bounds, poly))
+        priority = z + .09 if obj in street_set and rank == 2 else z
+        inputs.append((priority, rank, obj, material, bounds, poly))
         for i in range(floor(bounds[0]/cell), floor(bounds[1]/cell) + 1):
             for j in range(floor(bounds[2]/cell), floor(bounds[3]/cell) + 1):
                 index[i, j].append(number)
@@ -241,11 +242,14 @@ def fix_road_surfaces():
             f = me.polygons[num]
             slots.append(f.material_index)
             faces.append([point((i, -1)) for i in f.vertices])
+        used_faces = set()
         for slot, poly in output[ob]:
             indices = [point(k) for k in poly]
-            if len(set(indices)) < len(poly):
+            signature = tuple(sorted(indices))
+            if len(set(indices)) < len(poly) or signature in used_faces:
                 stats['surface_triangles' if len(poly) == 3 else 'curb_faces'] -= 1
                 continue
+            used_faces.add(signature)
             slots.append(slot)
             faces.append(indices)
         mesh.from_pydata(verts, [], faces)

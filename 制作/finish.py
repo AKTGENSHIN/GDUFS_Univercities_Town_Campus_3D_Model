@@ -86,7 +86,7 @@ for col in scene.collection.children:
     else:col.color_tag='COLOR_02'
 if 'nosave' not in arguments:
     bpy.context.preferences.filepaths.save_version=0
-    savepath=OUT/('试排.blend' if preview else '广外大学城校区-场景-V1.0.2.blend')
+    savepath=OUT/('试排.blend' if preview else '广外大学城校区-场景-V1.0.3.blend')
     if savepath.exists():
         from datetime import datetime
         savepath=OUT/(savepath.stem+'-'+datetime.now().strftime('%Y%m%d-%H%M%S')+'.blend')

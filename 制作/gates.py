@@ -28,8 +28,8 @@ def build_gates():
 
     # Local x runs left to right from the public side. The central lane is kept at the width of the site plan.
     for idx,(name,u,v,ang,pxwidth,side) in enumerate([
-            ('教学区西门',617,1774,50,16,-1),('生活区1号门',717,2033,-128,14,1),
-            ('生活区2号门',824,2603,-120,14,1),('教学区东南门',1403,2039,-45,18,1)]):
+            ('教学区西门',740,1894,51,16,-1),('生活区1号门',717,2033,-128,14,1),
+            ('生活区2号门',791,2616,-109,14,1),('教学区东南门',1383,2026,-40,18,1)]):
         begin(groupname,name+' · 双岗亭与通廊')
         p,B,R,O,F,P,T=frame(u,v,ang)
         edge=.55*pxwidth/2

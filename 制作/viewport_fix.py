@@ -1,4 +1,4 @@
-"""广外外景 V1.0.2。从原始建模脚本生成，不修改 Blender 全局偏好。"""
+"""广外外景 V1.0.3。从原始建模脚本生成，不修改 Blender 全局偏好。"""
 from pathlib import Path
 import importlib.util
 import bpy
@@ -18,7 +18,7 @@ def stabilize(scene, pool_plan):
             module = _local(name)
             print(name,getattr(module,'fix_'+name)(),flush=True)
         _local('pool_view').set_pool_view(scene, pool_plan)
-        scene['广外表面修复'] = 'V1.0.2'
+        scene['广外表面修复'] = 'V1.0.3'
     # 只调整当前文件，保留显卡设置和应用首选项。
     scene.display.viewport_aa = '8'
     scene.display.shading.show_cavity = False
@@ -34,13 +34,12 @@ def stabilize(scene, pool_plan):
             v.shading.show_object_outline=False
             v.lock_camera=False
             if screen.name == 'Layout':
-                # 按反馈截图设置自由视角，保留原来 16 个摄影机及其关键帧。
+                # 初始视口对准教学区西门与生活区一号门，保留 16 台相机。
                 r=v.region_3d
                 r.view_perspective='PERSP'
-                rot=Quaternion((0,0,1),.837) @ Quaternion((1,0,0),.478)
-                pool=scene.objects['游泳场 | 双池、分道与出发台']
-                r.view_location=pool.location+rot @ Vector((-25,17.25,0))
-                r.view_distance=287.55
+                rot=Quaternion((0,0,1),-.63) @ Quaternion((1,0,0),.54)
+                r.view_location=Vector((-39,-170,0))
+                r.view_distance=210
                 r.view_rotation=rot
                 v.lens=38
     for marker in scene.timeline_markers:

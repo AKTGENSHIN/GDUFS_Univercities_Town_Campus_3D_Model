@@ -244,9 +244,6 @@ def build_gdufs_sports():
                     lo=cross[0]+1.5;hi=min(cross[1]-1.5,690+max(0,yy-600)*.38)
                     if hi>lo:box((lo+hi)/2,yy,.041,hi-lo,.37,.009,shell)
         poly([(560,294),(765,294),(834,408),(704,423),(699,361),(560,356)],-.07,.113,tar)
-        for j in range(7):
-            x=608+j*20
-            box(x,322,.044,.16,43,.008,concrete)
         _,B,R,O,F,P,T,L,A=frame(564,467,.038)
         for j in range(5):
             B(-3,49.4-j*.44,.04,34+j*.45,.44,.16*(j+1),concrete)

@@ -41,7 +41,7 @@ assert not invalid
 assert not checks,checks
 # 修复版需确保实际保存的屏幕也带有视口设置。
 view_report = {}
-if s.get('广外表面修复') in ('V1.0.1','V1.0.2'):
+if s.get('广外表面修复') in ('V1.0.1','V1.0.2','V1.0.3'):
     views3d = [a.spaces.active for screen in data.screens for a in screen.areas if a.type=='VIEW_3D']
     assert views3d and all(v.clip_start >= 1 and v.clip_end == 4500 for v in views3d)
     assert all(not v.shading.show_cavity and not v.shading.show_object_outline for v in views3d)
@@ -50,7 +50,7 @@ if s.get('广外表面修复') in ('V1.0.1','V1.0.2'):
     view_report = {'校验视区个数':len(views3d), '自由视角裁剪范围（米）':[1,4500],
                    '已处理宿舍及公寓':sum(bool(m.get('gdufs_dorm_relief_v1')) for m in data.meshes),
                    '已处理楼体拼缝':sum(bool(m.get('接缝已修整')) for m in data.meshes)}
-if s.get('广外表面修复') == 'V1.0.2':
+if s.get('广外表面修复') in ('V1.0.2','V1.0.3'):
     pool=s.objects['游泳场 | 双池、分道与出发台']
     m=pool.data
     layout=next(a.spaces.active for a in data.screens['Layout'].areas if a.type=='VIEW_3D')
