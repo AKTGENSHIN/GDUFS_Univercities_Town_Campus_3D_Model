@@ -1,0 +1,910 @@
+{
+  "cats": {
+    "A": "总图与航拍",
+    "B": "入口与广场",
+    "C": "图书馆与会堂",
+    "D": "教学楼与钟楼",
+    "E": "语心湖与实验楼",
+    "F": "办公区与运动区",
+    "G": "生活区与校道",
+    "H": "校方改造对照"
+  },
+  "listing": [
+    {
+      "id": "A01",
+      "key": "overview",
+      "name": "南校区卫星影像",
+      "note": "北向上。以两座田径场、语心湖和斜穿校区的中环东路对位，周边院校与贝岗村只作定位背景。",
+      "by": "Esri World Imagery · Vantor / 2025-03-25",
+      "src": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=113.3881,23.05835,113.3978,23.07445&bboxSR=4326&imageSR=3857&size=1800,3247&format=jpg&f=image",
+      "f": "原图/A 总图与航拍/A01 南校区卫星影像.jpg",
+      "size": [
+        1800,
+        3247
+      ]
+    },
+    {
+      "id": "A02",
+      "key": "plan",
+      "name": "校方分区平面图",
+      "note": "右上有指北针和 0–100 米比例尺。红色箭头及 P1–P6 为校庆停车标记，局部遮住了建筑。",
+      "by": "广外校庆办 / 底图 2025-01",
+      "src": "https://www.gdufs.edu.cn/info/1106/65842.htm",
+      "url": "https://www.gdufs.edu.cn/virtual_attach_file.vsb?afc=-LmlWPoRNZnNU8oHz7bLlWkLzNsMl7gio7lYUz-bnNVRLz70gihFp2hmCIa0okhRMky4U1hkn7rVMRNaL4LZU4A2LlV2L7lZLmG8oRGPnz6FMzC4M467LmrFL87soRvJqjfjo4OeoD6N6IQ4pjv0qIbtpYyPLzGDg4CioRUYgtA8pULcc&oid=1892682409&tid=1106&nid=65842&e=.jpg",
+      "f": "原图/A 总图与航拍/A02 校方分区平面图.jpg",
+      "size": [
+        1024,
+        1449
+      ]
+    },
+    {
+      "id": "A03",
+      "key": "illustrated",
+      "name": "校庆鸟瞰示意与 25 项图例",
+      "note": "用于核对楼名、组团和广场。透视效果图，不能量距。",
+      "by": "广外校庆办 / 2025-11",
+      "src": "https://www.gdufs.edu.cn/info/1106/65842.htm",
+      "url": "https://www.gdufs.edu.cn/virtual_attach_file.vsb?afc=-UmlWDUmN4nlMkMHmfVUNCbM7LbUzlgsnmNaM4LDL4f2nm70gihFp2hmCIa0MYysoSysMYhVLNr7M77aUz-8nmMRLzvaL4LYozlZUm7ZMmfFnlW7L8LbU8rFLzvZUNlJv2bjo4OeoD6N6IQ4pjv0qIbtpYyPLzGDg4CioRUYgtA8pULcc&oid=1892682409&tid=1106&nid=65842&e=.png",
+      "f": "原图/A 总图与航拍/A03 校庆鸟瞰示意与 25 项图例.jpg",
+      "size": [
+        1024,
+        452
+      ]
+    },
+    {
+      "id": "A04",
+      "key": "bird12",
+      "name": "语心湖与教学区航拍",
+      "note": "从广场上空望向教学区。左侧实验楼，右侧教学组团和图书馆，能看到三座跨湖桥。",
+      "by": "广外继续教育学院 / 2017-12",
+      "src": "https://gwpx.gdufs.edu.cn/info/1116/3875.htm",
+      "url": "https://gwpx.gdufs.edu.cn/virtual_attach_file.vsb?afc=2ozGdDoRCsMzLDo-lU4Mz7aUmnknzNWsMzQkUzNYnlLinNl0gihFp2hmCIa0M1ysLYyPoSh2UmvDnR9YnR9iUznVUmNbUlWfL4G8nNl8U8VFU47Zoz6kozrFLlnVL4lJqjfjo4OeoD6s_txEvYhXptQ0g47PLzC0L49sMSbw62H8c&oid=1172146956&tid=1116&nid=3875&e=.jpg",
+      "f": "原图/A 总图与航拍/A04 语心湖与教学区航拍.jpg",
+      "size": [
+        650,
+        430
+      ]
+    },
+    {
+      "id": "A05",
+      "key": "yx",
+      "name": "迎新网楼栋编号示意图",
+      "note": "可放大查教学楼、实验楼及宿舍编号。部分区域省略，形状与朝向以卫星影像为准。",
+      "by": "广外迎新网 / 年份未标",
+      "src": "https://yx.gdufs.edu.cn/index.htm",
+      "url": "https://yx.gdufs.edu.cn/n.jpg",
+      "f": "原图/A 总图与航拍/A05 迎新网楼栋编号示意图.jpg",
+      "size": [
+        8787,
+        8787
+      ]
+    },
+    {
+      "id": "A06",
+      "key": "g12",
+      "name": "语心湖纵向视野",
+      "note": "两岸楼群、湖中拱桥、沿岸绿化。与早期航拍互相核对。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/5.htm",
+      "url": "https://www.gdufs.edu.cn/images/banner/20250323-weixintupian_20250403155709.jpg",
+      "f": "原图/A 总图与航拍/A06 语心湖纵向视野.jpg",
+      "size": [
+        5280,
+        2970
+      ]
+    },
+    {
+      "id": "B01",
+      "key": "renew18",
+      "name": "正门校名墙",
+      "note": "八块红色石材的分缝、中英文字、墙脚与门后建筑关系。",
+      "by": "广外校园焕新报道 / 2025-09",
+      "src": "https://www.gdufs.edu.cn/info/1106/65329.htm",
+      "url": "https://www.gdufs.edu.cn/virtual_attach_file.vsb?afc=1LlLmYMm9ZMNMfUNmlYol7bnRlaMRVTVLzUZMlL8nR67oRU0gihFp2hmCIa0nSy4oSysLSyaUNCYoRUbo7LZMmTVU8-DnNr2UzNsL4n2UmrFU4T2ozn2nzVFLmNYnmlJqjfTQ4Oeo4xjQdrtvDbsgDTJQty0Lz7aM1yDMzLYoSbw62t8c&oid=1892682409&tid=1106&nid=65329&e=.jpeg",
+      "f": "原图/B 入口与广场/B01 正门校名墙.jpg",
+      "size": [
+        1267,
+        845
+      ]
+    },
+    {
+      "id": "B02",
+      "key": "renew35",
+      "name": "翻新后的校园门岗",
+      "note": "红色墙面、白色挑檐、斑马线与分流栏杆。",
+      "by": "广外校园焕新报道 / 2025-09",
+      "src": "https://www.gdufs.edu.cn/info/1106/65329.htm",
+      "url": "https://www.gdufs.edu.cn/virtual_attach_file.vsb?afc=1o7Wm7nmCZL8MknNm-ZozvaLz7boRQTkoRNDUmlDozT7M4G0gihFp2hmCIa0nkybL1h7nSyPnmMRoRvZM4f2UNnRL4f7LmM2UmCaM774UNQFMzrVnllYU4rFLmUZUNUJqjfTQ4Oeo4xjQdrtvDbsgDTJQty0Lz7aM1yDMzLYoSbw62t8c&oid=1892682409&tid=1106&nid=65329&e=.jpeg",
+      "f": "原图/B 入口与广场/B02 翻新后的校园门岗.jpg",
+      "size": [
+        1269,
+        951
+      ]
+    },
+    {
+      "id": "B03",
+      "key": "renew36",
+      "name": "正门至图书馆步道",
+      "note": "树池坐凳、红色铺装、草带和道路边缘。以改造后照片为准。",
+      "by": "广外校园焕新报道 / 2025-09",
+      "src": "https://www.gdufs.edu.cn/info/1106/65329.htm",
+      "url": "https://www.gdufs.edu.cn/virtual_attach_file.vsb?afc=1o7CmPMR-sL7QRnNmCiL4CbLR6RnNnTfozN8UzvDM7W7UN-0gihFp2hmCIa0LYhRMSysMYyDU474nlUYn7nkM8UiMmQ2L7LiMRlYnRnkM4MFUmlsnzGDLznFMRr7MNCJqjfTQ4Oeo4xjQdrtvDbsgDTJQty0Lz7aM1yDMzLYoSbw62t8c&oid=1892682409&tid=1106&nid=65329&e=.jpeg",
+      "f": "原图/B 入口与广场/B03 正门至图书馆步道.jpg",
+      "size": [
+        1268,
+        924
+      ]
+    },
+    {
+      "id": "B04",
+      "key": "new6",
+      "name": "东南门校名石",
+      "note": "石体外轮廓、刻字、基座、花带与背后建筑，勿与正门字墙混用。",
+      "by": "广外新闻网 / 2026-02",
+      "src": "https://news.gdufs.edu.cn/info/1002/920883.htm",
+      "url": "https://news.gdufs.edu.cn/virtual_attach_file.vsb?afc=koR-R8MNWRnm-8o7zfRU49aMRV7UmvVaL7LsnR-YL7liUlC0gihFp2hmCIa0U1yZLkhkLkyZMmMRLRCPUmQkMzLsLlrkMzTfnRrVnllsMzfFM4GDo7-PUz6FUlM2nmGJqjfjo4OeosAs6YhXptQ0g47aLR-0oz-aoR94gtA8pU2cc&oid=1563869757&tid=1002&nid=920883&e=.jpg",
+      "f": "原图/B 入口与广场/B04 东南门校名石.jpg",
+      "size": [
+        2048,
+        1366
+      ]
+    },
+    {
+      "id": "B05",
+      "key": "stone7",
+      "name": "大学城校区灵璧石",
+      "note": "2026 年新增景观。用两侧建筑核对视线，准确落点待核。",
+      "by": "广外新闻网 / 2026-02",
+      "src": "https://news.gdufs.edu.cn/info/1002/920723.htm",
+      "url": "https://news.gdufs.edu.cn/virtual_attach_file.vsb?afc=fnm-k8UmG4nmG8LRzLaMmC4nmNso7C7bMR9ZMRTVMNCinRU0gihFp2hmCIa0MSh7nkh2nSy8L8lDUmLbMlLaLm9PUm62n7V2L49bUzGboRVFMz7PMRN8LlMFLNV2U8UJqjfjo4OeosAs6YhXptQ0g47aLR-0oz-aM4-4gtA8pUVcc&oid=1563869757&tid=1002&nid=920723&e=.jpg",
+      "f": "原图/B 入口与广场/B05 大学城校区灵璧石.jpg",
+      "size": [
+        1280,
+        740
+      ]
+    },
+    {
+      "id": "B06",
+      "key": "g4",
+      "name": "正门字墙近景",
+      "note": "用作石材色差、字间距和石面反光参考。周边铺装以竣工照片为准。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq.htm",
+      "url": "https://www.gdufs.edu.cn/images/22/door2.jpg",
+      "f": "原图/B 入口与广场/B06 正门字墙近景.jpg",
+      "size": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "id": "C01",
+      "key": "lib3",
+      "name": "图书馆正立面",
+      "note": "金色双语馆名、右上方校训、竖向格栅、台阶和广场铺装。",
+      "by": "广外图书馆 / 2022-06",
+      "src": "https://lib.gdufs.edu.cn/info/1133/6625.htm",
+      "url": "https://lib.gdufs.edu.cn/virtual_attach_file.vsb?afc=dolV-Vnmv8ollaoWRl8Ull4M7-bLN-HZUzrRMRU4LzCZMmL0gihFp2hmCIa0MYyDMYh2MYyZL4LPL4rRUllDoRW7UmUDUNLsL8UDnRVRoRrFoRWkUNW7nzMFL49DMzfVgtXaQ4Oeo4x8vDv0qIbtpYyPLzL4g4CDLmlJqdgnx&oid=1569855193&tid=1133&nid=6625&e=.jpg",
+      "f": "原图/C 图书馆与会堂/C01 图书馆正立面.jpg",
+      "size": [
+        4418,
+        3055
+      ]
+    },
+    {
+      "id": "C02",
+      "key": "lib4",
+      "name": "图书馆斜侧面",
+      "note": "大挑檐厚度、门框凹进、窗格和裙墙。与正面照片配对。",
+      "by": "广外图书馆 / 2022-06",
+      "src": "https://lib.gdufs.edu.cn/info/1133/6625.htm",
+      "url": "https://lib.gdufs.edu.cn/virtual_attach_file.vsb?afc=dozN-bnmQkL7-bnWmM2Ml7ZoRGanzWH2n7CsL8UDUz-8UzU0gihFp2hmCIa0oShVMSyiokyZMmfRLNCZoRvanR7aLm7iUmlZo7L4LzGZU8VFo7MfL4ffL8VFMm6VnRG4gtXaQ4Oeo4x8vDv0qIbtpYyPLzL4g4CDLmlJqdgnx&oid=1569855193&tid=1133&nid=6625&e=.jpg",
+      "f": "原图/C 图书馆与会堂/C02 图书馆斜侧面.jpg",
+      "size": [
+        4608,
+        3200
+      ]
+    },
+    {
+      "id": "C03",
+      "key": "g18",
+      "name": "图书馆外墙与竖向遮阳",
+      "note": "观察红色板材分格、顶部压边和玻璃反射。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/4.htm",
+      "url": "https://www.gdufs.edu.cn/images/banner/library.jpg",
+      "f": "原图/C 图书馆与会堂/C03 图书馆外墙与竖向遮阳.jpg",
+      "size": [
+        1920,
+        980
+      ]
+    },
+    {
+      "id": "C04",
+      "key": "g3",
+      "name": "广场黄昏光照",
+      "note": "观察灯具和亮窗分布。夕阳色偏不作白天墙面本色。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq.htm",
+      "url": "https://www.gdufs.edu.cn/images/lbnight.jpg",
+      "f": "原图/C 图书馆与会堂/C04 广场黄昏光照.jpg",
+      "size": [
+        4096,
+        2304
+      ]
+    },
+    {
+      "id": "C05",
+      "key": "t47",
+      "name": "大会堂正面",
+      "note": "核对柱列、前台阶和两侧翼楼。校庆图例标为凤鸣会堂。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p2.itc.cn/q_70/images03/20200811/a7940d827fee45f4b79982bc5a33c3c7.jpeg",
+      "f": "原图/C 图书馆与会堂/C05 大会堂正面.jpg",
+      "size": [
+        640,
+        425
+      ]
+    },
+    {
+      "id": "C06",
+      "key": "g38",
+      "name": "图书馆窗边走道",
+      "note": "用内侧照片辨认玻璃、窗框和栏杆。仅作材料参考。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/1.htm",
+      "url": "https://www.gdufs.edu.cn/images/24/04/20250302-DSC02437.jpg",
+      "f": "原图/C 图书馆与会堂/C06 图书馆窗边走道.jpg",
+      "size": [
+        4224,
+        3168
+      ]
+    },
+    {
+      "id": "D01",
+      "key": "g30",
+      "name": "钟楼与教学内庭",
+      "note": "钟面、玻璃楼梯间、砖红体块和连廊。结合正视与侧视辨认进深。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/2.htm",
+      "url": "https://www.gdufs.edu.cn/images/22/05/31/1b6pwv3erk/5.jpg",
+      "f": "原图/D 教学楼与钟楼/D01 钟楼与教学内庭.jpg",
+      "size": [
+        1024,
+        682
+      ]
+    },
+    {
+      "id": "D02",
+      "key": "t36",
+      "name": "博学楼 A 座方向",
+      "note": "正面入口、顶部连梁、钟楼露出比例和棕榈配置。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p7.itc.cn/q_70/images03/20200811/fcf7e16a0cde41bc9be9cabce5add2da.jpeg",
+      "f": "原图/D 教学楼与钟楼/D02 博学楼 A 座方向.jpg",
+      "size": [
+        970,
+        610
+      ]
+    },
+    {
+      "id": "D03",
+      "key": "t42",
+      "name": "钟楼侧面",
+      "note": "塔身厚度、侧面采光、楼梯与相邻教学楼的关系。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p3.itc.cn/q_70/images03/20200811/ddba1128c07a43b3b6481697e39b562d.jpeg",
+      "f": "原图/D 教学楼与钟楼/D03 钟楼侧面.jpg",
+      "size": [
+        640,
+        426
+      ]
+    },
+    {
+      "id": "D04",
+      "key": "g27",
+      "name": "教学楼连廊近景",
+      "note": "白色外廊、橙红端墙、栏杆间距与架空层细节。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/3.htm",
+      "url": "https://www.gdufs.edu.cn/images/banner/DSC02923-6.jpg",
+      "f": "原图/D 教学楼与钟楼/D04 教学楼连廊近景.jpg",
+      "size": [
+        7952,
+        5304
+      ]
+    },
+    {
+      "id": "D05",
+      "key": "g35",
+      "name": "教学楼屋顶构架",
+      "note": "屋顶格构、校徽、浅色侧墙和窗楣。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/2.htm",
+      "url": "https://www.gdufs.edu.cn/images/22/05/31/1b6pwv3erk/9.jpg",
+      "f": "原图/D 教学楼与钟楼/D05 教学楼屋顶构架.jpg",
+      "size": [
+        1024,
+        682
+      ]
+    },
+    {
+      "id": "D06",
+      "key": "t32",
+      "name": "教学区沿街面",
+      "note": "棕榈、路缘、两层基座与上层窗带。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p9.itc.cn/q_70/images03/20200811/b7861df89fb34837b053948557c7526c.jpeg",
+      "f": "原图/D 教学楼与钟楼/D06 教学区沿街面.jpg",
+      "size": [
+        860,
+        575
+      ]
+    },
+    {
+      "id": "D07",
+      "key": "t34",
+      "name": "下沉广场与隧道",
+      "note": "台阶和坡道的相对关系。入口标高、坡度和隧道长度待核。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p9.itc.cn/q_70/images03/20200811/7e86b6563a2b495ba180159a0ff98f03.jpeg",
+      "f": "原图/D 教学楼与钟楼/D07 下沉广场与隧道.jpg",
+      "size": [
+        858,
+        575
+      ]
+    },
+    {
+      "id": "D08",
+      "key": "t35",
+      "name": "广场台阶与挡墙",
+      "note": "步道分岔、石墙分缝和台阶尺度。近景辅助。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p8.itc.cn/q_70/images03/20200811/54ef647ad9b44fa6900e635b9a1c6dac.jpeg",
+      "f": "原图/D 教学楼与钟楼/D08 广场台阶与挡墙.jpg",
+      "size": [
+        859,
+        574
+      ]
+    },
+    {
+      "id": "D09",
+      "key": "t37",
+      "name": "教学楼一层入口",
+      "note": "门斗、玻璃分格和学生服务大厅标识，属旧照。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p1.itc.cn/q_70/images03/20200811/573407c3823348758901f790e6afa64d.jpeg",
+      "f": "原图/D 教学楼与钟楼/D09 教学楼一层入口.jpg",
+      "size": [
+        766,
+        574
+      ]
+    },
+    {
+      "id": "E01",
+      "key": "g5",
+      "name": "语心湖拱桥全景",
+      "note": "桥孔、栏板、桥面弧度和驳岸。桥孔数按各座桥分别辨认。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq.htm",
+      "url": "https://www.gdufs.edu.cn/images/bg2.jpg",
+      "f": "原图/E 语心湖与实验楼/E01 语心湖拱桥全景.jpg",
+      "size": [
+        5828,
+        2746
+      ]
+    },
+    {
+      "id": "E02",
+      "key": "g39",
+      "name": "桥腹和石栏杆",
+      "note": "拱券砌缝、栏柱节距和水位。水中倒影不计入结构。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/1.htm",
+      "url": "https://www.gdufs.edu.cn/images/22/05/31/1b6pwv3erk/4.jpg",
+      "f": "原图/E 语心湖与实验楼/E02 桥腹和石栏杆.jpg",
+      "size": [
+        878,
+        587
+      ]
+    },
+    {
+      "id": "E03",
+      "key": "g16",
+      "name": "桥面花架近景",
+      "note": "石栏、三角梅与桥面铺装的交接。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/4.htm",
+      "url": "https://www.gdufs.edu.cn/images/banner/yuxinqiao.jpg",
+      "f": "原图/E 语心湖与实验楼/E03 桥面花架近景.jpg",
+      "size": [
+        1920,
+        980
+      ]
+    },
+    {
+      "id": "E04",
+      "key": "g37",
+      "name": "实验楼组团",
+      "note": "暖色端墙、窗带重复、横向连廊与树冠高度关系。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/1.htm",
+      "url": "https://www.gdufs.edu.cn/images/22/05/31/1b6pwv3erk/11.jpg",
+      "f": "原图/E 语心湖与实验楼/E04 实验楼组团.jpg",
+      "size": [
+        1280,
+        853
+      ]
+    },
+    {
+      "id": "E05",
+      "key": "g33",
+      "name": "湖岸教学楼与桥头",
+      "note": "白色外框、橙色墙面、屋顶构架和草坡。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/2.htm",
+      "url": "https://www.gdufs.edu.cn/images/22/05/31/1b6pwv3erk/8.jpg",
+      "f": "原图/E 语心湖与实验楼/E05 湖岸教学楼与桥头.jpg",
+      "size": [
+        1024,
+        682
+      ]
+    },
+    {
+      "id": "E06",
+      "key": "t49",
+      "name": "临湖连廊与滨水小径",
+      "note": "识别岸线弯折、草带和桥头步道。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p6.itc.cn/q_70/images03/20200811/ba00a2fca5814a0eb82f526e20bbe241.jpeg",
+      "f": "原图/E 语心湖与实验楼/E06 临湖连廊与滨水小径.jpg",
+      "size": [
+        640,
+        348
+      ]
+    },
+    {
+      "id": "E07",
+      "key": "t50",
+      "name": "湖畔标识与栏杆",
+      "note": "临水步道、景观字与树池的历史状态。装置是否保留待核。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p2.itc.cn/q_70/images03/20200811/4dc42ed36c6c4886a4ed1fc0e3530038.jpeg",
+      "f": "原图/E 语心湖与实验楼/E07 湖畔标识与栏杆.jpg",
+      "size": [
+        1080,
+        720
+      ]
+    },
+    {
+      "id": "E08",
+      "key": "g6",
+      "name": "林下雕塑与树冠",
+      "note": "铜像表面、枝叶疏密和林下环境。位置待核。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq.htm",
+      "url": "https://www.gdufs.edu.cn/images/22/tree.jpg",
+      "f": "原图/E 语心湖与实验楼/E08 林下雕塑与树冠.jpg",
+      "size": [
+        5568,
+        2842
+      ]
+    },
+    {
+      "id": "F01",
+      "key": "g19",
+      "name": "办公区广场俯瞰",
+      "note": "核对前场几何、道路与草地。以楼体入口照交叉辨认。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/4.htm",
+      "url": "https://www.gdufs.edu.cn/images/22/05/31/1b6pwv3erk/7.jpg",
+      "f": "原图/F 办公区与运动区/F01 办公区广场俯瞰.jpg",
+      "size": [
+        1024,
+        680
+      ]
+    },
+    {
+      "id": "F02",
+      "key": "t56",
+      "name": "校办公楼入口",
+      "note": "台阶、门廊、屋檐层次及两侧植栽。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p9.itc.cn/q_70/images03/20200811/6f5800b8d2314b0d91ec92b48f9ee0dd.jpeg",
+      "f": "原图/F 办公区与运动区/F02 校办公楼入口.jpg",
+      "size": [
+        640,
+        426
+      ]
+    },
+    {
+      "id": "F03",
+      "key": "t57",
+      "name": "院系办公楼入口",
+      "note": "入口廊柱、深色屋顶及暖色墙面。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p4.itc.cn/q_70/images03/20200811/ce4bd1de81b74dabbbc15008e4c5858e.jpeg",
+      "f": "原图/F 办公区与运动区/F03 院系办公楼入口.jpg",
+      "size": [
+        640,
+        435
+      ]
+    },
+    {
+      "id": "F04",
+      "key": "t52",
+      "name": "湖对岸办公建筑",
+      "note": "从水面看台阶、绿坡和屋脊，楼号待核。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p0.itc.cn/q_70/images03/20200811/9708986c1af441f58b1ec2ec4b4df55c.jpeg",
+      "f": "原图/F 办公区与运动区/F04 湖对岸办公建筑.jpg",
+      "size": [
+        640,
+        480
+      ]
+    },
+    {
+      "id": "F05",
+      "key": "t58",
+      "name": "体育馆水岸全貌",
+      "note": "屋盖曲线、斜拉构件、低层入口与河道关系。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p4.itc.cn/q_70/images03/20200811/51854410b87b4001aaa2b74f99dcd43c.jpeg",
+      "f": "原图/F 办公区与运动区/F05 体育馆水岸全貌.jpg",
+      "size": [
+        640,
+        425
+      ]
+    },
+    {
+      "id": "F06",
+      "key": "g24",
+      "name": "体育馆外缘",
+      "note": "外圈斜支撑、柱列节距和架空构件。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/3.htm",
+      "url": "https://www.gdufs.edu.cn/images/22/05/31/1b6pwv3erk/3.jpg",
+      "f": "原图/F 办公区与运动区/F06 体育馆外缘.jpg",
+      "size": [
+        1280,
+        853
+      ]
+    },
+    {
+      "id": "F07",
+      "key": "g11",
+      "name": "弧形屋盖与场馆外立面",
+      "note": "钢桁架、白色墙面、室外阶梯与遮阳。屋盖高度待核。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/5.htm",
+      "url": "https://www.gdufs.edu.cn/images/banner/weixintupian_20241118184935.jpg",
+      "f": "原图/F 办公区与运动区/F07 弧形屋盖与场馆外立面.jpg",
+      "size": [
+        4096,
+        2730
+      ]
+    },
+    {
+      "id": "F08",
+      "key": "g22",
+      "name": "运动场馆桁架细节",
+      "note": "金属构件、弧形边梁和红字安装方式。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/3.htm",
+      "url": "https://www.gdufs.edu.cn/images/banner/DSC02222.jpg",
+      "f": "原图/F 办公区与运动区/F08 运动场馆桁架细节.jpg",
+      "size": [
+        4224,
+        3168
+      ]
+    },
+    {
+      "id": "F09",
+      "key": "g34",
+      "name": "球场角旗与草面",
+      "note": "草坪纹理、边线、外围跑道。颜色结合自然光对照。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq/2.htm",
+      "url": "https://www.gdufs.edu.cn/images/24/04/20250302-DSC02517.jpg",
+      "f": "原图/F 办公区与运动区/F09 球场角旗与草面.jpg",
+      "size": [
+        4224,
+        3168
+      ]
+    },
+    {
+      "id": "F10",
+      "key": "t59",
+      "name": "人造草场全景",
+      "note": "场外看教学楼天际线，低分辨率旧照只用于方位核对。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p0.itc.cn/q_70/images03/20200811/66ecb23599174ddcb3d3c24bfdce1eee.jpeg",
+      "f": "原图/F 办公区与运动区/F10 人造草场全景.jpg",
+      "size": [
+        361,
+        240
+      ]
+    },
+    {
+      "id": "G01",
+      "key": "bird13",
+      "name": "宿舍区街景",
+      "note": "两侧楼体、阳台、首层绿化与校道的关系。",
+      "by": "广外继续教育学院 / 2017-12",
+      "src": "https://gwpx.gdufs.edu.cn/info/1116/3875.htm",
+      "url": "https://gwpx.gdufs.edu.cn/virtual_attach_file.vsb?afc=2UlVdfnN78M8-8o-RT7Ul-4U4UZLz7W8olr2UNQkU4MkMRC0gihFp2hmCIa0MkhRokyPn1yaLzQ7Ul-4MRGZnl78U8r7MzWRLNVVLNQkLRnFL8UZLNn2U8rFLmfVnzUJqjfjo4OeoD6s_txEvYhXptQ0g47PLzC0L49sMSbw62H8c&oid=1172146956&tid=1116&nid=3875&e=.jpg",
+      "f": "原图/G 生活区与校道/G01 宿舍区街景.jpg",
+      "size": [
+        650,
+        430
+      ]
+    },
+    {
+      "id": "G02",
+      "key": "t16",
+      "name": "宿舍楼端面",
+      "note": "阳台重复单元、楼层、檐口和树冠遮挡。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p3.itc.cn/q_70/images03/20200811/6f989078ab22454680f2f2606776597f.jpeg",
+      "f": "原图/G 生活区与校道/G02 宿舍楼端面.jpg",
+      "size": [
+        862,
+        574
+      ]
+    },
+    {
+      "id": "G03",
+      "key": "t17",
+      "name": "生活区主路",
+      "note": "沿街商业层、路灯和首层退让。店铺招牌可能已更新。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p5.itc.cn/q_70/images03/20200811/bd0a0f80e574447aa17240ec16399b37.jpeg",
+      "f": "原图/G 生活区与校道/G03 生活区主路.jpg",
+      "size": [
+        860,
+        575
+      ]
+    },
+    {
+      "id": "G04",
+      "key": "g2",
+      "name": "学生活动中心",
+      "note": "红色竖向构件、灰白连桥、下方架空与吊顶。",
+      "by": "广外大学城校区影集 / 年份未标",
+      "src": "https://www.gdufs.edu.cn/zjgw/xyfg1/dxcxq.htm",
+      "url": "https://www.gdufs.edu.cn/images/sky.jpg",
+      "f": "原图/G 生活区与校道/G04 学生活动中心.jpg",
+      "size": [
+        6000,
+        4000
+      ]
+    },
+    {
+      "id": "G05",
+      "key": "t15",
+      "name": "学生活动中心侧面",
+      "note": "核对悬挑体、楼梯和开窗。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p7.itc.cn/q_70/images03/20200811/3ebdff82193c4649b9a13ef8d9437874.jpeg",
+      "f": "原图/G 生活区与校道/G05 学生活动中心侧面.jpg",
+      "size": [
+        640,
+        444
+      ]
+    },
+    {
+      "id": "G06",
+      "key": "t19",
+      "name": "博雅园入口",
+      "note": "外置楼梯、侧墙和一层入口，历史形态参考。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p4.itc.cn/q_70/images03/20200811/85728c3e11f64e67b447020a628f7d5e.jpeg",
+      "f": "原图/G 生活区与校道/G06 博雅园入口.jpg",
+      "size": [
+        859,
+        574
+      ]
+    },
+    {
+      "id": "G07",
+      "key": "t25",
+      "name": "文采园沿街面",
+      "note": "树阵、外墙和路缘，树木遮挡区域需补图。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p9.itc.cn/q_70/images03/20200811/262feb500c964bc4ab8872191a7953e5.jpeg",
+      "f": "原图/G 生活区与校道/G07 文采园沿街面.jpg",
+      "size": [
+        800,
+        533
+      ]
+    },
+    {
+      "id": "G08",
+      "key": "t28",
+      "name": "门诊部外观",
+      "note": "正立面柱列、窗格和红色端墙。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p2.itc.cn/q_70/images03/20200811/56d60ff2fb6e4748b49ecb356a601970.jpeg",
+      "f": "原图/G 生活区与校道/G08 门诊部外观.jpg",
+      "size": [
+        854,
+        574
+      ]
+    },
+    {
+      "id": "G09",
+      "key": "t31",
+      "name": "生活区通往教学区",
+      "note": "过街通道、路缘和绿化隔离带。",
+      "by": "广外学生服务大厅 / 2020-08",
+      "src": "https://www.sohu.com/a/412630400_688938",
+      "url": "https://p7.itc.cn/q_70/images03/20200811/53714efb08fa48fe895b13cfec53df35.jpeg",
+      "f": "原图/G 生活区与校道/G09 生活区通往教学区.jpg",
+      "size": [
+        852,
+        574
+      ]
+    },
+    {
+      "id": "G10",
+      "key": "new7",
+      "name": "快递服务中心",
+      "note": "2026 年校方报道中的门头、台阶与导视。",
+      "by": "广外新闻网 / 2026-02",
+      "src": "https://news.gdufs.edu.cn/info/1002/920883.htm",
+      "url": "https://news.gdufs.edu.cn/virtual_attach_file.vsb?afc=kUzlRZnlCbnm-DU7NrkMRlYnRUbLmWVkLz6Rnlr7UmnfU4N0gihFp2hmCIa0Lkh7MkhfMYyaU478LzlsLNUsMRvPLzT7nNlPLNl8U8CPnmfFoRM7L8-iM8VFMzNsnm9Jqjfjo4OeosAs6YhXptQ0g47aLR-0oz-aoR94gtA8pU2cc&oid=1563869757&tid=1002&nid=920883&e=.jpg",
+      "f": "原图/G 生活区与校道/G10 快递服务中心.jpg",
+      "size": [
+        1702,
+        1276
+      ]
+    },
+    {
+      "id": "G11",
+      "key": "renew41",
+      "name": "学术交流中心周边充电位",
+      "note": "充电设施、铺地与树池，属配套设施参考。",
+      "by": "广外校园焕新报道 / 2025-09",
+      "src": "https://www.gdufs.edu.cn/info/1106/65329.htm",
+      "url": "https://www.gdufs.edu.cn/virtual_attach_file.vsb?afc=1LNMmVMmGso7UDUNmC4L4VkLR-sMmnTfLmnkMN-sL4GsMzN0gihFp2hmCIa0LSy8L1y8nShVM7C8UNWVnm-iolCDLzMkoRAVM7UaLRQfMlnFM4VknNrVL7rFMRM2M4UJqjfTQ4Oeo4xjQdrtvDbsgDTJQty0Lz7aM1yDMzLYoSbw62t8c&oid=1892682409&tid=1106&nid=65329&e=.jpeg",
+      "f": "原图/G 生活区与校道/G11 学术交流中心周边充电位.jpg",
+      "size": [
+        1268,
+        950
+      ]
+    },
+    {
+      "id": "H01",
+      "key": "build42",
+      "name": "入口门岗 · 改造前",
+      "note": "仅作旧貌比对，勿照搬旧门岗。",
+      "by": "广外基础建设部 / 2025 年工程",
+      "src": "https://jbjszx.gdufs.edu.cn/info/1012/1282.htm",
+      "url": "https://jbjszx.gdufs.edu.cn/virtual_attach_file.vsb?afc=5LRLCDoRnVMzn7UQznVLRQ2LRAVMmNqaL4fkLmWRUNWRLl-0gihFp2hmCIa0USyPLYyaUSyaoRlioRUiL4Q2L7MVoRWfM4LaUmnVU8U8Lm6Fn7WVLmUbL8VFoRGDLl-Jqjfjo4OeoDX1qjME_khXptQ0g47aLz-0Lz-ZL1bw62p8c&oid=1513277138&tid=1012&nid=1282&e=.jpg",
+      "f": "原图/H 校方改造对照/H01 入口门岗 · 改造前.jpg",
+      "size": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "id": "H02",
+      "key": "build43",
+      "name": "入口门岗 · 改造后",
+      "note": "对应公告第十八项。门岗造型和各入口配置以此组为先。",
+      "by": "广外基础建设部 / 2025 年工程",
+      "src": "https://jbjszx.gdufs.edu.cn/info/1012/1282.htm",
+      "url": "https://jbjszx.gdufs.edu.cn/virtual_attach_file.vsb?afc=5oRUCPL8l8LNl8MQ49anRGiMmvPL8MqRLNlDnz7YMRUbo770gihFp2hmCIa0oShkMSyZLSy4nmCYMlnVo7LDLzviLzlPoRWkM4UinNUiLRnFUlUbMRQRnmMFMmQVMNUJv2bjo4OeoDX1qjME_khXptQ0g47aLz-0Lz-ZL1bw62p8c&oid=1513277138&tid=1012&nid=1282&e=.png",
+      "f": "原图/H 校方改造对照/H02 入口门岗 · 改造后.jpg",
+      "size": [
+        896,
+        667
+      ]
+    },
+    {
+      "id": "H03",
+      "key": "build46",
+      "name": "正门南广场 · 改造前",
+      "note": "原地面和广场边界。旧铺装勿沿用。",
+      "by": "广外基础建设部 / 2025 年工程",
+      "src": "https://jbjszx.gdufs.edu.cn/info/1012/1282.htm",
+      "url": "https://jbjszx.gdufs.edu.cn/virtual_attach_file.vsb?afc=5MzQC2M8liMNQfnQlM2LmV2UlrVU87q8M47iM4GDMlnkL8-0gihFp2hmCIa0nSy4MYhVLSh2MNnkLl-sL8-aUzUbnRUaUNMfMmUZol-inlrFUmvYMzQ7MlVFLNLYolCJqjfjo4OeoDX1qjME_khXptQ0g47aLz-0Lz-ZL1bw62p8c&oid=1513277138&tid=1012&nid=1282&e=.jpg",
+      "f": "原图/H 校方改造对照/H03 正门南广场 · 改造前.jpg",
+      "size": [
+        1200,
+        400
+      ]
+    },
+    {
+      "id": "H04",
+      "key": "build47",
+      "name": "正门南广场 · 改造后",
+      "note": "对应公告第二十项。核对新沥青路、标线及两侧绿化。",
+      "by": "广外基础建设部 / 2025 年工程",
+      "src": "https://jbjszx.gdufs.edu.cn/info/1012/1282.htm",
+      "url": "https://jbjszx.gdufs.edu.cn/virtual_attach_file.vsb?afc=5UNlCDUz-bL7UZnQmU4Lln7M4vbMlUq4oRlbUNVfoR94Mzv0gihFp2hmCIa0nky8okh2n1ysU87YLz-PMNlsnNnkLNQRMRnVozlDLNQfUzfFUmrRM8lZMlMFLNUaUmvJqjfjo4OeoDX1qjME_khXptQ0g47aLz-0Lz-ZL1bw62p8c&oid=1513277138&tid=1012&nid=1282&e=.jpg",
+      "f": "原图/H 校方改造对照/H04 正门南广场 · 改造后.jpg",
+      "size": [
+        1200,
+        400
+      ]
+    },
+    {
+      "id": "H05",
+      "key": "build48",
+      "name": "东南门校名石 · 改造前",
+      "note": "校名石迁移前的基座及环境。",
+      "by": "广外基础建设部 / 2025 年工程",
+      "src": "https://jbjszx.gdufs.edu.cn/info/1012/1282.htm",
+      "url": "https://jbjszx.gdufs.edu.cn/virtual_attach_file.vsb?afc=5L7CCsLmn2oRl8UQzrRLmf2M7C8n7UqiM4-PMNUaU8-DLmL0gihFp2hmCIa0nkyPnky4M1h7nzMRM7nRnNCDMN-4UmUZn7-aUN-bUmv8nmMFLl-DMmLbLRVFM7-bLm9Jqjfjo4OeoDX1qjME_khXptQ0g47aLz-0Lz-ZL1bw62p8c&oid=1513277138&tid=1012&nid=1282&e=.jpg",
+      "f": "原图/H 校方改造对照/H05 东南门校名石 · 改造前.jpg",
+      "size": [
+        1200,
+        400
+      ]
+    },
+    {
+      "id": "H06",
+      "key": "build49",
+      "name": "东南门校名石 · 改造后",
+      "note": "对应公告第二十一项。现有底座、地灯、花带和步道。",
+      "by": "广外基础建设部 / 2025 年工程",
+      "src": "https://jbjszx.gdufs.edu.cn/info/1012/1282.htm",
+      "url": "https://jbjszx.gdufs.edu.cn/virtual_attach_file.vsb?afc=5MzLCZL7U4nm7YoQ7UYMRGDLz7YUz9qPMzTRUNQfM4Q7Mz70gihFp2hmCIa0MSy8UYysnky8LRWkLzTRMzn2oRVfL4UZM4NZnmNZU8l8L4nFMR7sU4TkMmWFoRv8nRCJv2bjo4OeoDX1qjME_khXptQ0g47aLz-0Lz-ZL1bw62p8c&oid=1513277138&tid=1012&nid=1282&e=.png",
+      "f": "原图/H 校方改造对照/H06 东南门校名石 · 改造后.jpg",
+      "size": [
+        1192,
+        596
+      ]
+    },
+    {
+      "id": "H07",
+      "key": "build50",
+      "name": "图书馆步道 · 改造前",
+      "note": "旧路面与原有草地，早期卫星图可能仍显示旧貌。",
+      "by": "广外基础建设部 / 2025 年工程",
+      "src": "https://jbjszx.gdufs.edu.cn/info/1012/1282.htm",
+      "url": "https://jbjszx.gdufs.edu.cn/virtual_attach_file.vsb?afc=5LzCCboRrfLzGZMQ498Lzr2LRGDLRNq4U8CbMmA7U4NDMzv0gihFp2hmCIa0n1y8MSyiMSyiMRlbLRNDLzlaMmGPL8UPUlC4nN7PnRCZLNVFoz-ZMNC8UNMFL8VknNUJqjfjo4OeoDX1qjME_khXptQ0g47aLz-0Lz-ZL1bw62p8c&oid=1513277138&tid=1012&nid=1282&e=.jpg",
+      "f": "原图/H 校方改造对照/H07 图书馆步道 · 改造前.jpg",
+      "size": [
+        1200,
+        400
+      ]
+    },
+    {
+      "id": "H08",
+      "key": "build51",
+      "name": "图书馆步道 · 改造后",
+      "note": "对应公告第二十二项。复核人行道、树池坐凳和照明。",
+      "by": "广外基础建设部 / 2025 年工程",
+      "src": "https://jbjszx.gdufs.edu.cn/info/1012/1282.htm",
+      "url": "https://jbjszx.gdufs.edu.cn/virtual_attach_file.vsb?afc=5LR7CbnNnRMzl4nQz78nN-4oz7Yo7QqRMRT7ozU4MlCZUNC0gihFp2hmCIa0nkh2USybMkyDMzQ2UzvPL8LYM47DUNQkL4UYUmCZUmL4U8rFM7U8U8CsUzfFMRVRUNUJqjfjo4OeoDX1qjME_khXptQ0g47aLz-0Lz-ZL1bw62p8c&oid=1513277138&tid=1012&nid=1282&e=.jpg",
+      "f": "原图/H 校方改造对照/H08 图书馆步道 · 改造后.jpg",
+      "size": [
+        1200,
+        400
+      ]
+    }
+  ]
+}

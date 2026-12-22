@@ -1,0 +1,110 @@
+{
+  "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=113.3881,23.05835,113.3978,23.07445&bboxSR=4326&imageSR=3857&size=1800,3247&format=jpg&f=image",
+  "credit": "Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community",
+  "extent": {
+    "xmin": 12622305.513909128,
+    "ymin": 2639076.6098974477,
+    "xmax": 12623385.393185135,
+    "ymax": 2641024.5921247792,
+    "spatialReference": {
+      "wkid": 102100,
+      "latestWkid": 3857
+    }
+  },
+  "width": 1800,
+  "height": 3247,
+  "points": [
+    {
+      "name": "体育馆",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=113.3911,23.0721&geometryType=esriGeometryPoint&sr=4326&layers=all:10&tolerance=1&mapExtent=113.3881,23.05835,113.3978,23.07445&imageDisplay=1800,3247,96&returnGeometry=false&f=pjson",
+      "metadata": {
+        "OBJECTID": "5270156",
+        "Shape": "Polygon",
+        "SRC_DATE": "20250325",
+        "SRC_RES": "0.5",
+        "SRC_ACC": "8.47",
+        "SAMP_RES": "0.3",
+        "SRC_DESC": "WV02",
+        "MinMapLevel": "12",
+        "MaxMapLevel": "19",
+        "NICE_NAME": "Vivid Advanced",
+        "DrawOrder": "80",
+        "SRC_DATE2": "3/25/2025",
+        "NICE_DESC": "Vantor",
+        "Shape_Length": "82565.875154",
+        "Shape_Area": "268176490",
+        "BlockName": "DYNAMIC_ESRI_Guangzhou_25Q4",
+        "ReleaseName": "Raster Basemaps 2026.R01"
+      }
+    },
+    {
+      "name": "图书馆",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=113.3911,23.068&geometryType=esriGeometryPoint&sr=4326&layers=all:10&tolerance=1&mapExtent=113.3881,23.05835,113.3978,23.07445&imageDisplay=1800,3247,96&returnGeometry=false&f=pjson",
+      "metadata": {
+        "OBJECTID": "5270156",
+        "Shape": "Polygon",
+        "SRC_DATE": "20250325",
+        "SRC_RES": "0.5",
+        "SRC_ACC": "8.47",
+        "SAMP_RES": "0.3",
+        "SRC_DESC": "WV02",
+        "MinMapLevel": "12",
+        "MaxMapLevel": "19",
+        "NICE_NAME": "Vivid Advanced",
+        "DrawOrder": "80",
+        "SRC_DATE2": "3/25/2025",
+        "NICE_DESC": "Vantor",
+        "Shape_Length": "82565.875154",
+        "Shape_Area": "268176490",
+        "BlockName": "DYNAMIC_ESRI_Guangzhou_25Q4",
+        "ReleaseName": "Raster Basemaps 2026.R01"
+      }
+    },
+    {
+      "name": "南苑",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=113.3908,23.0607&geometryType=esriGeometryPoint&sr=4326&layers=all:10&tolerance=1&mapExtent=113.3881,23.05835,113.3978,23.07445&imageDisplay=1800,3247,96&returnGeometry=false&f=pjson",
+      "metadata": {
+        "OBJECTID": "5270156",
+        "Shape": "Polygon",
+        "SRC_DATE": "20250325",
+        "SRC_RES": "0.5",
+        "SRC_ACC": "8.47",
+        "SAMP_RES": "0.3",
+        "SRC_DESC": "WV02",
+        "MinMapLevel": "12",
+        "MaxMapLevel": "19",
+        "NICE_NAME": "Vivid Advanced",
+        "DrawOrder": "80",
+        "SRC_DATE2": "3/25/2025",
+        "NICE_DESC": "Vantor",
+        "Shape_Length": "82565.875154",
+        "Shape_Area": "268176490",
+        "BlockName": "DYNAMIC_ESRI_Guangzhou_25Q4",
+        "ReleaseName": "Raster Basemaps 2026.R01"
+      }
+    },
+    {
+      "name": "行政区",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=113.395,23.0655&geometryType=esriGeometryPoint&sr=4326&layers=all:10&tolerance=1&mapExtent=113.3881,23.05835,113.3978,23.07445&imageDisplay=1800,3247,96&returnGeometry=false&f=pjson",
+      "metadata": {
+        "OBJECTID": "5270156",
+        "Shape": "Polygon",
+        "SRC_DATE": "20250325",
+        "SRC_RES": "0.5",
+        "SRC_ACC": "8.47",
+        "SAMP_RES": "0.3",
+        "SRC_DESC": "WV02",
+        "MinMapLevel": "12",
+        "MaxMapLevel": "19",
+        "NICE_NAME": "Vivid Advanced",
+        "DrawOrder": "80",
+        "SRC_DATE2": "3/25/2025",
+        "NICE_DESC": "Vantor",
+        "Shape_Length": "82565.875154",
+        "Shape_Area": "268176490",
+        "BlockName": "DYNAMIC_ESRI_Guangzhou_25Q4",
+        "ReleaseName": "Raster Basemaps 2026.R01"
+      }
+    }
+  ]
+}

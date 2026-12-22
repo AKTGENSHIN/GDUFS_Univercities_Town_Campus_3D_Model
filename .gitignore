@@ -1,0 +1,26 @@
+# Blender 本地恢复文件和试排
+*.blend[0-9]*
+*.blend@
+*.blend~
+*.blend.tmp
+*.blend.lock
+/成果/试排.blend
+/制作/检查/
+/制作/接口.txt
+
+# 第三方原图与本地选图预览
+/参考资料/原图/
+/参考资料/选图预览.png
+
+# 本地环境和工具缓存
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
