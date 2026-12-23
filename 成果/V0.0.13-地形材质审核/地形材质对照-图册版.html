@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>广外大学城校区 · V0.0.13 地形与材质对照</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:16px;color-scheme:light}
+body{margin:0;background:#f5f4ef;color:#16333a;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}
+header{background:#102d37;color:white;padding:30px 0 28px;border-bottom:5px solid #67ddb0}
+main,header>div{width:min(1130px,92%);margin:auto}
+h1,h2,p{margin:.2em 0 .45em}h1{font-size:clamp(27px,4vw,46px);font-weight:650;line-height:1.3}
+h2{font-size:24px;font-weight:650}header small{color:#90edca;letter-spacing:.12em}header p{color:#deeee8}
+a{color:#07644e;text-underline-offset:4px}
+nav, .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav{margin-top:17px}nav a,button,select{padding:9px 14px;border:1px solid #b9ccc6;border-radius:7px;text-decoration:none;font:inherit;cursor:pointer;background:white;color:inherit}
+nav a{background:transparent;color:#fff;border-color:#548381}nav a:first-child{background:#93f0cc;color:#102d37;border-color:#93f0cc;font-weight:bold}
+section{margin:32px 0}.bar{justify-content:space-between}
+button:hover,select:hover{border-color:#176551;background:#ebfff7}
+select{flex:1;min-width:0;height:48px;text-overflow:ellipsis}
+#viewer{position:relative;aspect-ratio:3/2;overflow:hidden;background:#132d33;isolation:isolate;border-radius:10px;max-width:1050px;margin:auto}
+#viewer .crop{position:absolute;inset:0;overflow:hidden}
+#viewer .crop img{display:block;position:absolute;max-width:none;width:205.714285714%;height:auto;top:var(--offset)}
+#old img{left:-1.904761905%}#after img{left:-103.80952381%}
+.legend{display:flex;justify-content:space-between;color:#07644e;margin-bottom:6px;font-weight:700;font-size:.95em}
+#old{clip-path:inset(0 50% 0 0)}
+#viewer span{position:absolute;top:14px;padding:5px 12px;border-radius:5px;font-size:clamp(12px,2vw,16px);font-weight:bold;color:white}
+.l{left:14px;background:#b64c13}.r{right:14px;background:#007965}
+#divider{position:absolute;top:0;bottom:0;width:3px;left:50%;background:white;box-shadow:0 0 7px #18394188;pointer-events:none}
+#slide{position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
+#viewer:focus-within{outline:3px solid #159477;outline-offset:4px}
+#divider:after{content:"◀　▶";position:absolute;top:50%;color:#123038;background:#fff;font-size:14px;padding:5px 12px;border-radius:30px;white-space:nowrap;transform:translate(-50%,-50%)}
+#desc{color:#3b504d;margin:13px 0 16px;font-size:18px}
+.panel{padding:clamp(12px,2vw,26px);background:white;border:1px solid #dae2dc;border-radius:12px}
+.small{font-size:14px;color:#506762}.below{margin-top:13px}
+#sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.sheet{display:block;color:inherit;background:white;text-decoration:none;border:1px solid #d3dfd9;border-radius:10px;overflow:hidden}
+.sheet:hover{box-shadow:0 3px 16px #15393622}.sheet img{width:100%;display:block;aspect-ratio:2.28;object-fit:cover;object-position:0 5.7%;background:#e2ebe7}
+.sheet div{padding:10px 13px 13px}.sheet b{display:block}.sheet small{color:#117058}
+details{padding:13px 0;border-top:1px solid #cfd9d5}summary{cursor:pointer;font-weight:650}footer{margin:24px 0 40px;color:#506762}
+@media(max-width:600px){header{padding:20px 0}#sheets{grid-template-columns:1fr 1fr;gap:8px}.sheet b{font-size:14px}.sheet div{padding:7px}nav a,button,select{padding:8px;font-size:14px}.panel{padding:10px}.bar{gap:6px}#desc{font-size:15px}.below{font-size:13px}.l{left:5px}.r{right:5px}#viewer span{top:5px;padding:3px 6px}}
+</style></head>
+<body><header><div><small>广外大学城校区　/　室外场景　/　V0.0.13</small>
+<h1>地形衔接与材质对照</h1><p>70 组同机位渲染　·　18 张标注图册　·　独立复查通过</p>
+<nav><a href="#album">按区域看标注图</a><a href="../广外大学城校区-场景-V0.0.13.blend">Blender 模型</a><a href="../广外大学城校区-场景-V0.0.13-修改记录.md">修改记录</a></nav></div></header>
+<main><section class="panel"><div class="bar"><button id="back" aria-label="上一组">上一组</button>
+<select id="pick" aria-label="选择比较部位"><option value="1">01　博学楼 A 座 · 整体</option><option value="2">02　崇实楼 · 窗洞旁陶砖</option><option value="3">03　崇实楼 · 蓝檐下窗墙</option><option value="4">04　校办公楼 · 窗间墙</option><option value="5">05　生活区 · 暖红面砖</option><option value="6">06　生活区 · 暖白面砖</option><option value="7">07　生活区 · 浅灰马赛克</option><option value="8">08　院系办公楼 · 米色饰面</option><option value="9">09　图书馆 · 红石墙转角</option><option value="10">10　图书馆 · 粉红石板</option><option value="11">11　语心湖 · 石拱</option><option value="12">12　湖端广场 · 弧形石阶</option><option value="13">13　图书馆 · 挑板下的窗列</option><option value="14">14　体育馆 · 弧面玻璃</option><option value="15">15　德馨楼 · 大面窗带</option><option value="16">16　院系办公楼 · 灰蓝窗玻璃</option><option value="17">17　南广场 · 沥青与标线</option><option value="18">18　校办公楼前 · 沥青路面</option><option value="19">19　博学楼前 · 透水铺装</option><option value="20">20　体育馆 · 石阶与砖地交接</option><option value="21">21　语心湖畔 · 林缘草坪</option><option value="22">22　图书馆步道 · 林下草带</option><option value="23">23　语心湖 · 三桥倒影</option><option value="24">24　北涌 · 水面近景</option><option value="25">25　凤凰山 · 坡脚与砖地</option><option value="26">26　凤凰山 · 转角侧视</option><option value="27" selected>27　南广场 · 右侧弧角</option><option value="28">28　南广场 · 左侧弧角</option><option value="29">29　语心广场 · 草坡边缘</option><option value="30">30　会堂花池 · 砖面缺口</option><option value="31">31　上广场 · 浅石收边一</option><option value="32">32　上广场 · 浅石收边二</option><option value="33">33　沿湖弯道 · 铺地与草坪</option><option value="34">34　沿湖绿带 · 树荫下的铺地</option><option value="35">35　会堂广场 · 临路砖边</option><option value="36">36　会堂广场 · 圆弧砖边</option><option value="37">37　图书馆 · 外阶侧边</option><option value="38">38　凤鸣会堂 · 红石外墙</option><option value="39">39　德馨楼 · 红石墙基</option><option value="40">40　语心报告厅 · 墙脚</option><option value="41">41　博学楼 A 座 · 石台基</option><option value="42">42　博学楼 B 座 · 石台基</option><option value="43">43　博学楼 C 座 · 柱列下沿</option><option value="44">44　博学楼 D 座 · 方庭墙脚</option><option value="45">45　博学楼 E 座 · 台基转角</option><option value="46">46　博学楼 F 座 · 台基转角</option><option value="47">47　博学楼 G 座 · 外墙下沿</option><option value="48">48　博学楼 F 西 · 钟楼基脚</option><option value="49">49　崇实楼 · 湖东长廊</option><option value="50">50　崇实楼 E 区 · 窗下台基</option><option value="51">51　崇实楼 D 区 · 石台基</option><option value="52">52　崇实楼 C 区 · 窗下台基</option><option value="53">53　崇实楼 B 区 · 石台基</option><option value="54">54　崇实楼 A 区 · 墙脚转角</option><option value="55">55　崇实楼 · 东向联络翼</option><option value="56">56　院系办公楼 · 石座侧边</option><option value="57">57　校办公楼 · 弧翼墙脚</option><option value="58">58　八角楼 · 花岗岩基脚</option><option value="59">59　游泳场 · 附属建筑</option><option value="60">60　凤鸣会堂 · 临水低翼</option><option value="61">61　德馨楼 · 陶粉端墙</option><option value="62">62　德馨楼 · 水湾转角</option><option value="63">63　凤鸣会堂 · 高窗端墙</option><option value="64">64　凤鸣会堂 · 低层陶板墙</option><option value="65">65　博学楼 · 钟楼庭院</option><option value="66">66　体育馆 · 北弧石基</option><option value="67">67　体育馆 · 东南折墙</option><option value="68">68　院系办公楼 · 北端墙脚</option><option value="69">69　院系办公楼 · 南端墙脚</option><option value="70">70　上广场 · 花池旁石板端部</option></select><button id="next">下一组</button></div>
+<p id="desc">将浅石外沿接到沥青表面，消除弧端的黑色折缝。</p>
+<div class="legend"><span style="color:#aa4213">改前　V0.0.12</span><span>改后　V0.0.13</span></div>
+<div id="viewer" style="--offset:-302.142857%">
+<div id="after" class="crop"><img id="img2" src="图册/07-凤凰山坡脚与南广场弯角.jpg" alt="修改后"></div>
+<div id="old" class="crop"><img id="img1" src="图册/07-凤凰山坡脚与南广场弯角.jpg" alt="修改前"></div>
+<div id="divider"></div>
+<input id="slide" aria-label="移动分隔线比较前后效果" type="range" min="0" max="100" value="50"></div>
+<div class="bar below"><span class="small">左右拖动分隔线查看细节</span><a id="page" href="图册/07-凤凰山坡脚与南广场弯角.jpg">本组标注图</a></div>
+</section>
+<section id="album"><h2>中文标注图册</h2><p>点开图册可放大。01–06 为共享材质近景与整体效果，07–09 为坡脚和铺地，10–18 为建筑底座及广场端板。</p>
+<div id="sheets"><a class="sheet" href="图册/01-教学楼与校办公楼-面砖.jpg"><img loading="lazy" alt="第 1 页，左改前右改后" src="图册/01-教学楼与校办公楼-面砖.jpg"><div><small>01　/　第 1–4 组</small><b>教学楼与校办公楼 · 面砖</b></div></a>
+<a class="sheet" href="图册/02-生活区墙砖与院系楼饰面.jpg"><img loading="lazy" alt="第 2 页，左改前右改后" src="图册/02-生活区墙砖与院系楼饰面.jpg"><div><small>02　/　第 5–8 组</small><b>生活区墙砖与院系楼饰面</b></div></a>
+<a class="sheet" href="图册/03-图书馆与湖畔-石材.jpg"><img loading="lazy" alt="第 3 页，左改前右改后" src="图册/03-图书馆与湖畔-石材.jpg"><div><small>03　/　第 9–12 组</small><b>图书馆与湖畔 · 石材</b></div></a>
+<a class="sheet" href="图册/04-窗墙与幕墙-反射.jpg"><img loading="lazy" alt="第 4 页，左改前右改后" src="图册/04-窗墙与幕墙-反射.jpg"><div><small>04　/　第 13–16 组</small><b>窗墙与幕墙 · 反射</b></div></a>
+<a class="sheet" href="图册/05-道路骨料与广场铺装.jpg"><img loading="lazy" alt="第 5 页，左改前右改后" src="图册/05-道路骨料与广场铺装.jpg"><div><small>05　/　第 17–20 组</small><b>道路骨料与广场铺装</b></div></a>
+<a class="sheet" href="图册/06-林下草地与滨水倒影.jpg"><img loading="lazy" alt="第 6 页，左改前右改后" src="图册/06-林下草地与滨水倒影.jpg"><div><small>06　/　第 21–24 组</small><b>林下草地与滨水倒影</b></div></a>
+<a class="sheet" href="图册/07-凤凰山坡脚与南广场弯角.jpg"><img loading="lazy" alt="第 7 页，左改前右改后" src="图册/07-凤凰山坡脚与南广场弯角.jpg"><div><small>07　/　第 25–28 组</small><b>凤凰山坡脚与南广场弯角</b></div></a>
+<a class="sheet" href="图册/08-语心广场、花池与上广场.jpg"><img loading="lazy" alt="第 8 页，左改前右改后" src="图册/08-语心广场、花池与上广场.jpg"><div><small>08　/　第 29–32 组</small><b>语心广场、花池与上广场</b></div></a>
+<a class="sheet" href="图册/09-沿湖绿带与会堂铺地.jpg"><img loading="lazy" alt="第 9 页，左改前右改后" src="图册/09-沿湖绿带与会堂铺地.jpg"><div><small>09　/　第 33–36 组</small><b>沿湖绿带与会堂铺地</b></div></a>
+<a class="sheet" href="图册/10-图书馆、会堂与临水建筑.jpg"><img loading="lazy" alt="第 10 页，左改前右改后" src="图册/10-图书馆、会堂与临水建筑.jpg"><div><small>10　/　第 37–40 组</small><b>图书馆、会堂与临水建筑</b></div></a>
+<a class="sheet" href="图册/11-博学楼-A 至 D 座.jpg"><img loading="lazy" alt="第 11 页，左改前右改后" src="图册/11-博学楼-A 至 D 座.jpg"><div><small>11　/　第 41–44 组</small><b>博学楼 · A 至 D 座</b></div></a>
+<a class="sheet" href="图册/12-博学楼-E 至 G 座与钟楼.jpg"><img loading="lazy" alt="第 12 页，左改前右改后" src="图册/12-博学楼-E 至 G 座与钟楼.jpg"><div><small>12　/　第 45–48 组</small><b>博学楼 · E 至 G 座与钟楼</b></div></a>
+<a class="sheet" href="图册/13-崇实楼-湖东及教学翼.jpg"><img loading="lazy" alt="第 13 页，左改前右改后" src="图册/13-崇实楼-湖东及教学翼.jpg"><div><small>13　/　第 49–52 组</small><b>崇实楼 · 湖东及教学翼</b></div></a>
+<a class="sheet" href="图册/14-崇实楼与院系楼-低位墙脚.jpg"><img loading="lazy" alt="第 14 页，左改前右改后" src="图册/14-崇实楼与院系楼-低位墙脚.jpg"><div><small>14　/　第 53–56 组</small><b>崇实楼与院系楼 · 低位墙脚</b></div></a>
+<a class="sheet" href="图册/15-办公区、游泳场与会堂.jpg"><img loading="lazy" alt="第 15 页，左改前右改后" src="图册/15-办公区、游泳场与会堂.jpg"><div><small>15　/　第 57–60 组</small><b>办公区、游泳场与会堂</b></div></a>
+<a class="sheet" href="图册/16-德馨楼与凤鸣会堂-临水翼.jpg"><img loading="lazy" alt="第 16 页，左改前右改后" src="图册/16-德馨楼与凤鸣会堂-临水翼.jpg"><div><small>16　/　第 61–64 组</small><b>德馨楼与凤鸣会堂 · 临水翼</b></div></a>
+<a class="sheet" href="图册/17-钟楼庭院与体育馆墙脚.jpg"><img loading="lazy" alt="第 17 页，左改前右改后" src="图册/17-钟楼庭院与体育馆墙脚.jpg"><div><small>17　/　第 65–67 组</small><b>钟楼庭院与体育馆墙脚</b></div></a>
+<a class="sheet" href="图册/18-院系办公楼与上广场端板.jpg"><img loading="lazy" alt="第 18 页，左改前右改后" src="图册/18-院系办公楼与上广场端板.jpg"><div><small>18　/　第 68–70 组</small><b>院系办公楼与上广场端板</b></div></a></div>
+</section><section><h2>校核说明</h2>
+<details open><summary>模型范围和查看方式</summary><p>32 个建筑网格的 120 个底圈接合原地面。凤凰山坡脚、南广场弯角、沿湖弯道、语心广场、会堂及上广场均有局部修整。石牌前景修订保留。几何高度来自模型检查，贴图尺度为美术估计。</p><p>在 Blender 的 3D 视口按 Z，选择“材质预览”看贴图，选择“渲染”看场景光影。可在时间轴 1–279 帧间切换原机位。</p></details>
+<details><summary>贴图、素材与复查</summary><p>六张新纹理已内嵌，九组着色节点用于 108 款已有材质。玻璃、草色和水纹差异建议放大查看。对照只使用场景渲染。检查未覆盖引擎导出和所有不可见位置。</p>
+<p><a href="材质与参考.md">材质与参考</a>　<a href="材质映射清单.json">材质映射</a>　<a href="独立复查.md">独立复查</a>　<a href="模型与图册校验.json">文件校验</a></p></details>
+</section><footer>广东外语外贸大学大学城校区　/　图册对照版　·　V0.0.12 → V0.0.13</footer></main>
+<script>
+const rows=["保留墙面配色，添细砖缝，降低窗带的金属反光。","陶色墙面加入细缝和砖间色差，保留原有横向分格。","让阴影下的陶砖也有细微起伏，保留蓝檐和窗框。","在原棕红底色上叠加细砖纹，保留浅色分隔带。","按墙面方向铺排细密砖格，减弱大块纯色感。","暖白窄墙使用小方砖，保留邻近陶色墙面原有色调。","浅灰墙面加入小格纹，与相邻暖白面砖区分。","米色饰面加入细颗粒，保留字牌和原板缝。","暖红石材叠加深浅矿物颗粒，沿用板块边缝。","在原分缝之间加入结晶斑点，避免整块石板同样光滑。","浅灰拱石增加颗粒和细微凹凸，原有拱券保持不变。","石阶加入粗糙度变化，原台阶轮廓和接缝不变。","降低玻璃金属度，反射亮度随窗面轻微变化。","百叶背后的夹层玻璃降低金属感，保持灰蓝色。","窗格反射增加缓慢明暗变化，保留原竖肋。","保留分扇和框色，用细微粗糙度起伏打散镜面高光。","增加沥青细骨料和颗粒反光，原有标线不变。","路面加入细颗粒与深浅斑点，沿用原有路幅。","在原铺砖纹理上增加细砂质感，保留砖块排列。","浅色踏面叠加石粒，保持相邻红色铺砖原样。","草地叠加细叶与斑块变化，保留原有植株。","保留树下原有明暗层次，补足近看草地的细碎纹理。","叠加长短交错的水纹，让桥影随细波散开。","保留水体底色，添加细波和连续变化的反光。","压低局部草坡，露出原来被盖住的铺装转角。","沿砖地原有两条边顺坡收齐，保留上方树木和山形。","将浅石外沿接到沥青表面，消除弧端的黑色折缝。","沿原弧线抬齐石条外沿，消除对应一侧的暗缝。","沿旧铺地底部补齐随坡变化的石质侧面，保留草坡。","填回旧铺装网格留出的狭长凹槽，与两侧赤陶面齐平。","补齐浅石板下方的侧面，合上板底和基层之间的黑缝。","补齐另一侧浅石与基层间的空隙，保留分块和坡度。","补齐弯道和相邻砖边的外露断面，让边沿接到草坪。","补齐另一端透水铺地与偏低草坪之间的断面。","沿铺砖轮廓补齐薄边，让砖面与基层接合。","沿原有弧线接合浅粉砖面与石质基层，保留原有高低差。","花岗岩台阶侧板向下接地，收掉草面与台阶间的黑缝。","红石墙脚下缘落至草面，封合墙下透缝。","接长临草的红石墙脚，消除墙底悬空。","修补墙角和外阶下的浮缝，保留上沿高度。","补齐台基下缘与草地间的窄缝，柱脚位置不动。","延长窗下石台基底边，消除整段悬缝。","将柱列下的台基落地，保持原有开敞空间。","校正窗下长台基悬空，石台面高度不变。","台基和低位板边向下贴草面，消除转角黑线。","补合双翼台基及低位板底缝，保留转角形状。","调整临草台基和板边底高，消除近地悬空。","钟楼石座向下延伸，补上橙色墙脚下的间隙。","花岗岩基脚下缘贴地，修补近地细缝。","补足窗下台基底边，消除草坪上方的黑线。","修正台基离地间隙，保留原有挑边。","窗下整段基座接地，保持墙面和窗位。","补合台基与窄草带之间的悬空缝。","转角石座下缘延至草面，消除连续黑缝。","修正联络翼石台基下沿，保留原上沿轮廓。","花岗岩台基下移底边，补合铺面上方的空隙。","延长弧形石墙下缘，补齐转角下方的悬缝。","按各段地面高差修补石基底边，保留折角。","暖白混凝土墙下沿接草面，修正浮墙。","延长赤陶外墙下沿，消除临草悬空带。","端墙石座接地，保留原有分板与窗台。","转角石座下缘贴草面，保留檐口和墙面折边。","消除高窗端墙石座下的悬空，保留压顶标高。","补齐窗下石脚与草坪间的缝隙，窗框不动。","六跨橙色立框的石脚落地，保留立框宽度。","浅灰石基分段落至广场面，保持连续弧线。","浅色墙脚贴合砖铺地，保留原折墙转角。","下延米色墙脚，接合方砖与草面的高差。","补齐石座旁的第二处墙底悬缝，保持铺面轮廓。","补齐花池边最后一块露出的浅石侧面，保留原分缝。"],pages=[["教学楼与校办公楼 · 面砖",1,4,"01-教学楼与校办公楼-面砖.jpg"],["生活区墙砖与院系楼饰面",5,8,"02-生活区墙砖与院系楼饰面.jpg"],["图书馆与湖畔 · 石材",9,12,"03-图书馆与湖畔-石材.jpg"],["窗墙与幕墙 · 反射",13,16,"04-窗墙与幕墙-反射.jpg"],["道路骨料与广场铺装",17,20,"05-道路骨料与广场铺装.jpg"],["林下草地与滨水倒影",21,24,"06-林下草地与滨水倒影.jpg"],["凤凰山坡脚与南广场弯角",25,28,"07-凤凰山坡脚与南广场弯角.jpg"],["语心广场、花池与上广场",29,32,"08-语心广场、花池与上广场.jpg"],["沿湖绿带与会堂铺地",33,36,"09-沿湖绿带与会堂铺地.jpg"],["图书馆、会堂与临水建筑",37,40,"10-图书馆、会堂与临水建筑.jpg"],["博学楼 · A 至 D 座",41,44,"11-博学楼-A 至 D 座.jpg"],["博学楼 · E 至 G 座与钟楼",45,48,"12-博学楼-E 至 G 座与钟楼.jpg"],["崇实楼 · 湖东及教学翼",49,52,"13-崇实楼-湖东及教学翼.jpg"],["崇实楼与院系楼 · 低位墙脚",53,56,"14-崇实楼与院系楼-低位墙脚.jpg"],["办公区、游泳场与会堂",57,60,"15-办公区、游泳场与会堂.jpg"],["德馨楼与凤鸣会堂 · 临水翼",61,64,"16-德馨楼与凤鸣会堂-临水翼.jpg"],["钟楼庭院与体育馆墙脚",65,67,"17-钟楼庭院与体育馆墙脚.jpg"],["院系办公楼与上广场端板",68,70,"18-院系办公楼与上广场端板.jpg"]],el=x=>document.getElementById(x),sel=el('pick'),line=el('slide');
+function showSplit(){let x=Number(line.value);el('old').style.clipPath='inset(0 '+(100-x)+'% 0 0)';el('divider').style.left=x+'%'}
+function showPair(i){
+ i=((i-1+rows.length)%rows.length)+1;
+ sel.value=String(i);el('desc').textContent=rows[i-1];
+ const page=pages.find(p=>i>=p[1]&&i<=p[2]);
+ const img='图册/'+page[3],top=345+(i-page[1])*885;
+ el('viewer').style.setProperty('--offset',String(-100*top/700)+'%');
+ el('page').href=img;
+ for(const id of ['img1','img2'])el(id).src=img;
+ line.value=50;showSplit();document.body.dataset.view=String(i)
+}
+sel.onchange=()=>showPair(+sel.value);el('next').onclick=()=>showPair(+sel.value+1);el('back').onclick=()=>showPair(+sel.value-1);line.oninput=showSplit;
+showPair(+sel.value);
+</script></body></html>
