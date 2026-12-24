@@ -14,13 +14,17 @@ def campus_flora_models():
     keys='street avenue ficus island broad jacaranda palm_tall palm_medium pine shrub_a shrub_b'.split()
     names=['校园植被 · '+k for k in keys]
     flowers=['岭南植物 · 簕杜鹃 · 花灌木'+str(i) for i in (1,2)]
-    library=OUT/'广外大学城校区-场景-V1.0.4.blend'
+    def scene_file(minor):
+        current=OUT/f'广外大学城校区-场景-V0.{minor}.blend'
+        return current if current.is_file() else OUT/f'广外大学城校区-场景-V1.0.{minor}.blend'
+
+    library=scene_file(4)
     before=set(bpy.data.images)
     if library.exists():
         meshes=append_meshes(library,names+flowers)
     else:
         meshes=[append_meshes(SRC/'检查'/'植物'/(k+'.blend'),[n])[0] for k,n in zip(keys,names)]
-        meshes+=append_meshes(OUT/'广外大学城校区-场景-V1.0.3.blend',flowers)
+        meshes+=append_meshes(scene_file(3),flowers)
 
     # 两种棕榈共用源贴图。色彩空间、透明解释相同的相同内容只打包一次。
     packed={}

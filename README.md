@@ -2,7 +2,7 @@
 
 校园外景的 Blender 工程，覆盖教学区、行政区、体育区、宿舍生活区以及连接各区域的道路与水系。按米制搭建，1 个 Blender 单位对应 1 米。建筑高度、背立面、岸坡和部分改造细节由照片估算，精度适合场景展示和取景。
 
-**[下载 V1.0 完整 Blender 工程（127.00 MiB）](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/download/V1.0/GDUFS-University-Town-Campus-V1.0.blend)** · [GitHub Release](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/tag/V1.0)
+**[下载 V1.0 完整 Blender 工程（127.00 MiB）](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/download/V1.0/GDUFS-University-Town-Campus-V1.0.blend)** · [GitHub Release](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/tag/V1.0) · [版本对照](./版本对照.md)
 
 V1.0 是校园室外场景的正式发布里程碑。全校各处细节尚未逐一实测。本版修复正门旁被灰色铺面截断的砖带和路缘，完善弧形雨棚与静态外壳，给贝岗街景增添蓝伞、货台、单车、路灯和花箱。街景摆放按画面估算，原有 279 个机位全部保留。
 
@@ -16,13 +16,19 @@ V1.0 是校园室外场景的正式发布里程碑。全校各处细节尚未逐
 
 ## 下载完整工程
 
-从 **V0.0.14** 起，完整场景放在本仓库的 [GitHub Releases](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases)。选择对应版本，在 **Assets** 中下载 `.blend`。每个附件须小于 2 GiB，无需 Git LFS。仓库保存修改记录、审核图册和校验清单。克隆仓库或下载源码压缩包不会包含新版 `.blend`。
+从 **V0.14** 起，完整场景放在本仓库的 [GitHub Releases](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases)。选择对应版本，在 **Assets** 中下载 `.blend`。每个附件须小于 2 GiB，无需 Git LFS。仓库保存修改记录、审核图册和校验清单。克隆仓库或下载源码压缩包不会包含新版 `.blend`。
 
 ## 历史版本场景与对照
 
-**[下载 V0.0.14 完整 Blender 工程（126.80 MiB）](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/download/V0.0.14/GDUFS-University-Town-Campus-V0.0.14.blend)** · [GitHub Release](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/tag/V0.0.14)
+**[全部 16 版的模型、原名、提交与 SHA-256](./版本对照.md)**
 
-V0.0.14 修复语心广场、博学楼橙色转角与主体育场看台的表面重叠，调整部分铺地、檐墙和草坪边带，并增加三辆街头餐车。摊景位置和数量为美术估排。原有 279 个机位全部保留。
+历史模型按 V0.0 至 V0.14 顺序编号，随后为 V1.0。V0.10 紧接 V0.9。模型内容未改动，旧图册、内嵌版本和历史报告沿用制作时的标记。
+
+**[下载 V0.14 完整 Blender 工程（126.80 MiB）](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/download/V0.14/GDUFS-University-Town-Campus-V0.14.blend)** · [GitHub Release](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/tag/V0.14)
+
+[原 V0.0.14 发布页](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/tag/V0.0.14) · [原附件直链](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/download/V0.0.14/GDUFS-University-Town-Campus-V0.0.14.blend)　两个版本的模型字节完全相同。
+
+V0.14 修复语心广场、博学楼橙色转角与主体育场看台的表面重叠，调整部分铺地、檐墙和草坪边带，并增加三辆街头餐车。摊景位置和数量为美术估排。原有 279 个机位全部保留。
 
 [6 张标注图册](./成果/V0.0.14-表面与摊景审核/图册/) · [修改记录](./成果/广外大学城校区-场景-V0.0.14-修改记录.md) · [独立复查](./成果/V0.0.14-表面与摊景审核/独立复查.md) · [核验清单](./成果/V0.0.14-表面与摊景审核/核验.json)
 
@@ -30,17 +36,17 @@ V0.0.14 修复语心广场、博学楼橙色转角与主体育场看台的表面
 
 附件共 132,962,662 字节。公开下载的 SHA-256 为 `cf4970bddbd8433974f393b8cb2a83abe6ef782c05967c61418e21389bd943a0`。
 
-**V0.0.13**　[Blender 工程](./成果/广外大学城校区-场景-V0.0.13.blend) · [直接下载 .blend（99.00 MiB）](https://raw.githubusercontent.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/main/%E6%88%90%E6%9E%9C/%E5%B9%BF%E5%A4%96%E5%A4%A7%E5%AD%A6%E5%9F%8E%E6%A0%A1%E5%8C%BA-%E5%9C%BA%E6%99%AF-V0.0.13.blend)
+**V0.13**　[Blender 工程](./成果/广外大学城校区-场景-V0.13.blend) · [直接下载 .blend（99.00 MiB）](https://raw.githubusercontent.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/main/%E6%88%90%E6%9E%9C/%E5%B9%BF%E5%A4%96%E5%A4%A7%E5%AD%A6%E5%9F%8E%E6%A0%A1%E5%8C%BA-%E5%9C%BA%E6%99%AF-V0.13.blend)
 
-V0.0.13 保留 V0.0.12 的校名石前景修正，接合 32 个建筑网格的台基和地面，修补草坡、广场与铺地接缝。新增 6 张内嵌贴图，调整 108 款材质。原有 279 个机位全部保留。
+V0.13 保留 V0.12 的校名石前景修正，接合 32 个建筑网格的台基和地面，修补草坡、广场与铺地接缝。新增 6 张内嵌贴图，调整 108 款材质。原有 279 个机位全部保留。
 
 [18 张标注图册](./成果/V0.0.13-地形材质审核/图册/) · [修改记录](./成果/广外大学城校区-场景-V0.0.13-修改记录.md) · [独立复查](./成果/V0.0.13-地形材质审核/独立复查.md) · [材质与参考](./成果/V0.0.13-地形材质审核/材质与参考.md) · [模型与图册校验](./成果/V0.0.13-地形材质审核/模型与图册校验.json)
 
-在 GitHub 上可直接打开 JPG 图册。下载仓库后，用浏览器打开[地形与材质对照页](./成果/V0.0.13-地形材质审核/地形材质对照-图册版.html)，左右拖动查看 70 组同机位标注对照。左侧为 V0.0.12，右侧为 V0.0.13。
+在 GitHub 上可直接打开 JPG 图册。下载仓库后，用浏览器打开[地形与材质对照页](./成果/V0.0.13-地形材质审核/地形材质对照-图册版.html)，左右拖动查看 70 组同机位标注对照。左侧为 V0.12，右侧为 V0.13。
 
-**V0.0.12**　[Blender 工程](./成果/广外大学城校区-场景-V0.0.12.blend) · [石牌前景对照图](./成果/V0.0.12-石牌审核/V0.0.12-石牌前景-中文对照.jpg) · [修改记录与独立复查](./成果/广外大学城校区-场景-V0.0.12-修改记录.md) · [本地对照页](./成果/V0.0.12-石牌审核/石牌前景对照.html)
+**V0.12**　[Blender 工程](./成果/广外大学城校区-场景-V0.12.blend) · [石牌前景对照图](./成果/V0.0.12-石牌审核/V0.0.12-石牌前景-中文对照.jpg) · [修改记录与独立复查](./成果/广外大学城校区-场景-V0.0.12-修改记录.md) · [本地对照页](./成果/V0.0.12-石牌审核/石牌前景对照.html)
 
-**V0.0.11**　[Blender 工程](./成果/广外大学城校区-场景-V0.0.11.blend) · [12 张标注图册](./成果/V0.0.11-地编审核/图册/) · [修改记录](./成果/广外大学城校区-场景-V0.0.11-修改记录.md) · [全图检查与独立复查](./成果/V0.0.11-地编审核/全图检查与独立复查.md) · [本地对照页](./成果/V0.0.11-地编审核/地编对照.html)
+**V0.11**　[Blender 工程](./成果/广外大学城校区-场景-V0.11.blend) · [12 张标注图册](./成果/V0.0.11-地编审核/图册/) · [修改记录](./成果/广外大学城校区-场景-V0.0.11-修改记录.md) · [全图检查与独立复查](./成果/V0.0.11-地编审核/全图检查与独立复查.md) · [本地对照页](./成果/V0.0.11-地编审核/地编对照.html)
 
 ## 历史渲染与自检
 
@@ -76,7 +82,7 @@ V0.0.13 保留 V0.0.12 的校名石前景修正，接合 32 个建筑网格的�
 
 ## 早期版本的脚本重建与自检
 
-克隆后可打开仓库内的历史场景。新版完整工程请从页首下载。从脚本重新生成时，需准备 Windows 字体和 A01 底图，并保留 V1.0.4 工程供脚本直接读取共享植物网格。若从外部模型重新转换，见[植被制作步骤](./参考资料/植被来源.md)。手动编辑过的内容以保存的 `.blend` 为准。
+克隆后可打开仓库内的历史场景。新版完整工程请从页首下载。从脚本重新生成时，需准备 Windows 字体和 A01 底图，并保留 V0.4 工程供脚本直接读取共享植物网格。若从外部模型重新转换，见[植被制作步骤](./参考资料/植被来源.md)。手动编辑过的内容以保存的 `.blend` 为准。
 
 1. 从 [原图索引](./参考资料/原图索引.json) 中查看 A01 的 `url` 和 `f` 字段。将对应的 1800 × 3247 像素影像按原尺寸放到 `参考资料/原图/A 总图与航拍/A01 南校区卫星影像.jpg`。影像服务会更新，日期及定位数据见 [卫星影像元数据](./参考资料/卫星影像元数据.json)。
 2. 用 Blender 自带的 Python 安装平面计算依赖 Shapely 2.1.2。Blender 已自带 NumPy。下面以本机路径为例，安装目录已从版本管理中排除。打开成品无须安装该库。
@@ -91,25 +97,25 @@ V0.0.13 保留 V0.0.12 的校名石前景修正，接合 32 个建筑网格的�
 blender --background --factory-startup --python-exit-code 1 --python 制作/build.py
 ```
 
-已有同名主工程时，重建脚本会给新文件添加时间戳。用以下命令可检查已保存的 V1.0.9 工程，包括机位、场地尺寸、字体和网格结构，结果写入 `成果/工程自检.json`。
+重建脚本另存为带“重建”后缀的文件，遇到重名会添加时间戳。用以下命令可检查已保存的 V0.9 工程，包括机位、场地尺寸、字体和网格结构，结果写入 `成果/工程自检.json`。
 
 ```powershell
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify.py
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_roads.py -- 成果/道路自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_plants.py -- 成果/植被自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_bridges.py -- 成果/桥梁自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_passage.py -- 成果/通道自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_shore.py -- 成果/湖岸自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_fence.py -- 成果/围栏自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/verify.py
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/verify_roads.py -- 成果/道路自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/verify_plants.py -- 成果/植被自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/verify_bridges.py -- 成果/桥梁自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/verify_passage.py -- 成果/通道自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/verify_shore.py -- 成果/湖岸自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/verify_fence.py -- 成果/围栏自检.json
 ```
 
 检查四个门岗和四片场地，或从已保存的工程单独输出固定视角的对照图。对照图不占用时间轴机位。
 
 ```powershell
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_gates.py -- 成果/门岗自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/verify_courts.py -- 成果/球场自检.json
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/living_views.py -- turnstiles 2 6 7
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.9.blend --python-exit-code 1 --python 制作/living_views.py -- turnstiles spin
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/verify_gates.py -- 成果/门岗自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/verify_courts.py -- 成果/球场自检.json
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/living_views.py -- turnstiles 2 6 7
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.9.blend --python-exit-code 1 --python 制作/living_views.py -- turnstiles spin
 ```
 
 ## 资料范围
@@ -120,17 +126,17 @@ blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.
 
 **V1.0** [铺面与街景](./成果/广外大学城校区-场景-V1.0-修改记录.md) 修复砖带与路缘，完善弧形雨棚和贝岗街景。
 
-**V0.0.14** [表面闪烁与街头摊景](./成果/广外大学城校区-场景-V0.0.14-修改记录.md)修正重合面，增加街头餐车，保留原有机位。
+**V0.14** [表面闪烁与街头摊景](./成果/广外大学城校区-场景-V0.0.14-修改记录.md)修正重合面，增加街头餐车，保留原有机位。
 
-**V0.0.13** [地形衔接与材质](./成果/广外大学城校区-场景-V0.0.13-修改记录.md)修补台基和地表接缝，统一砖石、路面、玻璃、水面和草地的表面细节。
+**V0.13** [地形衔接与材质](./成果/广外大学城校区-场景-V0.0.13-修改记录.md)修补台基和地表接缝，统一砖石、路面、玻璃、水面和草地的表面细节。
 
-**V0.0.12** [校名石前景修正](./成果/广外大学城校区-场景-V0.0.12-修改记录.md)隐藏校名石前多余的一组装饰栏片。
+**V0.12** [校名石前景修正](./成果/广外大学城校区-场景-V0.0.12-修改记录.md)隐藏校名石前多余的一组装饰栏片。
 
-**V0.0.11** [地编修订](./成果/广外大学城校区-场景-V0.0.11-修改记录.md)沿用指定版本号，在 V1.0.10 基础上另存。
+**V0.11** [地编修订](./成果/广外大学城校区-场景-V0.0.11-修改记录.md)沿用指定版本号，在 V0.10 基础上另存。
 
-**V1.0.10** [整合 R01–R28 室外精模](./成果/广外大学城校区-场景-V1.0.10-修改记录.md)，保留原有资产和分区机位。
+**V0.10** [整合 R01–R28 室外精模](./成果/广外大学城校区-场景-V1.0.10-修改记录.md)，保留原有资产和分区机位。
 
-**V1.0.9** 生活区三号门左右各设一套黑色全高转闸，保留中间车道。四号贝岗门仍用银色摆闸。闸机颜色与类型依据现场反馈，尺寸、杆数及外框参考[同类设备图册](./参考资料/生活区入口与球场.md)。在 Blender 大纲视图搜索 `转子`，选中任一侧，鼠标移回三维视图，依次按 `R`、`Z`、`120`、回车可手动转一格。
+**V0.9** 生活区三号门左右各设一套黑色全高转闸，保留中间车道。四号贝岗门仍用银色摆闸。闸机颜色与类型依据现场反馈，尺寸、杆数及外框参考[同类设备图册](./参考资料/生活区入口与球场.md)。在 Blender 大纲视图搜索 `转子`，选中任一侧，鼠标移回三维视图，依次按 `R`、`Z`、`120`、回车可手动转一格。
 
 [上版三号门](./成果/视口对照/三号门双侧闸机-V1.0.8.png) · [本版三号门](./成果/视口对照/三号门双侧闸机-V1.0.9.png) · [左侧转闸](./成果/视口对照/三号门左侧转闸-V1.0.9.png) · [右侧转闸](./成果/视口对照/三号门右侧转闸-V1.0.9.png)
 
@@ -138,19 +144,19 @@ blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.
 
 ![风采园三号门左侧转闸](./成果/视口对照/三号门左侧转闸-V1.0.9.png)
 
-**V1.0.8** 一号门沿校道向内退 8 米，街边斑马线保留原位。三号门和四号门各增设左右两条独立人行闸道，摆翼收拢，重新连接栏杆和人行铺装。打开工程可直接查看一号门，搜索 `人行闸机` 可分别选中四套设备。门线退距、设备外形与尺寸为估算，详见[现场反馈与照片依据](./参考资料/生活区入口与球场.md)。
+**V0.8** 一号门沿校道向内退 8 米，街边斑马线保留原位。三号门和四号门各增设左右两条独立人行闸道，摆翼收拢，重新连接栏杆和人行铺装。打开工程可直接查看一号门，搜索 `人行闸机` 可分别选中四套设备。门线退距、设备外形与尺寸为估算，详见[现场反馈与照片依据](./参考资料/生活区入口与球场.md)。
 
-| 街侧视角 | V1.0.7 | V1.0.8 |
+| 街侧视角 | V0.7 | V0.8 |
 | --- | --- | --- |
 | 一号门与斑马线 | [原位置](./成果/视口对照/一号门退距-V1.0.7.png) | [内退后](./成果/视口对照/一号门退距-V1.0.8.png) |
 | 风采园三号门 | [原入口](./成果/视口对照/三号门双侧闸机-V1.0.7.png) | [双侧闸道](./成果/视口对照/三号门双侧闸机-V1.0.8.png) · [右闸近景](./成果/视口对照/风采园右侧通道-V1.0.8.png) |
 | 贝岗四号门 | [原入口](./成果/视口对照/四号门双侧闸机-V1.0.7.png) | [双侧闸道](./成果/视口对照/四号门双侧闸机-V1.0.8.png) · [左闸近景](./成果/视口对照/贝岗门左侧通道-V1.0.8.png) |
 
-**V1.0.7** 打开时从广外东路望向生活区二号门。二号门前移并接入单幅主路，三号门在风采园旁，四号贝岗门面向广外西路，一号门靠近中环东路。南苑 7、8 栋之间的屋檐净距约 24.9 米，楼间增加四片羽毛球场。详见[照片、位置和估算说明](./参考资料/生活区入口与球场.md)及[实景图册 K 组](./参考资料/审阅图册.html#K)。
+**V0.7** 打开时从广外东路望向生活区二号门。二号门前移并接入单幅主路，三号门在风采园旁，四号贝岗门面向广外西路，一号门靠近中环东路。南苑 7、8 栋之间的屋檐净距约 24.9 米，楼间增加四片羽毛球场。详见[照片、位置和估算说明](./参考资料/生活区入口与球场.md)及[实景图册 K 组](./参考资料/审阅图册.html#K)。
 
 ![生活区二号门](./成果/视口对照/二号门与主路-V1.0.7.png)
 
-| 位置 | V1.0.6 | V1.0.7 |
+| 位置 | V0.6 | V0.7 |
 | --- | --- | --- |
 | 二号门与主路 | [修改前](./成果/视口对照/二号门与主路-V1.0.6.png) | [修改后](./成果/视口对照/二号门与主路-V1.0.7.png) |
 | 二号门内校道 | [修改前](./成果/视口对照/二号门内校道-V1.0.6.png) | [修改后](./成果/视口对照/二号门内校道-V1.0.7.png) |
@@ -161,11 +167,11 @@ blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.
 | 南苑七八栋 | [修改前](./成果/视口对照/南苑七八栋-V1.0.6.png) | [修改后](./成果/视口对照/南苑七八栋-V1.0.7.png) |
 | 楼间羽毛球场 | [修改前](./成果/视口对照/楼间羽毛球场-V1.0.6.png) | [修改后](./成果/视口对照/楼间羽毛球场-V1.0.7.png) |
 
-**V1.0.6** 打开时从中环东路上方俯看下沉广场。新增北侧宽梯，保留东侧梯道，按卫星图校正生活区的坡道方向。两条隧道均贯通至生活区，中隔墙开窗。博学楼 G 座南翼改在岸上转接斜廊。临街围栏采用分段铁栅，区分生活区和教学区。详见[三处修订的照片和判断依据](./参考资料/下沉广场与校界.md)。
+**V0.6** 打开时从中环东路上方俯看下沉广场。新增北侧宽梯，保留东侧梯道，按卫星图校正生活区的坡道方向。两条隧道均贯通至生活区，中隔墙开窗。博学楼 G 座南翼改在岸上转接斜廊。临街围栏采用分段铁栅，区分生活区和教学区。详见[三处修订的照片和判断依据](./参考资料/下沉广场与校界.md)。
 
 ![教学区下沉广场](./成果/视口对照/下沉广场双梯-V1.0.6.png)
 
-| 位置 | V1.0.5 | V1.0.6 |
+| 位置 | V0.5 | V0.6 |
 | --- | --- | --- |
 | 下沉广场双梯 | [修改前](./成果/视口对照/下沉广场双梯-V1.0.5.png) | [修改后](./成果/视口对照/下沉广场双梯-V1.0.6.png) |
 | 双隧道口 | [修改前](./成果/视口对照/双隧道口-V1.0.5.png) | [修改后](./成果/视口对照/双隧道口-V1.0.6.png) |
@@ -179,11 +185,11 @@ blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.
 
 这组对照由 `制作/passage_views.py` 在 Blender 后台载入各版工程后渲染。J 组的坡道效果图用于推估设计细节，照片、卫星资料与实测的区别见资料说明。
 
-**V1.0.5** 从语心湖看三座拱桥。重建不等跨桥孔、桥面、券石、望柱和花槽，接通两岸步道，修正圆台下方悬空及岸边护栏错位。参照学校公布的照片和工程记录，调整图书馆门头、校名石、正门广场照明和宿舍外立面。详见[近景校核与依据](./参考资料/近景校核.md)。
+**V0.5** 从语心湖看三座拱桥。重建不等跨桥孔、桥面、券石、望柱和花槽，接通两岸步道，修正圆台下方悬空及岸边护栏错位。参照学校公布的照片和工程记录，调整图书馆门头、校名石、正门广场照明和宿舍外立面。详见[近景校核与依据](./参考资料/近景校核.md)。
 
 ![语心湖石桥](./成果/视口对照/桥侧花槽-V1.0.5.png)
 
-| 同机位细节 | V1.0.4 | V1.0.5 |
+| 同机位细节 | V0.4 | V0.5 |
 | --- | --- | --- |
 | 桥侧花槽 | [修改前](./成果/视口对照/桥侧花槽-V1.0.4.png) | [修改后](./成果/视口对照/桥侧花槽-V1.0.5.png) |
 | 湖岸全景 | [修改前](./成果/视口对照/湖岸全景-V1.0.4.png) | [修改后](./成果/视口对照/湖岸全景-V1.0.5.png) |
@@ -195,20 +201,20 @@ blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.
 
 用 Blender 后台加载相应版本，并运行 `制作/campus_views.py` 可以重现这组对照图。
 
-**V1.0.4** 打开时沿生活区主路向北看。更新常绿乔木、针叶树、棕榈和低灌木，保留原有簕杜鹃与桥栏花篮。按街景补植生活区两条主路，湖岸留出桥头和开阔草坡。校核树根与低台、树枝与楼廊及灯杆、低枝与步道的关系。网格附来源和许可，贴图在工程内共享。具体位置、株高和种类为影像推估。
+**V0.4** 打开时沿生活区主路向北看。更新常绿乔木、针叶树、棕榈和低灌木，保留原有簕杜鹃与桥栏花篮。按街景补植生活区两条主路，湖岸留出桥头和开阔草坡。校核树根与低台、树枝与楼廊及灯杆、低枝与步道的关系。网格附来源和许可，贴图在工程内共享。具体位置、株高和种类为影像推估。
 
-| 同一机位的植被对照 | V1.0.3 | V1.0.4 |
+| 同一机位的植被对照 | V0.3 | V0.4 |
 |---|---|---|
 | 生活区主路 | [替换前](./成果/视口对照/生活区主路-V1.0.3.png) | [替换后](./成果/视口对照/生活区主路-V1.0.4.png) |
 | 南苑树列 | [替换前](./成果/视口对照/南苑树列-V1.0.3.png) | [替换后](./成果/视口对照/南苑树列-V1.0.4.png) |
 | 沿湖校道 | [替换前](./成果/视口对照/沿湖校道-V1.0.3.png) | [替换后](./成果/视口对照/沿湖校道-V1.0.4.png) |
 
-**V1.0.3** 初始视角为中环东路两侧的校门。重排正门分流、西南门三岔、语心湖沿线、体育场环岛与北涌双桥，接通生活区和师苑支路。按实际车道范围布置路缘、标线、护栏与行道树，保留旧版视口修复。详见[道路校核和参考来源](./参考资料/道路校核.md)。
+**V0.3** 初始视角为中环东路两侧的校门。重排正门分流、西南门三岔、语心湖沿线、体育场环岛与北涌双桥，接通生活区和师苑支路。按实际车道范围布置路缘、标线、护栏与行道树，保留旧版视口修复。详见[道路校核和参考来源](./参考资料/道路校核.md)。
 
 - [路线和控制点](./制作/road_layout.py)与[道路生成](./制作/road_network.py)分别负责定位和几何。平面坐标从 A01 左上角起算，向右为东，向下为南。
 - [道路自检](./成果/道路自检.json)从已保存的路面提取连通片，另查车道内的配套物件、步道内的植被和四个高度的构件截面。统计包括分隔带铺装和标线，仅反映模型几何。道路宽度与局部走向仍需实测。
 
-| 相同机位的 Cycles 渲染图 | V1.0.2 | V1.0.3 |
+| 相同机位的 Cycles 渲染图 | V0.2 | V0.3 |
 | --- | --- | --- |
 | 中环东路与校门 | [修改前](./成果/视口对照/中环东路-V1.0.2.png) | [修改后](./成果/视口对照/中环东路-V1.0.3.png) |
 | 北涌双桥和环岛 | [修改前](./成果/视口对照/北涌双桥-V1.0.2.png) | [修改后](./成果/视口对照/北涌双桥-V1.0.3.png) |
@@ -216,9 +222,9 @@ blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.
 
 使用 [road_views.py](./制作/road_views.py) 在 Blender 后台加载相应版本即可重新渲染这三处。脚本不保存对工程的修改。
 
-**V1.0.2** 打开时对准游泳场。将地砖、池边、池衬、水面和 T 形标线沿可见边界拼接，消除水下叠层透出的条纹。Layout 实体视图采用内嵌纹理与仅在视口生效的分道绳修改器，正式渲染保留三维浮绳。近景查看方法见[场景说明](./场景说明.md)。
+**V0.2** 打开时对准游泳场。将地砖、池边、池衬、水面和 T 形标线沿可见边界拼接，消除水下叠层透出的条纹。Layout 实体视图采用内嵌纹理与仅在视口生效的分道绳修改器，正式渲染保留三维浮绳。近景查看方法见[场景说明](./场景说明.md)。
 
-| 工作台视口 | V1.0.1 | V1.0.2 |
+| 工作台视口 | V0.1 | V0.2 |
 |---|---|---|
 | 游泳场上空 | [修复前](./成果/视口对照/游泳场-V1.0.1.png) | [修复后](./成果/视口对照/游泳场-V1.0.2.png) |
 | 拉远后 | [修复前](./成果/视口对照/游泳场远景-V1.0.1.png) | [修复后](./成果/视口对照/游泳场远景-V1.0.2.png) |
@@ -226,15 +232,15 @@ blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.
 泳池测试在三个视距各移动七帧，先测量实际视口着色的颜色波动，再对水面和衬底分别着色检查错误遮挡。每帧跟踪双池内避开遮棚、池沿和出发台的 20,898 个位置，远处多个位置可投影到同一像素。末尾加 `-- previews` 会另存两张同机位对照图。
 
 ```powershell
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.2.blend --python-exit-code 1 --python 制作/verify_pool.py
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.2.blend --python-exit-code 1 --python 制作/verify_pool.py
 ```
 
-**V1.0.1** 修复移动视角时道路、草坪、球场标线、屋顶和立面重叠造成的闪烁。新工程以自由透视视图打开。原始 `广外大学城校区-场景.blend` 作为首版保留。可查看同机位 [修复前](./成果/视口对照/修复前.png) 和 [修复后](./成果/视口对照/修复后.png) 的工作台预览。
+**V0.1** 修复移动视角时道路、草坪、球场标线、屋顶和立面重叠造成的闪烁。新工程以自由透视视图打开。原始 `广外大学城校区-场景-V0.0.blend` 作为首版保留。可查看同机位 [修复前](./成果/视口对照/修复前.png) 和 [修复后](./成果/视口对照/修复后.png) 的工作台预览。
 
 在 Blender 后台进程中运行以下回归测试，可测量中环东路被草地颜色间歇遮盖的情况。测试只显示底面和中环东路，关闭抗锯齿，用九个连续机位追踪同一批路面采样点。该测试不保存场景。
 
 ```powershell
-blender --background --factory-startup 成果/广外大学城校区-场景-V1.0.2.blend --python-exit-code 1 --python 制作/verify_motion.py
+blender --background --factory-startup 成果/广外大学城校区-场景-V0.2.blend --python-exit-code 1 --python 制作/verify_motion.py
 ```
 
-首个 Git 版本为 [V1.0.0](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/tree/V1.0.0)。后续已完成的场景、脚本和文档修改均通过本仓库跟踪。
+首个 Git 版本为 [V0.0](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/tree/V0.0)，原标签 [V1.0.0](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/tree/V1.0.0) 仍可访问。后续版本见[版本对照](./版本对照.md)。
