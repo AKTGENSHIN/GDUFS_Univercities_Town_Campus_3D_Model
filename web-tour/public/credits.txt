@@ -1,0 +1,21 @@
+漫游广外南 · 校园 V1.0 网页版
+沿用 V1.0 已发布外景。网页版进行了坐标转换、几何分区、植被远景烘焙和实时着色。场景位置参考 Esri、Vantor、Earthstar Geographics 及 GIS User Community。
+
+# 校园植被来源与署名
+
+[Chinese Banyan (Ficus Microcarpa)](https://sketchfab.com/3d-models/chinese-banyan-ficus-microcarpa-2a0dbcdf8f5d48f5ad79987c7a8170ce) 由 [Valery.Li](https://sketchfab.com/Valery.Li) 创作，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。校园模型及含该树的预览图采用改编版本，调整了树干面数、UV 坐标、材质、叶色、尺寸和摆放。
+
+原始模型和许可可对照 [Sketchfab 元数据](https://api.sketchfab.com/v3/models/2a0dbcdf8f5d48f5ad79987c7a8170ce)。导入所用 [Objaverse 收录的 GLB](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-126/2a0dbcdf8f5d48f5ad79987c7a8170ce.glb) 的 SHA-256 为 `52766306e1024c688a2044e2356febd6b64b98f88271ac3963907016ddc33403`。保留叶簇、气根的原图和透明通道。作者未参与本校园模型的制作。
+
+## 其他开放模型
+
+以下各项均为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。Poly Haven 模型遵循[网站的素材许可](https://polyhaven.com/license)。许可仅指相应素材。
+
+| 来源与作者 | 校园原型 | 用途 |
+|---|---|---|
+| [Tree Small 02](https://polyhaven.com/a/tree_small_02) · Rico Cilliers | street、avenue | 细枝阔叶行道树、生活区较密树列、正门广场新植树 |
+| [Island Tree 01](https://polyhaven.com/a/island_tree_01) 和 [Island Tree 02](https://polyhaven.com/a/island_tree_02) · Rob Tuytel、Rico Cilliers | island、broad | 滨水斜干、低分叉的展冠树 |
+| [Jacaranda Tree](https://polyhaven.com/a/jacaranda_tree) · Rob Tuytel、Rico Cilliers | jacaranda | 绿叶期疏冠大树 |
+| [Searsia burchellii](https://polyhaven.com/a/searsia_burchellii) 和 [Searsia lucida](https://polyhaven.com/a/searsia_lucida) · James Ray Cock、Jenelle van Heerden | shrub_a、shrub_b | 低矮灌丛、湖岸绿篱 |
+| [Scots Pine](https://tevy.dev/models/scots-pine) · tevy | pine | 疏层针叶树 |
+| [Washingtonia robusta — Miami Fan Palm Trio](https://willitblender.dev/assets/01445efe-5024-4977-974b-4f04e582e1f6) · WillItBlender | palm_tall、palm_medium | 高、低两种扇叶棕榈 |

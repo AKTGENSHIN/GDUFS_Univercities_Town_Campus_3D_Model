@@ -1,0 +1,6 @@
+.work/
+node_modules/
+public/data/
+public/vendor/
+*.local.txt
+漫游广外南-扫码游览.png

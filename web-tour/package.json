@@ -1,0 +1,17 @@
+{
+  "name": "gdufs-campus-walk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs --lan",
+    "assets": "node tools/assets.mjs",
+    "bake": "node tools/bake.mjs",
+    "test": "node tools/test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.55.0",
+    "qrcode-generator": "1.4.4",
+    "sharp": "0.34.3",
+    "three": "0.180.0"
+  }
+}

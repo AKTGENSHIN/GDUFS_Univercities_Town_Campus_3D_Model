@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#124542">
+  <meta name="description" content="从大学城校区正门出发，漫步广东外语外贸大学南校区。">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>漫游广外南 · 广东外语外贸大学大学城校区</title>
+</head>
+<body>
+  <svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.9 2.9 0 0 1 5.7.6c0 2.2-2.9 2.2-2.9 4.4m0 2.7v.1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5M9 20v-5H4"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12m-12 0L18 6"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="centre" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/></symbol>
+  </svg>
+  <main>
+    <canvas id="world" aria-label="校园第一人称视野，使用方向键移动、拖动环视"></canvas>
+    <div class="shade"></div>
+    <div id="hud">
+      <header>
+        <div class="brand"><img src="mark.svg" alt=""><div><h1>漫游广外南</h1><span>GDUFS &nbsp; / &nbsp; CAMPUS WALK</span></div></div>
+        <nav>
+          <button class="map-btn" id="openMap" title="校园地图 (M)"><svg><use href="#book"/></svg><span>校园地图</span><kbd>M</kbd></button>
+          <button class="glass" id="helpBtn" title="操作说明" aria-label="操作说明"><svg><use href="#question"/></svg></button>
+          <button class="glass" id="fullscreen" title="全屏 (F)" aria-label="全屏切换"><svg><use href="#expand"/></svg></button>
+        </nav>
+      </header>
+      <div class="compass" aria-hidden="true"><canvas id="scale"></canvas><i></i></div>
+      <div class="location">
+        <button id="mini" title="打开地图" aria-label="打开校园地图"><canvas id="radar" width="360" height="360"></canvas><b>N</b></button>
+        <div class="place">
+          <div class="eyebrow"><svg><use href="#pin"/></svg><span id="near">当前位置</span><em></em><span id="counter">01 / 12</span></div>
+          <h2 id="placeName" aria-live="polite"></h2>
+          <div class="switch">
+            <button id="previous" aria-label="上一站" title="上一站 (Q)"><svg><use href="#prev"/></svg></button>
+            <button id="nextStop" aria-label="下一站" title="下一站 (E)"><svg><use href="#next"/></svg></button>
+            <button id="reset" title="回到当前地点 (R)" aria-label="回到当前地点"><svg><use href="#centre"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="hints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span><kbd>Shift</kbd> 快走</span>
+        <span><svg><use href="#mouse"/></svg><span id="mouseHint">拖动环视</span></span><button id="hide" title="隐藏界面 (H)" aria-label="隐藏界面"><svg><use href="#eye"/></svg></button>
+      </div>
+      <div id="stick"><span></span><i></i></div>
+      <div id="touchHint">左侧移动 · 右侧环视</div>
+    </div>
+    <button id="show" aria-label="显示界面" title="显示界面 (H)" class="glass"><svg><use href="#eye"/></svg></button>
+    <div id="aim"></div>
+    <div id="loading">
+      <div><img src="mark.svg" alt=""><h2>漫游广外南</h2><p>广东外语外贸大学 · 大学城校区</p>
+        <div id="meter"><i></i></div><div id="status" role="status">正在加载校园场景</div>
+        <button id="retry" hidden>重新加载</button>
+      </div>
+    </div>
+    <div id="message" role="status"></div>
+  </main>
+  <dialog id="map">
+    <div class="paper">
+      <div class="atlas"><div id="plan">
+        <img src="data/map.webp" alt="广外大学城校区俯视图">
+        <div id="me"></div>
+      </div><span class="north">↑ N</span><div class="ruler">100 m</div></div>
+      <section>
+        <div class="topLine"><h2>校园地图</h2><button class="dismiss" aria-label="关闭地图"><svg><use href="#close"/></svg></button></div>
+        <p>选一个地点，或轻点地图上的道路前往。</p>
+        <div id="stops"></div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="help">
+    <section>
+      <div class="topLine"><h2>漫游指南</h2><button class="dismiss" aria-label="关闭说明"><svg><use href="#close"/></svg></button></div>
+      <p>从校名石两侧绕过门岗，沿红砖步道走向图书馆。也可以打开地图，直接去湖边或生活区。</p>
+      <dl>
+        <dt>步行与快走</dt><dd>W A S D 或方向键，按住 Shift 快走</dd>
+        <dt>环视</dt><dd>鼠标拖动，单击画面跟随鼠标，Esc 释放</dd>
+        <dt>手机操作</dt><dd>左下摇杆移动，右手滑动转向</dd>
+        <dt>切换地点</dt><dd>M 地图　Q / E 上一站与下一站　R 归位</dd>
+        <dt>画面</dt><dd>F 全屏　H 隐藏或显示界面</dd>
+      </dl>
+      <details><summary>关于模型与素材</summary>
+        <p>本次漫游基于 <a href="https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/tag/V1.0" target="_blank" rel="noopener">校区室外模型 V1.0</a>。地形和建筑细节含估算，限虚拟游览。</p>
+        <p>榕树 <a href="https://sketchfab.com/3d-models/chinese-banyan-ficus-microcarpa-2a0dbcdf8f5d48f5ad79987c7a8170ce" target="_blank" rel="noopener">Chinese Banyan</a> 由 Valery.Li 创作，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 改编，调整了网格、贴图、材质、尺寸与摆放。<a href="credits.txt" target="_blank">完整署名</a> · <a href="vendor/THREE-LICENSE.txt" target="_blank">Three.js</a></p>
+      </details>
+    </section>
+  </dialog>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 校园外景的 Blender 工程，覆盖教学区、行政区、体育区、宿舍生活区以及连接各区域的道路与水系。按米制搭建，1 个 Blender 单位对应 1 米。建筑高度、背立面、岸坡和部分改造细节由照片估算，精度适合场景展示和取景。
 
+**[漫游广外南 · Three.js 网页版](./web-tour/)**　从 V1.0 构建第一人称室外漫游，支持键鼠、手机摇杆和校园地图。网页目录提供本机运行、临时分享和资源构建说明。
+
 **[下载 V1.0 完整 Blender 工程（127.00 MiB）](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/download/V1.0/GDUFS-University-Town-Campus-V1.0.blend)** · [GitHub Release](https://github.com/AKTGENSHIN/GDUFS_University_Town_Campus_3D_Model/releases/tag/V1.0) · [版本对照](./版本对照.md)
 
 V1.0 是校园室外场景的正式发布里程碑。全校各处细节尚未逐一实测。本版修复正门旁被灰色铺面截断的砖带和路缘，完善弧形雨棚与静态外壳，给贝岗街景增添蓝伞、货台、单车、路灯和花箱。街景摆放按画面估算，原有 279 个机位全部保留。
