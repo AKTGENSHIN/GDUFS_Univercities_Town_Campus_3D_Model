@@ -1,0 +1,896 @@
+{
+  "revision": "V0.0.14",
+  "review": "独立抽查与重开通过，发布状态以仓库 Releases 为准",
+  "source": {
+    "path": "成果/广外大学城校区-场景-V0.0.13.blend",
+    "bytes": 103808484,
+    "sha256": "dc93073a51f9ab98038b3d4c0bd5a202bed5d80897ff4094c75b03f8c331188a"
+  },
+  "candidate": {
+    "path": "成果/广外大学城校区-场景-V0.0.14.blend",
+    "bytes": 132962662,
+    "sha256": "cf4970bddbd8433974f393b8cb2a83abe6ef782c05967c61418e21389bd943a0"
+  },
+  "blender": "5.3.1",
+  "reopen_passes": 2,
+  "scene": {
+    "original": 9453,
+    "final_objects": 9457,
+    "matchedText": 124,
+    "packedFonts": 0,
+    "packedImages": 42,
+    "cameras": 279,
+    "timeline": 279,
+    "viewport": {
+      "type": "SOLID",
+      "light": "STUDIO",
+      "color_type": "TEXTURE",
+      "studio_light": "Default",
+      "show_cavity": false,
+      "show_shadows": false,
+      "show_object_outline": false,
+      "show_specular_highlight": true
+    },
+    "clip": [
+      1.0,
+      4500.0
+    ],
+    "verified": [
+      "cameras",
+      "timeline",
+      "active",
+      "frame",
+      "images",
+      "views",
+      "lights",
+      "render"
+    ],
+    "camera_sha256": "74a65dce1c44f63ca98f2ed9a2f4465aa5b718d81c2f5553ef171c2daff0f71d",
+    "paired": 24,
+    "poses": 45,
+    "linked": 0,
+    "drivers": 0
+  },
+  "independent_checks": {
+    "cam_hash": true,
+    "markers_hash": true,
+    "current": true,
+    "asset_hash": true,
+    "characters": true,
+    "lights": true
+  },
+  "original_objects_moved": 0,
+  "old_meshes_with_new_polygon_counts": 17,
+  "new_meshes": 4,
+  "new_faces": 6114,
+  "image_bundle_sha256": "694c2cc0239231d196ef20cf840db70df49a8cfc26d2c676349f17190b940c6c",
+  "geometry": {
+    "baseline": {
+      "visible_objects": 8890,
+      "nonplanar": 544864,
+      "hidden": 149,
+      "foliage_instances": 3098,
+      "foliage_faces": 82593727,
+      "total_faces": 93668143,
+      "test_faces": 1491087
+    },
+    "candidate": {
+      "visible_objects": 9014,
+      "nonplanar": 544872,
+      "hidden": 153,
+      "foliage_instances": 3098,
+      "foliage_faces": 82593727,
+      "total_faces": 94051818,
+      "test_faces": 1492823
+    },
+    "possible_pairs": [
+      296729,
+      278202
+    ],
+    "units": "模型米",
+    "minimum_projected_area": 0.014,
+    "max_gap": 0.016,
+    "warning": "筛查候选含有意叠层和内部接缝，不等于缺陷数"
+  },
+  "test": {
+    "views": 45,
+    "frames": 90,
+    "clip": [
+      1,
+      4500
+    ],
+    "criteria": "五帧 RGB 任一通道极差大于 0.08。铺地排除距拼色边界不超过 0.25 模型米的 3 个点。",
+    "mode": "Blender Workbench STUDIO MATERIAL, AA off",
+    "rows": [
+      {
+        "id": "A0",
+        "group": "语心广场",
+        "distance": "近",
+        "isolated_meshes": 2,
+        "pointset_sha256": "c42dc433a81b06b9b6c25a6ab9adca1b16683bfb2bdf6f31835ccc4ffcb04c5d",
+        "raw_valid_before_after": [
+          16148,
+          1,
+          1
+        ],
+        "sampled": 16145,
+        "old_flags": 0,
+        "new_flags": 0,
+        "independent_sampled": 2451,
+        "independent_old_flags": 0,
+        "independent_new_flags": 0,
+        "independent_new_max": 0.0078432,
+        "frame_pair_set_sha256": "4ab983bf679de36658071c03cd6443f1da2b93dd605a2901475e145374654a35"
+      },
+      {
+        "id": "A1",
+        "group": "语心广场",
+        "distance": "中",
+        "isolated_meshes": 2,
+        "pointset_sha256": "c42dc433a81b06b9b6c25a6ab9adca1b16683bfb2bdf6f31835ccc4ffcb04c5d",
+        "raw_valid_before_after": [
+          16392,
+          797,
+          1
+        ],
+        "sampled": 16389,
+        "old_flags": 796,
+        "new_flags": 0,
+        "independent_sampled": 2500,
+        "independent_old_flags": 121,
+        "independent_new_flags": 0,
+        "independent_new_max": 0.0078431,
+        "frame_pair_set_sha256": "f4d05f79b7a7a2df26492bb3c344ce0fe3382703257e9e5f44f0b79ff2514076"
+      },
+      {
+        "id": "A2",
+        "group": "语心广场",
+        "distance": "远",
+        "isolated_meshes": 2,
+        "pointset_sha256": "c42dc433a81b06b9b6c25a6ab9adca1b16683bfb2bdf6f31835ccc4ffcb04c5d",
+        "raw_valid_before_after": [
+          16392,
+          8859,
+          0
+        ],
+        "sampled": 16389,
+        "old_flags": 8857,
+        "new_flags": 0,
+        "independent_sampled": 2499,
+        "independent_old_flags": 1314,
+        "independent_new_flags": 0,
+        "independent_new_max": 0.0078431,
+        "frame_pair_set_sha256": "facdd53c2f784b299d63ec046973d713b70dcd3d9c46bab39f2af5edaea21ad8"
+      },
+      {
+        "id": "B0",
+        "group": "博学楼转角",
+        "distance": "近",
+        "isolated_meshes": 1,
+        "pointset_sha256": "837f77695a97e45ed69b370d14235b3333c8260147aee419a11fdb8c851a59b3",
+        "raw_valid_before_after": [
+          18914,
+          15229,
+          0
+        ],
+        "sampled": 18914,
+        "old_flags": 15229,
+        "new_flags": 0,
+        "independent_sampled": 2500,
+        "independent_old_flags": 2030,
+        "independent_new_flags": 0,
+        "independent_new_max": 0.0117647,
+        "frame_pair_set_sha256": "d0d33c7d45fff57cc5ee230ba83111784ec14d577f0d4369f33680df771ca125"
+      },
+      {
+        "id": "B1",
+        "group": "博学楼转角",
+        "distance": "中",
+        "isolated_meshes": 1,
+        "pointset_sha256": "837f77695a97e45ed69b370d14235b3333c8260147aee419a11fdb8c851a59b3",
+        "raw_valid_before_after": [
+          18914,
+          14549,
+          0
+        ],
+        "sampled": 18914,
+        "old_flags": 14549,
+        "new_flags": 0,
+        "independent_sampled": 2500,
+        "independent_old_flags": 1933,
+        "independent_new_flags": 0,
+        "independent_new_max": 0.0078431,
+        "frame_pair_set_sha256": "aa4ad8abe7c4966e58795100baae57a96eaffa98ebb4331d58c76d08b99f2346"
+      },
+      {
+        "id": "B2",
+        "group": "博学楼转角",
+        "distance": "远",
+        "isolated_meshes": 1,
+        "pointset_sha256": "837f77695a97e45ed69b370d14235b3333c8260147aee419a11fdb8c851a59b3",
+        "raw_valid_before_after": [
+          18914,
+          8154,
+          0
+        ],
+        "sampled": 18914,
+        "old_flags": 8154,
+        "new_flags": 0,
+        "independent_sampled": 2500,
+        "independent_old_flags": 1094,
+        "independent_new_flags": 0,
+        "independent_new_max": 0.0078431,
+        "frame_pair_set_sha256": "737a8c3eeca674c1af88cf7f808322dc698115641247d5b5ce930d9b7d6a6234"
+      },
+      {
+        "id": "C0",
+        "group": "看台南端",
+        "distance": "近",
+        "isolated_meshes": 1,
+        "pointset_sha256": "7912e434a8eb69ab872e267d0e9a8be5016208426d4235b61d413ce753c0dd26",
+        "raw_valid_before_after": [
+          5985,
+          2778,
+          0
+        ],
+        "sampled": 5985,
+        "old_flags": 2778,
+        "new_flags": 0,
+        "independent_sampled": 2500,
+        "independent_old_flags": 1166,
+        "independent_new_flags": 0,
+        "independent_new_max": 0.0196078,
+        "frame_pair_set_sha256": "2026625cde42a0bcc36f23a49ebc0e8103bff150304a0d25091e183559bcea8e"
+      },
+      {
+        "id": "C1",
+        "group": "看台南端",
+        "distance": "中",
+        "isolated_meshes": 1,
+        "pointset_sha256": "7912e434a8eb69ab872e267d0e9a8be5016208426d4235b61d413ce753c0dd26",
+        "raw_valid_before_after": [
+          5985,
+          4020,
+          0
+        ],
+        "sampled": 5985,
+        "old_flags": 4020,
+        "new_flags": 0,
+        "independent_sampled": 2500,
+        "independent_old_flags": 1694,
+        "independent_new_flags": 0,
+        "independent_new_max": 0.0117647,
+        "frame_pair_set_sha256": "e64a74cab55408f592ccefb9f8afbe033e34c4cbc7db960044b038861c6bc791"
+      },
+      {
+        "id": "C2",
+        "group": "看台南端",
+        "distance": "远",
+        "isolated_meshes": 1,
+        "pointset_sha256": "7912e434a8eb69ab872e267d0e9a8be5016208426d4235b61d413ce753c0dd26",
+        "raw_valid_before_after": [
+          5985,
+          3522,
+          0
+        ],
+        "sampled": 5985,
+        "old_flags": 3522,
+        "new_flags": 0,
+        "independent_sampled": 2500,
+        "independent_old_flags": 1482,
+        "independent_new_flags": 0,
+        "independent_new_max": 0.0078431,
+        "frame_pair_set_sha256": "e9c8bb33c8ebd5523576a752a56703fd9b6f9055beded65d0dd9a3c0bad7c216"
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "index": 1,
+      "title": "语心广场 · 十字铺装",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.010835,
+        0.01092
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        1.0,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 2,
+      "title": "语心广场 · 斜向拼花",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.008504,
+        0.007568
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.11999999731779099,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 3,
+      "title": "博学楼庭院 · 橙色转角",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.013555,
+        0.012413
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        1.0,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 4,
+      "title": "主体育场 · 看台南端",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.007319,
+        0.00653
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.009999999776482582,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 5,
+      "title": "办公区 · 上广场",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.012912,
+        0.013093
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.11999999731779099,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 6,
+      "title": "办公区 · 横庭",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.014109,
+        0.014347
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.11999999731779099,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 7,
+      "title": "办公区 · 远距检查",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.014047,
+        0.013319
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        1.0,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 8,
+      "title": "语心湖 · 圆台收边",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.012193,
+        0.012326
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.07500000298023224,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 9,
+      "title": "博学楼 · 转角近景",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.011766,
+        0.007718
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.05000000074505806,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 10,
+      "title": "博学楼 · 侧面檐带",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.009043,
+        0.00846
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.05000000074505806,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 11,
+      "title": "主体育场 · 看台北端",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.009321,
+        0.007107
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.009999999776482582,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 12,
+      "title": "主体育场 · 外侧平台",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.007125,
+        0.007026
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.019999999552965164,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 13,
+      "title": "体育馆 · 前场拼砖",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.007158,
+        0.007207
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.029999999329447746,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 14,
+      "title": "体育馆 · 北檐卷边",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.002976,
+        0.002972,
+        0.005472,
+        0.004656
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.05000000074505806,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF",
+      "detail_overlap_sq_m": [
+        0.494050411,
+        0.0
+      ]
+    },
+    {
+      "index": 15,
+      "title": "图书馆 · 挑檐铝板",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.00368,
+        0.003661,
+        0.005162,
+        0.004092
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.05000000074505806,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF",
+      "detail_overlap_sq_m": [
+        0.062997437,
+        0.0
+      ]
+    },
+    {
+      "index": 16,
+      "title": "凤鸣会堂 · 檐板交接",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.002619,
+        0.002621,
+        0.004466,
+        0.003348
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.05000000074505806,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF",
+      "detail_overlap_sq_m": [
+        0.711830125,
+        2.7095e-05
+      ]
+    },
+    {
+      "index": 17,
+      "title": "崇实楼 · 东段转角",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.008168,
+        0.007908
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.05000000074505806,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 18,
+      "title": "校医院 · 墙面收边",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.003024,
+        0.00301,
+        0.005614,
+        0.004371
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.05000000074505806,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF",
+      "detail_overlap_sq_m": [
+        2.366728736,
+        2.804e-06
+      ]
+    },
+    {
+      "index": 19,
+      "title": "风采园 · 临街墙面",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.011849,
+        0.011537
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.03999999910593033,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 20,
+      "title": "德馨楼 · 弧形檐头",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.003615,
+        0.003595,
+        0.004717,
+        0.004092
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.029999999329447746,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF",
+      "detail_overlap_sq_m": [
+        0.11086,
+        0.0
+      ]
+    },
+    {
+      "index": 21,
+      "title": "西体育场 · 草坪边带",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.012624,
+        0.012748
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        1.0,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "OFF"
+    },
+    {
+      "index": 22,
+      "title": "街头摊景 · 整组",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.002972,
+        0.00555
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.07999999821186066,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "8"
+    },
+    {
+      "index": 23,
+      "title": "街头摊景 · 饮品车",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.002758,
+        0.005855
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.07999999821186066,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "8"
+    },
+    {
+      "index": 24,
+      "title": "街头摊景 · 餐车近景",
+      "view_settings_equal": true,
+      "mean_delta_to_raw": [
+        0.002721,
+        0.006589
+      ],
+      "size": [
+        1190,
+        700
+      ],
+      "near_far": [
+        0.07999999821186066,
+        4500.0
+      ],
+      "studio": "STUDIO",
+      "color": "MATERIAL",
+      "aa": "8"
+    }
+  ],
+  "review_materials": [
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/图册/01-三处闪烁反馈.jpg",
+      "bytes": 1636558,
+      "sha256": "beffa35bbc0d26366197f3ac20669e6badf17175dc061e444dbc0b1700951d97"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/图册/02-办公区与湖畔.jpg",
+      "bytes": 2572753,
+      "sha256": "2dc754c4eaadebbe2b75309ee2a074d6772f78699dd410e7e75b177b981f0d76"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/图册/03-博学楼与看台.jpg",
+      "bytes": 1381129,
+      "sha256": "a71e8e6e207d1edf74a589255e13cc1a0dbdb71e6a2cae78ebf2c9be669d2c3c"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/图册/04-铺砖与檐板.jpg",
+      "bytes": 1059445,
+      "sha256": "a7575a81cb3baa55e6573b8124309b33cf0de3dee28a2973b7e64d38b6b28881"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/图册/05-墙面收口.jpg",
+      "bytes": 1249625,
+      "sha256": "c16c14db7f51747ef521190826121efcbc3d2b1dfd429d7d44773eb30729bc19"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/图册/06-草坪与街头摊景.jpg",
+      "bytes": 1165701,
+      "sha256": "7caee2f99d9dfe3937de07243369431785e5f1ebb6092decb6e81c8ea8a30c6a"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/审核.html",
+      "bytes": 8119,
+      "sha256": "6ede6a66afdea15edf8a0a02a78cbeec754abc53a45f0c1bc771858b06c39d7b"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/抽检/A0.jpg",
+      "bytes": 651173,
+      "sha256": "6bc337507e306846fd40fcf2a7adfbcbf7cde9dd5ad18625165371f74cd4f50e"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/抽检/A1.jpg",
+      "bytes": 636819,
+      "sha256": "8240e6be36e7be37c9b4f842b606a68cac182c87e84364c0ab798f26d298aa20"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/抽检/A2.jpg",
+      "bytes": 671926,
+      "sha256": "57b5c98bec673a52e92e31609f7c672e446ac65a2cbe73e1afb8dfbcd3a25e13"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/抽检/B0.jpg",
+      "bytes": 303954,
+      "sha256": "5f75118478cadbd1e71324fa1422cbb2fcb18eb659110c8aa94550aeb9a04436"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/抽检/B1.jpg",
+      "bytes": 328397,
+      "sha256": "32f69f6ca4be38cb41c3822a8b476e6125de5934de2522c3fc46c154df59b336"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/抽检/B2.jpg",
+      "bytes": 316620,
+      "sha256": "b68d08f339edaaa9fffa733878ec7076011d768a8dfa006b481aac1cc99d51ce"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/抽检/C0.jpg",
+      "bytes": 348442,
+      "sha256": "02c89de6ee7e4f7379b4b0833d8273d80431e631e8c5a2863df7885e8f33f531"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/抽检/C1.jpg",
+      "bytes": 463794,
+      "sha256": "9fbc4c211f9c4751cf3bfd4335dbea5974598eb88f3c24758b743bcea03e469a"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/抽检/C2.jpg",
+      "bytes": 419607,
+      "sha256": "9c127fe7aacec9355002bc387885df8e48794908c2ecd7cbaf961f9e8ef6a278"
+    },
+    {
+      "path": "成果/V0.0.14-表面与摊景审核/独立复查.md",
+      "bytes": 3038,
+      "sha256": "058fdd09fe44d3dc3555a0e1b28f87c5543a5ea685a5c3e461eb7b2cf580e313"
+    },
+    {
+      "path": "成果/广外大学城校区-场景-V0.0.14-修改记录.md",
+      "bytes": 8209,
+      "sha256": "a55e2e8ec382e0cfc1104deb5f89920b19cf8a06abedf2fbbc72c754f1b6429b"
+    }
+  ],
+  "release_asset": {
+    "name": "GDUFS-University-Town-Campus-V0.0.14.blend",
+    "bytes": 132962662,
+    "sha256": "cf4970bddbd8433974f393b8cb2a83abe6ef782c05967c61418e21389bd943a0"
+  }
+}
