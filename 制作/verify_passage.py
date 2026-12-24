@@ -1,5 +1,5 @@
 """从保存后的校区实网格复查中环东路双洞及两侧共五个出入口。
-blender -b 校区.blend --python-exit-code 1 --python 制作/verify_passage.py -- 成果/通道自检.json
+blender -b 校区.blend --python-exit-code 1 --python 制作/verify_passage.py -- 成果/V0.9-通道自检.json
 与生成脚本独立，检测区间按 A01 的广场、洞口和两组上街位置划定。
 """
 from collections import deque

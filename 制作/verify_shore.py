@@ -1,5 +1,5 @@
 """从保存后的网格检查教学区湖岸。用法同 verify_roads.py，依赖 Shapely 2.x。
-blender -b --factory-startup 工程.blend --python-exit-code 1 --python 制作/verify_shore.py -- 成果/湖岸自检.json
+blender -b --factory-startup 工程.blend --python-exit-code 1 --python 制作/verify_shore.py -- 成果/V0.9-湖岸自检.json
 """
 from pathlib import Path
 import json

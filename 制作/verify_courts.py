@@ -1,5 +1,5 @@
 """在 Blender 后台检查南苑楼间球场。读取保存后的世界坐标，不改动文件。
-blender -b --factory-startup 工程.blend --python-exit-code 1 --python 制作/verify_courts.py -- 成果/球场自检.json
+blender -b --factory-startup 工程.blend --python-exit-code 1 --python 制作/verify_courts.py -- 成果/V0.9-球场自检.json
 """
 from pathlib import Path
 import json

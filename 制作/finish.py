@@ -110,7 +110,7 @@ def render_views():
         if key not in cams:continue
         scene.frame_set(list(cams.keys()).index(key)+1);scene.camera=cams[key];w,h=pref[key];scene.render.resolution_x=w;scene.render.resolution_y=h
         scene.render.resolution_percentage=49 if preview else 100
-        dest=SRC/'检查' if preview else OUT/'渲染图'
+        dest=SRC/'检查' if preview else OUT/'V0.9-渲染图'
         dest.mkdir(exist_ok=True)
         scene.render.filepath=str(dest/(key+'.png' if preview else cams[key].name+'.png'))
         log('Rendering',key);bpy.ops.render.render(write_still=True);log('Rendered',key)

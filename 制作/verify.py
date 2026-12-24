@@ -90,5 +90,9 @@ if s.get('广外表面修复') in ('V1.0.5','V1.0.6','V1.0.7','V1.0.8','V1.0.9')
         (o.name,o.location.z) for o in circle]
     z['近景']={'灯具套数':lights,'湖畔圆台花坛株数':len(circle),
               '桥侧植株':json.loads(s['植被校核'])['桥栏花篮']}
-Path(data.filepath).with_name('工程自检.json').write_text(json.dumps(z,ensure_ascii=False,indent=2),encoding='utf8')
+# Preserve the historic version stored by Blender. Only name the output after the file.
+import re
+_report_version=re.search(r'-(V[0-9]+[.][0-9]+)(?=-|[.]blend$)',Path(data.filepath).name)
+_report_prefix=_report_version[1]+'-' if _report_version else ''
+Path(data.filepath).with_name(_report_prefix+'工程自检.json').write_text(json.dumps(z,ensure_ascii=False,indent=2),encoding='utf8')
 print('PASS',len(data.meshes),len(s.objects),len(data.materials))

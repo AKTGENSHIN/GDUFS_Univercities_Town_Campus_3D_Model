@@ -13,6 +13,8 @@ if not bpy.app.background:
 
 s = bpy.context.scene
 version = s['广外表面修复']
+# The stored version remains the input for historical checks.
+output_version = {f'V1.0.{i}': f'V0.{i}' for i in range(11)}.get(version, version)
 pool = s.objects['游泳场 | 双池、分道与出发台']
 view = next(a.spaces.active for a in bpy.data.screens['Layout'].areas if a.type=='VIEW_3D')
 # 让后台 Workbench 使用已保存的 Layout 视口设置和修改器状态。
@@ -70,7 +72,7 @@ if 'previews' in sys.argv:
     dest.mkdir(exist_ok=True)
     for d, label in ((287.55,'游泳场'),(800.,'游泳场远景')):
         pose(d,0,736,560)
-        render(dest/(label+'-'+version+'.png'))
+        render(dest/(label+'-'+output_version+'.png'))
 
 # 每 25 厘米采样，避开池边、梯子、出发台和东池遮棚的投影。
 # 远处多个位置可落在同一像素上，计数表示模型位置而非独立像素。

@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>广外大学城 · V0.0.14 画面对照</title>
+<title>广外大学城 · V0.14 画面对照</title>
 <style>
 *{box-sizing:border-box}body{background:#f1f5f4;margin:0;font:17px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#143041}main{max-width:1060px;margin:auto;padding:0 16px 60px}header{background:#123244;color:white;padding:32px 24px;border-radius:0 0 20px 20px}header small{color:#9ae3cc}h1{font-size:clamp(23px,5vw,38px);margin:8px 0}p{margin:8px 0 12px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}a{color:#006557;text-underline-offset:4px}nav a{padding:6px 12px;border-radius:10px;background:#dceee8;text-decoration:none}section{margin:24px 0;padding:16px;background:white;border:1px solid #dfe8e4;border-radius:14px}h2{margin:0 0 8px;font-size:23px}figure{margin:0}img{width:100%;height:auto;display:block}.labels{display:grid;grid-template-columns:1fr 1fr;color:white;font-size:15px;font-weight:bold;text-align:center}.labels span{padding:7px;background:#99401d}.labels span+span{background:#006d62}select,input{font:inherit;accent-color:#006d62}select{background:white;color:inherit;padding:7px;border:1px solid #7c9b96;border-radius:6px;max-width:100%}.stage{aspect-ratio:1860/550;overflow:hidden;background:#203946;display:block}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0}.controls input{flex:1;min-width:120px}#counts{font-weight:bold}small{color:#42606c}summary{cursor:pointer}li{margin-bottom:4px}footer{font-size:14px}section>a{display:block;margin-top:10px}@media(max-width:640px){main{padding:0 8px 25px}section{padding:10px}header{padding:20px 14px}body{font-size:15px}.labels{font-size:13px}h2{font-size:20px}nav{display:grid;grid-template-columns:1fr 1fr}nav a{font-size:14px;padding:7px}select{width:100%}}
 </style></head><body><main id="top">
-<header><small>广东外语外贸大学 · 大学城校区　 / 　V0.0.14</small><h1>铺地、外墙与看台闪烁修复</h1><p>左侧为 V0.0.13，右侧为 V0.0.14。两侧使用相同机位和光照。第六册另含新增街头餐车。</p></header>
+<header><small>广东外语外贸大学 · 大学城校区　 / 　V0.14</small><h1>铺地、外墙与看台闪烁修复</h1><p>左侧为 V0.13，右侧为 V0.14。两侧使用相同机位和光照。第六册另含新增街头餐车。</p></header>
 <nav><a href="#p1">01　三处闪烁反馈</a><a href="#p2">02　办公区与湖畔</a><a href="#p3">03　博学楼与看台</a><a href="#p4">04　铺砖与檐板</a><a href="#p5">05　墙面收口</a><a href="#p6">06　草坪与街头摊景</a></nav>
 <section><h2>移动视角抽检</h2><p>选择部位和距离，拖动滑块查看五个连续视角。点击画面可放大五帧对照。</p>
 <div class="controls"><select aria-label="选择位置与距离" id="which"><option value="0" >语心广场 · 近景</option><option value="1" >语心广场 · 中景</option><option value="2" selected>语心广场 · 远景</option><option value="3" >博学楼橙色转角 · 近景</option><option value="4" >博学楼橙色转角 · 中景</option><option value="5" >博学楼橙色转角 · 远景</option><option value="6" >主体育场看台 · 近景</option><option value="7" >主体育场看台 · 中景</option><option value="8" >主体育场看台 · 远景</option></select><input aria-label="画面编号" type="range" id="frame" min="0" max="4" value="2" step="1"><output id="t">3 / 5</output></div>
-<div class="labels"><span>改前 · V0.0.13</span><span>改后 · V0.0.14</span></div>
+<div class="labels"><span>改前 · V0.13</span><span>改后 · V0.14</span></div>
 <a class="stage" id="open" href="抽检/A2.jpg" style="margin:0"><img alt="五帧同机位对照" id="strip" src="抽检/A2.jpg" style="transform:translateY(-40%)"></a>
 <p id="counts">五帧跳色样点　8,857 → 0 / 16,389</p>
 <small>采用 Blender 后台实体着色，单独显示目标构件。跟踪同一表面点，五帧内任一颜色通道极差大于 0.08 计入。已排除拼色边缘。测量使用原始 PNG，页面 JPG 仅供查看。</small>
@@ -19,7 +19,7 @@
 <section id="p4"><h2>04　铺砖与檐板</h2><p>体育馆前场与北檐、图书馆挑檐、凤鸣会堂檐板。</p><a href="图册/04-铺砖与檐板.jpg"><img loading="lazy" alt="铺砖与檐板，点击放大" src="图册/04-铺砖与檐板.jpg"></a><a href="#top">回到顶部</a></section>
 <section id="p5"><h2>05　墙面收口</h2><p>崇实楼、门诊楼、风采园和德馨楼的墙面交接。</p><a href="图册/05-墙面收口.jpg"><img loading="lazy" alt="墙面收口，点击放大" src="图册/05-墙面收口.jpg"></a><a href="#top">回到顶部</a></section>
 <section id="p6"><h2>06　草坪与街头摊景</h2><p>西体育场草坪边带及三组餐车视图。摊景位置与数量为美术估排。</p><a href="图册/06-草坪与街头摊景.jpg"><img loading="lazy" alt="草坪与街头摊景，点击放大" src="图册/06-草坪与街头摊景.jpg"></a><a href="#top">回到顶部</a></section>
-<footer><p><a href="../广外大学城校区-场景-V0.0.14-修改记录.md">修改记录与来源</a>　 <a href="独立复查.md">独立复查</a>　 <a href="核验.json">核验清单</a></p>
+<footer><p><a href="../广外大学城校区-场景-V0.14-修改记录.md">修改记录与来源</a>　 <a href="独立复查.md">独立复查</a>　 <a href="核验.json">核验清单</a></p>
 原镜头及光照配置保留。图中部分植被改编自 <a href="https://sketchfab.com/Valery.Li">Valery.Li</a> 的 <a href="https://sketchfab.com/3d-models/chinese-banyan-ficus-microcarpa-2a0dbcdf8f5d48f5ad79987c7a8170ce">Chinese Banyan</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），改编内容见修改记录。</footer>
 </main>
 <script>

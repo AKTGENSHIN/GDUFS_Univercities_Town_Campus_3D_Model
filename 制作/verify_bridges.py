@@ -1,5 +1,5 @@
 """语心湖实网格复核。只读当前工程，可在 -- 后指定 JSON 报告。
-blender -b 工程.blend --python-exit-code 1 --python 制作/verify_bridges.py -- 成果/桥梁自检.json
+blender -b 工程.blend --python-exit-code 1 --python 制作/verify_bridges.py -- 成果/V0.9-桥梁自检.json
 使用三座桥在 A01 的既定轴线。移动整桥后需要同步轴线。
 """
 import json

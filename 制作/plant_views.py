@@ -7,6 +7,8 @@ if not bpy.app.background:
     raise RuntimeError('请仅在 Blender 后台模式使用。')
 scene=bpy.context.scene
 version=scene['广外表面修复']
+# The stored version remains the input for historical checks.
+output_version = {f'V1.0.{i}': f'V0.{i}' for i in range(11)}.get(version, version)
 output=Path(__file__).resolve().parents[1]/'成果'/'视口对照'
 output.mkdir(parents=True,exist_ok=True)
 for mark in list(scene.timeline_markers):
@@ -40,5 +42,5 @@ for name,eye,target,lens in [('生活区主路',(579,2360,3.65),(573,2312,4.8),2
     camera.data.lens=lens
     camera.data.clip_start=.6
     camera.data.clip_end=3500
-    scene.render.filepath=str(output/(name+'-'+version+'.png'))
+    scene.render.filepath=str(output/(name+'-'+output_version+'.png'))
     bpy.ops.render.render(write_still=True)
