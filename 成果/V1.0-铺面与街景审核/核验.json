@@ -1,0 +1,283 @@
+{
+  "version": "V1.0",
+  "reviewStatus": "独立复查通过，复查后正式文件已重开，编制清单时未发布",
+  "baseline": {
+    "name": "广外大学城校区-场景-V0.0.14.blend",
+    "sha256": "cf4970bddbd8433974f393b8cb2a83abe6ef782c05967c61418e21389bd943a0",
+    "bytes": 132962662
+  },
+  "model": {
+    "version": "V1.0",
+    "name": "广外大学城校区-场景-V1.0.blend",
+    "blender": "5.3.1",
+    "bytes": 133172638,
+    "sha256": "ede0233575a4536c8449301477410682a1ab15f5db47786d520a2404165e1bd5",
+    "objects": 9474,
+    "cameras": 279,
+    "markers": 279,
+    "originalObjectsUnchangedTransform": true,
+    "meshSignaturesVerified": 9184,
+    "cameraSignature": "b145e947c4f42e3c65659df7ad73ac763bb2db95f2f1218645b8cb3be706bb2d",
+    "timelineSignature": "4c530016056b9d97c745f4a399312aee0f35aa008013fca782b287400693d598",
+    "imageBundle": "f936f59084263027dbfc016ffeb056450dea7ccf8c0410e9954eea0aaf43cac6",
+    "packedImages": 42,
+    "packedFonts": 0,
+    "linkedLibraries": 0,
+    "registeredModules": 0,
+    "objectDrivers": 0,
+    "checked": [
+      "cameras",
+      "timeline",
+      "active",
+      "frame",
+      "images",
+      "views",
+      "lights",
+      "render"
+    ]
+  },
+  "changes": {
+    "baseline_objects": 9457,
+    "objects": 9474,
+    "added": 17,
+    "unique": 9,
+    "new_faces": 14254,
+    "unique_faces": 9126,
+    "new_shaders": 44,
+    "surface": {
+      "patch_area": 1307.13716,
+      "old_grey_replaced": 140.36948,
+      "curb": 21.59404,
+      "brick": 118.04718,
+      "grass": 0.72826,
+      "source_top_faces": 126,
+      "source_vertical_faces": 35,
+      "output_faces": 104,
+      "footprint_delta": 0.0,
+      "overlap": 0.0
+    },
+    "verified": [
+      "cameras",
+      "timeline",
+      "active",
+      "frame",
+      "images",
+      "views",
+      "lights",
+      "render"
+    ],
+    "cameras": 279,
+    "images": 42,
+    "packed_fonts": 0
+  },
+  "solidMotion": {
+    "file": "广外大学城校区-场景-V1.0.blend",
+    "sha256": "ede0233575a4536c8449301477410682a1ab15f5db47786d520a2404165e1bd5",
+    "clip": [
+      1.0,
+      4500.0
+    ],
+    "frames": 35,
+    "series": [
+      {
+        "view": 1,
+        "visible": 757,
+        "stableFace": 491,
+        "maxRange": 0.00784,
+        "over008": 0,
+        "over018": 0
+      },
+      {
+        "view": 3,
+        "visible": 954,
+        "stableFace": 748,
+        "maxRange": 0.00784,
+        "over008": 0,
+        "over018": 0
+      },
+      {
+        "view": 4,
+        "visible": 2322,
+        "stableFace": 1929,
+        "maxRange": 0.00784,
+        "over008": 0,
+        "over018": 0
+      },
+      {
+        "view": 10,
+        "visible": 5699,
+        "stableFace": 3146,
+        "maxRange": 0.01176,
+        "over008": 0,
+        "over018": 0
+      },
+      {
+        "view": 12,
+        "visible": 7694,
+        "stableFace": 3909,
+        "maxRange": 0.02745,
+        "over008": 0,
+        "over018": 0
+      },
+      {
+        "view": 5,
+        "visible": 1664,
+        "stableFace": 744,
+        "maxRange": 0.02353,
+        "over008": 0,
+        "over018": 0
+      },
+      {
+        "view": 7,
+        "visible": 3271,
+        "stableFace": 2459,
+        "maxRange": 0.01569,
+        "over008": 0,
+        "over018": 0
+      }
+    ]
+  },
+  "fixedPoints": {
+    "visible": 22361,
+    "accepted": 13426,
+    "maxRange": 0.02745,
+    "rangeOver008": 0,
+    "scope": "本次铺装、雨棚、外壳及摊景局部实体模式横移抽样，剔除遮挡及轮廓变化"
+  },
+  "cyclesIsolated": [
+    "05",
+    "06",
+    "07"
+  ],
+  "independentReview": {
+    "trianglesChecked": [
+      29828,
+      127
+    ],
+    "nearPairs": [
+      16089,
+      503
+    ],
+    "projectedOverlapsOverThreshold": [
+      0,
+      0
+    ],
+    "distanceThreshold": 0.0001,
+    "projectedAreaThreshold": 1e-06
+  },
+  "framePairs": [
+    {
+      "group": "01",
+      "pairCameraDigest": "dfabf24823a84dc0be179c4be732c3450304d226f63278f015bfbd33106baa60",
+      "changed": true
+    },
+    {
+      "group": "02",
+      "pairCameraDigest": "2e0311579eec97f6b8bda5a1ab73d02c90e86eb82525404a1bdbb6237a246c75",
+      "changed": true
+    },
+    {
+      "group": "03",
+      "pairCameraDigest": "fa283f8176adee3316e350e054ad7fb9adce52268439a24ad7b9534af1ffeb94",
+      "changed": true
+    },
+    {
+      "group": "04",
+      "pairCameraDigest": "94465d4dbd505415019960110bb4907b94e6861b5f1e8def6061cf2c02892653",
+      "changed": true
+    },
+    {
+      "group": "05",
+      "pairCameraDigest": "24fd90197c410413ba40fd513f712eae6adb013e887b9f3c4012d806ddcde3be",
+      "changed": true
+    },
+    {
+      "group": "06",
+      "pairCameraDigest": "2e0bf998ad9b133fd6194237bbc85bf8c156729e32ce6507a74448d84323858e",
+      "changed": true
+    },
+    {
+      "group": "07",
+      "pairCameraDigest": "5c6251d248a2236d45d95fbaf38d66104d72787151a01316b76f83749514ddec",
+      "changed": true
+    },
+    {
+      "group": "08",
+      "pairCameraDigest": "2dcca45ddfeb2ffedc90f13787f998d68eabdb05787135f34a4f48a570e1b9dd",
+      "changed": true
+    },
+    {
+      "group": "09",
+      "pairCameraDigest": "316e99a7b0f0d5e3372cd75d9b8d1b273f0281f8225ecf0aeed983bc95158fb0",
+      "changed": true
+    },
+    {
+      "group": "10",
+      "pairCameraDigest": "05c25432adfa710e8c1f3951342ee162a97aee04d75c9ceef2ba26a1b8b604e2",
+      "changed": true
+    },
+    {
+      "group": "11",
+      "pairCameraDigest": "acf4f6c99743af69a46800dc8b8b453692818a44c25c044d438055c5e381f686",
+      "changed": true
+    },
+    {
+      "group": "12",
+      "pairCameraDigest": "f9be0782b6b9b4b7577e0478912a34393c21d9b53200bee5f0c4cb227ef41710",
+      "changed": true
+    },
+    {
+      "group": "13",
+      "pairCameraDigest": "851b469d217af6c5fef6b0aafa7e662848d2027d2113768387f5269935eafbe4",
+      "changed": true
+    },
+    {
+      "group": "14",
+      "pairCameraDigest": "188affc8d4bbacd48b29de40d525debafdcc2ad0d8baf99d8f35279fc030b252",
+      "changed": true
+    }
+  ],
+  "galleryRows": [
+    4,
+    4,
+    3,
+    3
+  ],
+  "documentsAndAlbums": [
+    {
+      "pathFromResults": "广外大学城校区-场景-V1.0-修改记录.md",
+      "bytes": 5380,
+      "sha256": "5f5f262fe1aaf1ff0d3cd85f43e46fefef7d299ce7f441a46e72dc601898da68"
+    },
+    {
+      "pathFromResults": "V1.0-铺面与街景审核/审核.html",
+      "bytes": 6998,
+      "sha256": "35ea13cc2d19000f346f68c8de333c496e9f7215cf111a2a4d0bfa324f864eac"
+    },
+    {
+      "pathFromResults": "V1.0-铺面与街景审核/独立复查.md",
+      "bytes": 2499,
+      "sha256": "18c6744433f329683bad1cf479fe460ebd38a3eea99f22f7b0480efb08e1ec27"
+    },
+    {
+      "pathFromResults": "V1.0-铺面与街景审核/图册/01-正门旁铺装.jpg",
+      "bytes": 948274,
+      "sha256": "265c4256502c8b7de3c61be84321b5eea276e50c5e20171e926d9a621c6a28ae"
+    },
+    {
+      "pathFromResults": "V1.0-铺面与街景审核/图册/02-弧形雨棚与外壳.jpg",
+      "bytes": 767574,
+      "sha256": "13365bebf18294ae424f44c9e320f5536673a65c451503ec5160ae1d398b079c"
+    },
+    {
+      "pathFromResults": "V1.0-铺面与街景审核/图册/03-贝岗摊景与货台.jpg",
+      "bytes": 862702,
+      "sha256": "cd985007548e68a8194531e4e35dfc9a9665009528f63a4944359d58d12a814a"
+    },
+    {
+      "pathFromResults": "V1.0-铺面与街景审核/图册/04-单车与绿化.jpg",
+      "bytes": 874619,
+      "sha256": "0ce5fc2357814947f21b0e4a1a3a802e33e3c7d3bce07bee3c6afba2a883a007"
+    }
+  ]
+}
